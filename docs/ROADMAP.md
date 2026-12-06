@@ -1,27 +1,24 @@
-# Roadmap
+# Production capabilities
 
-## Foundation
-- [x] Python package and CLI
-- [x] Film project loader and validator
-- [x] SVG animation capture with headless Chromium
-- [x] H.264/AAC MP4 encoding (silent starter audio)
-- [x] GitHub Actions validation and render workflows
-- [x] Example project and starter tests
+## Implemented in the engine
 
-## Authoring system
-- [ ] Versioned film, character, scene, dialogue, and location schemas
-- [ ] Reusable character rigs and mouth-shape library
-- [ ] Timeline, camera moves, transitions, and continuity checks
+- [x] 16:9 Full HD 1920×1080 frame output
+- [x] Scene-based SVG loading and validation
+- [x] Headless Chromium frame rendering with SVG SMIL / CSS Web Animations
+- [x] Scene timeline and ordered frame concatenation
+- [x] VieNeu v3 Turbo local SDK adapter and real preset voice catalogue lookup
+- [x] Per-character voice profiles and per-dialogue speaker routing
+- [x] TTS WAV caching
+- [x] Automatic editable Vietnamese viseme estimates and manual cue overrides
+- [x] SVG mouth-rig switching using data-character / data-mouth attributes
+- [x] Dialogue, music, ambience and SFX timeline mixing
+- [x] H.264/AAC MP4 encoding and GitHub Actions artifact publishing
+- [x] Project validation and automated tests
 
-## Voice and lip-sync
-- [ ] Verify VieNeu v3 API, authentication, output formats, rate limits, and terms
-- [ ] Voice catalogue discovery and character voice assignment
-- [ ] TTS adapter, retry handling, and speech cache
-- [ ] Vietnamese phoneme/viseme alignment and editable timing
-- [ ] Lip-sync renderer connected to character rigs
+## Further quality improvements
 
-## Production rendering
-- [ ] Dialogue/music/SFX mixer, fades, gain, and ducking
-- [ ] Scene transitions and shared audio/video timeline
-- [ ] Subtitle support, preview renders, and quality checks
-- [ ] Incremental render cache and final end-to-end sample film
+- [ ] Forced phoneme alignment for tighter viseme timing
+- [ ] Scene-level incremental rendering and content-addressed frame cache
+- [ ] Subtitle generation and safe-area checks
+- [ ] Visual preview contact sheets and render QA
+- [ ] Optional GPU runner / self-hosted render runner for long productions
