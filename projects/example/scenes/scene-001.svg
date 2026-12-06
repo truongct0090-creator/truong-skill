@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect width="1920" height="1080" fill="#f3eadb"/>
+  <circle cx="960" cy="400" r="160" fill="#e7c9a5"/>
+  <path d="M0 820 Q480 700 960 820 T1920 820 V1080 H0Z" fill="#c4d2b1"/>
+  <text x="960" y="760" text-anchor="middle" font-family="sans-serif" font-size="52" fill="#40382f">TRUONG SKILL — SCENE RENDER TEST</text>
+  <text x="960" y="830" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#655b50">Replace with our first animated SVG scene</text>
+</svg>
