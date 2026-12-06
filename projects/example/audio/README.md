@@ -1,3 +1,5 @@
 # Audio assets
 
-Store licensed music, ambience, sound effects, and generated dialogue cache here. Generated speech should be cached by stable dialogue-line ID. Never store credentials in this directory.
+Place music, ambience, and sound effects here. Reference them from film.yaml under audio.tracks with a film-relative file path, start time in seconds, linear volume, and optional loop: true.
+
+Dialogue audio can be supplied per line using the audio field in dialogue.yaml. Otherwise it is synthesized and cached automatically.
