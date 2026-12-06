@@ -130,18 +130,11 @@
       </g>
     </g>
 
-    <g id="left-wall-white-paint-text" transform="matrix(.88,.43,0,1,125,225)">
-      <text x="2" y="2" fill="#0b0c0e" opacity=".45" font-family="'Be Vietnam Pro','Be Vietnam',sans-serif" font-size="38" font-weight="800" letter-spacing="1.5">
+    <g id="left-wall-white-paint-text" transform="matrix(.88,.43,0,1,125,225)" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+      <text x="0" y="0" fill="#f5f4ef" fill-opacity="1" font-family="'Be Vietnam Pro','Be Vietnam',sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" text-rendering="geometricPrecision">
         <tspan x="0" dy="0">KHU VỰC CÓ CHỦ</tspan><tspan x="0" dy="48">CẤM ĐÁI BẬY</tspan>
       </text>
-      <text x="0" y="0" fill="#f5f4ef" fill-opacity=".95" font-family="'Be Vietnam Pro','Be Vietnam',sans-serif" font-size="38" font-weight="800" letter-spacing="1.5">
-        <tspan x="0" dy="0">KHU VỰC CÓ CHỦ</tspan><tspan x="0" dy="48">CẤM ĐÁI BẬY</tspan>
-      </text>
-      <g fill="#f5f4ef" opacity=".38">
-        <rect x="26" y="14" width="2.2" height="14" rx="1"/><rect x="148" y="16" width="2" height="11" rx="1"/>
-        <rect x="84" y="62" width="2.2" height="15" rx="1"/><rect x="212" y="64" width="2" height="12" rx="1"/>
-      </g>
-    </g>
+    </g>   </g>
 
     <g id="dusk-light-from-top-manhole">
       <g id="top-manhole-opening">
