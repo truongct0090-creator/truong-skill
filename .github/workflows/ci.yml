@@ -1,10 +1,13 @@
 name: Validate animation projects
+
 on:
   push:
     branches: [main]
   pull_request:
+
 permissions:
   contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,6 +17,9 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - run: python -m pip install -e ".[dev]"
-      - run: pytest
-      - run: python -m animstudio validate projects/example
+      - name: Install dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run test suite
+        run: pytest
+      - name: Validate starter project
+        run: python -m animstudio validate projects/example
