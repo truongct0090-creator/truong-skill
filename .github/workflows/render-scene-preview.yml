@@ -84,29 +84,37 @@ jobs:
         run: python -m pip install "playwright>=1.48"
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Render selected SVG directly at 2K, 60 fps with supersampling
+      - name: Render selected SVG directly at native 2K, 60 fps
         run: |
           python -m animstudio.scene_renderer "${{ steps.scene.outputs.scene_path }}" \
             --output "dist/${{ steps.scene.outputs.output_name }}" \
-            --duration "${{ steps.scene.outputs.duration }}" --fps 60 --width 2560 --height 1440 --supersample 4
+            --duration "${{ steps.scene.outputs.duration }}" --fps 60 --width 2560 --height 1440 --supersample 1
       - name: Verify MP4 resolution, frame rate and audio
         env:
           OUTPUT_INPUT: ${{ steps.scene.outputs.output_name }}
         run: |
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "dist/$OUTPUT_INPUT"
           test -s "dist/$OUTPUT_INPUT"
           python - <<'PY'
           import json, os, subprocess
           path = "dist/" + os.environ["OUTPUT_INPUT"]
           data = json.loads(subprocess.check_output([
-              "ffprobe", "-v", "error", "-show_entries",
-              "stream=codec_type,width,height,r_frame_rate,sample_rate,channels",
+              "ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+              "-show_entries", "format=duration:stream=codec_type,width,height,r_frame_rate,avg_frame_rate,nb_read_frames",
               "-of", "json", path
           ]))
+          audio_data = json.loads(subprocess.check_output([
+              "ffprobe", "-v", "error", "-show_entries",
+              "stream=codec_type,sample_rate,channels", "-of", "json", path
+          ]))
           video = next(s for s in data["streams"] if s["codec_type"] == "video")
-          audio = next(s for s in data["streams"] if s["codec_type"] == "audio")
-          assert (video["width"], video["height"], video["r_frame_rate"]) == (2560, 1440, "60/1")
+          audio = next(s for s in audio_data["streams"] if s["codec_type"] == "audio")
+          expected_frames = round(float(data["format"]["duration"]) * 60)
+          actual_frames = int(video["nb_read_frames"])
+          assert (video["width"], video["height"]) == (2560, 1440)
+          assert video["r_frame_rate"] == "60/1" and video["avg_frame_rate"] == "60/1"
+          assert actual_frames == expected_frames, (actual_frames, expected_frames)
           assert audio["sample_rate"] == "48000" and audio["channels"] == 2
+          print(f"Verified {actual_frames} decoded video frames at constant 60 fps")
           PY
       - uses: actions/upload-artifact@v4
         with:
