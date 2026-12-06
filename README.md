@@ -1,36 +1,64 @@
 # Truong Skill — Animation Studio
 
-A scene-based 2D animation production pipeline. Build films from animated SVG scenes, character voice profiles, dialogue, lip-sync cues, and audio layers; render the final timeline to MP4 (1920×1080, 16:9) with GitHub Actions.
+A scene-based 2D animation production engine for animated SVG scenes, Vietnamese character voices, lip-sync, sound design, and Full HD MP4 export.
 
-> This repository is the production engine. Film scripts, characters, locations, and scene assets will be added collaboratively later.
+## Output
 
-## Status
+- MP4, H.264 video + AAC stereo audio
+- 1920×1080, 16:9, 24 fps by default
+- SVG SMIL and CSS/Web Animations rendered frame-by-frame in Chromium
+- VieNeu-TTS v3 Turbo local SDK, CPU/ONNX backend
+- Per-character voice assignment, dialogue timing, viseme mouth switching
+- Music, ambience, and SFX mixed on a shared timeline
 
-Scaffold initialized. Renderer, TTS provider integration, phoneme alignment/lip-sync, and final encoding are staged as modular components; provider-specific credentials and implementation must be configured before production renders.
+## Install locally
 
-## Quick start
+Requirements: Python 3.11+, FFmpeg (including ffprobe), and Chromium.
 
-1. Use Python 3.11+ and install dependencies: `python -m pip install -e ".[dev]"`.
-2. Validate the starter project: `python -m animstudio validate projects/example`.
-3. Run tests: `pytest`.
-4. Render locally: `python -m animstudio render projects/example --output dist/example.mp4`.
+```bash
+python -m pip install -e ".[dev]"
+python -m playwright install chromium
+```
+
+VieNeu v3 runs locally through its official Python SDK. The model downloads on first synthesis; no API key is required for the on-device SDK.
+
+## Commands
+
+```bash
+# Check the complete film project
+python -m animstudio validate projects/my-film
+
+# List the voices actually available in the installed VieNeu SDK
+python -m animstudio voices
+
+# Render the film, generating any missing dialogue audio
+python -m animstudio render projects/my-film --output dist/my-film.mp4
+
+# Preview without TTS (works only when dialogue lines already have audio files)
+python -m animstudio render projects/my-film --skip-tts --output dist/preview.mp4
+
+# Run tests
+pytest
+```
 
 ## GitHub Actions
 
-Use **Actions → Render film** and provide the project path. The workflow validates the project, renders it, and uploads the MP4 as an artifact. The workflow can also be triggered by pushing changes under `projects/`.
+Open **Actions → Render film → Run workflow**. Choose the project directory and output filename. The workflow installs FFmpeg, Python dependencies, Chromium and VieNeu; validates the project; renders the MP4; and uploads it as the `animation-film-mp4` artifact.
 
-## Project format
+Pushing changes under `projects/` or `animstudio/` also starts a render. The Hugging Face model cache is retained between runs to reduce repeated downloads.
 
-Each film lives in `projects/<film-id>/` and contains `film.yaml`, `characters/`, `scenes/`, `audio/`, and optional shared assets. See `docs/PROJECT_FORMAT.md` and `projects/example/`.
+## Add a film
 
-## Configuration
+Copy `projects/example/` to `projects/<film-id>/`, then create `film.yaml`, character profiles, dialogue lines, and SVG scenes. See [the project format](docs/PROJECT_FORMAT.md), [architecture](docs/ARCHITECTURE.md), and [contribution guide](CONTRIBUTING.md).
 
-Copy `.env.example` to `.env` for local development. Never commit credentials. Configure `VIENEU_API_KEY` as a GitHub Actions secret when a supported VieNeu v3 API adapter is implemented/configured.
+## VieNeu v3 note
 
-## Architecture
+VieNeu's hosted Cloud API retired engine v3. This repository deliberately uses the official on-device Python SDK, which still provides VieNeu-TTS v3 Turbo through ONNX on CPU. Voice names are read from the installed SDK at runtime; we do not hard-code a stale catalogue.
 
-See `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, and `CONTRIBUTING.md`.
+## Project status
+
+This repository is the reusable production engine. The example project is a technical render test, not a film story. Film-specific scripts, characters, locations, and SVG animation will be developed collaboratively after the engine is verified.
 
 ## License
 
-No license has been selected yet. All rights remain with the repository owner until a license is added.
+No project license has been selected yet. Rights remain with the repository owner until a license is added.
