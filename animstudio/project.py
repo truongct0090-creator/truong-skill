@@ -6,6 +6,8 @@ from typing import Any
 
 import yaml
 
+from animstudio.lipsync import MouthCue, validate_cues
+
 
 @dataclass(frozen=True)
 class Scene:
@@ -181,6 +183,13 @@ def validate_project(project: FilmProject) -> None:
             raise ValueError(f"Dialogue {line.id} gain cannot be negative")
         if line.audio is not None and not line.audio.is_file():
             raise FileNotFoundError(f"Dialogue audio file not found: {line.audio}")
+        if line.audio is None:
+            voice = project.characters[line.speaker].get("voice") or {}
+            if not isinstance(voice, dict) or not (voice.get("name") or voice.get("id")):
+                raise ValueError(f"Character '{line.speaker}' needs voice.name or voice.id")
+        if line.lipsync:
+            cues = [MouthCue(float(c["start"]), float(c["end"]), str(c["shape"])) for c in line.lipsync]
+            validate_cues(cues)
 
     for track in project.audio_tracks:
         if not track["path"].is_file():
