@@ -1,0 +1,68 @@
+name: Render SVG scene preview
+
+on:
+  workflow_dispatch:
+    inputs:
+      scene_path:
+        description: SVG scene path
+        required: true
+        default: buidoiongcong-canh/phancanh1/canh-001.svg
+        type: string
+      output_name:
+        description: Output MP4 filename
+        required: true
+        default: canh-001-preview.mp4
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - "buidoiongcong-canh/**/*.svg"
+      - "animstudio/procedural_audio.py"
+      - "animstudio/scene_renderer.py"
+      - ".github/workflows/render-scene-preview.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install renderer dependencies
+        run: python -m pip install "playwright>=1.48"
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Render animated scene and synthesize soundtrack
+        env:
+          SCENE_INPUT: ${{ inputs.scene_path || 'buidoiongcong-canh/phancanh1/canh-001.svg' }}
+          OUTPUT_INPUT: ${{ inputs.output_name || 'canh-001-preview.mp4' }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import PurePosixPath
+          scene = PurePosixPath(os.environ["SCENE_INPUT"])
+          output = PurePosixPath(os.environ["OUTPUT_INPUT"])
+          if scene.is_absolute() or ".." in scene.parts or scene.suffix.lower() != ".svg":
+              raise SystemExit("scene_path must be a safe relative .svg path")
+          if len(output.parts) != 1 or output.suffix.lower() != ".mp4":
+              raise SystemExit("output_name must be a simple .mp4 filename")
+          PY
+          python -m animstudio.scene_renderer "${{ inputs.scene_path || 'buidoiongcong-canh/phancanh1/canh-001.svg' }}" --output "dist/${{ inputs.output_name || 'canh-001-preview.mp4' }}"
+      - name: Verify final MP4 streams
+        run: |
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "dist/${{ inputs.output_name || 'canh-001-preview.mp4' }}"
+          test -s "dist/${{ inputs.output_name || 'canh-001-preview.mp4' }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canh-001-mp4-preview
+          path: dist/*.mp4
+          if-no-files-found: error
+          retention-days: 30
