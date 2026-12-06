@@ -1,10 +1,14 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .env
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 dist/
 renders/
+.animstudio/
 *.mp4
 *.wav
 *.mp3
