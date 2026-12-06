@@ -1,0 +1,93 @@
+"""Render one animated SVG scene to a finished MP4 with procedural audio."""
+from __future__ import annotations
+
+import argparse
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from animstudio.procedural_audio import generate_procedural_audio
+
+
+def run(command: list[str]) -> None:
+    result = subprocess.run(command, capture_output=True, text=True)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or "Render command failed")
+
+
+def render_scene(svg: Path, output: Path, duration: float = 14.0, fps: int = 24) -> Path:
+    svg = svg.resolve()
+    output = output.resolve()
+    if not svg.is_file():
+        raise FileNotFoundError(svg)
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("FFmpeg is required")
+    if not 1 <= fps <= 60 or duration <= 0:
+        raise ValueError("duration must be positive and fps must be 1..60")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="scene-preview-") as tmp:
+        temp = Path(tmp)
+        frame_dir = temp / "frames"
+        frame_dir.mkdir()
+        audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration)
+        source = re.sub(r"^\s*<\?xml[^>]*\?>", "", svg.read_text(encoding="utf-8"), count=1)
+        base_href = svg.parent.as_uri().rstrip("/") + "/"
+        html = (
+            '<!doctype html><html><head><meta charset="utf-8">'
+            f'<base href="{base_href}">'
+            '<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}'
+            '#stage{width:1920px;height:1080px}#stage>svg{width:1920px;height:1080px;'
+            'display:block;overflow:hidden}</style></head><body><div id="stage">'
+            + source
+            + '</div><script>'
+            'window.__setFrame=(t)=>{const s=document.querySelector("svg");'
+            'if(s&&typeof s.setCurrentTime==="function"){try{s.setCurrentTime(t)}catch(e){}}'
+            'document.getAnimations().forEach(a=>{try{a.pause();a.currentTime=t*1000}catch(e){}});};'
+            '</script></body></html>'
+        )
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True, args=["--allow-file-access-from-files"])
+            page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+            page.set_content(html, wait_until="load")
+            page.evaluate("() => document.fonts.ready")
+            count = round(duration * fps)
+            for frame in range(count):
+                t = frame / fps
+                page.evaluate("(t)=>window.__setFrame(t)", t)
+                page.screenshot(path=str(frame_dir / f"frame_{frame:08d}.png"))
+            browser.close()
+        run([
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-framerate", str(fps), "-start_number", "0",
+            "-i", str(frame_dir / "frame_%08d.png"), "-i", str(audio),
+            "-map", "0:v:0", "-map", "1:a:0", "-t", f"{duration:.6f}",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+            "-r", str(fps), "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-movflags", "+faststart", str(output),
+        ])
+        probe = subprocess.check_output([
+            "ffprobe", "-v", "error", "-show_entries",
+            "stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels",
+            "-of", "json", str(output),
+        ], text=True)
+        print(probe)
+    return output
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Render an animated SVG scene with code-generated audio")
+    parser.add_argument("svg", type=Path)
+    parser.add_argument("--output", type=Path, default=Path("dist/canh-001.mp4"))
+    parser.add_argument("--duration", type=float, default=14.0)
+    parser.add_argument("--fps", type=int, default=24)
+    args = parser.parse_args()
+    result = render_scene(args.svg, args.output, args.duration, args.fps)
+    print(f"MP4 ready: {result}")
+
+
+if __name__ == "__main__":
+    main()
