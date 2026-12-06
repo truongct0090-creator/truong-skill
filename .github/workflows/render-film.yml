@@ -85,9 +85,10 @@ jobs:
                   if len(PurePosixPath(item).parts) >= 3
                   and PurePosixPath(item).parts[0] == "projects"
               })
-
-          if not projects:
-              raise SystemExit("No film project changed in this push.")
+              projects = [project for project in projects if os.path.isdir(project)]
+              if not projects:
+                  print("Only deleted project files changed; no render is required.")
+                  raise SystemExit(0)
 
           for project in projects:
               folder = PurePosixPath(project)
@@ -132,5 +133,5 @@ jobs:
         with:
           name: animation-film-mp4
           path: dist/*.mp4
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 30
