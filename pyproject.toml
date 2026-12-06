@@ -7,7 +7,7 @@ name = "truong-skill-animation-studio"
 version = "0.2.0"
 description = "Scene-based SVG animation, Vietnamese TTS, lip-sync and Full HD MP4 production"
 requires-python = ">=3.11"
-dependencies = ["PyYAML>=6.0.1", "playwright>=1.48.0", "numpy>=1.26", "soundfile>=0.12", "vieneu>=3.7.0"]
+dependencies = ["PyYAML>=6.0.1", "playwright>=1.48.0", "vieneu>=3.7.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]
