@@ -1,6 +1,9 @@
-from abc import ABC, abstractmethod
+"""Provider-neutral TTS request model."""
+
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Protocol
+
 
 @dataclass(frozen=True)
 class VoiceRequest:
@@ -9,7 +12,7 @@ class VoiceRequest:
     language: str = "vi-VN"
     output_format: str = "wav"
 
-class TTSProvider(ABC):
-    @abstractmethod
+
+class TTSProvider(Protocol):
     def synthesize(self, request: VoiceRequest, output: Path) -> Path:
-        """Synthesize speech to a local audio file."""
+        """Synthesize speech and return the resulting audio path."""
