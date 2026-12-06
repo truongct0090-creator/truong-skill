@@ -1,7 +1,0 @@
-lines:
-  - id: smoke-line-001
-    scene_id: talking-face
-    speaker: speaker
-    text: Xin chào! Đây là bài kiểm tra giọng nói và khẩu hình của bộ máy làm phim.
-    start: 0.5
-    gain: 1.0

@@ -1,6 +1,0 @@
-id: speaker
-name: Test speaker
-voice:
-  provider: vieneu-v3
-  name: Mai Anh
-  region: north
