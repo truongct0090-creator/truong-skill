@@ -45,6 +45,12 @@ jobs:
           path: .cache/huggingface
           key: vieneu-v3-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
           restore-keys: vieneu-v3-${{ runner.os }}-
+      - name: Cache generated dialogue WAVs
+        uses: actions/cache@v4
+        with:
+          path: projects/*/.animstudio/tts-cache
+          key: tts-audio-${{ runner.os }}-${{ hashFiles('projects/**/dialogue/*.yaml', 'projects/**/characters/*.yaml') }}
+          restore-keys: tts-audio-${{ runner.os }}-
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install Python dependencies
