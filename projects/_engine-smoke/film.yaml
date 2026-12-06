@@ -1,0 +1,14 @@
+title: Engine integration smoke test
+id: engine-smoke
+language: vi-VN
+video:
+  width: 1920
+  height: 1080
+  fps: 12
+dialogue_file: dialogue/dialogue.yaml
+audio:
+  tracks: []
+scenes:
+  - id: talking-face
+    svg: scenes/talking-face.svg
+    duration: 7
