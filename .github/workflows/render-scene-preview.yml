@@ -59,6 +59,8 @@ jobs:
             --output "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}" \
             --duration 14 --fps 60 --width 2560 --height 1440 --supersample 2
       - name: Verify MP4 resolution, frame rate and audio
+        env:
+          OUTPUT_INPUT: ${{ inputs.output_name || 'canh-001-2k.mp4' }}
         run: |
           ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}"
           test -s "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}"
