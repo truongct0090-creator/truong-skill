@@ -1,3 +1,4 @@
+<!-- Scene 2 render retest: native 2K sampling at 60 fps -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
 <defs>
 <radialGradient id="deepEndVoidGrad"><stop stop-color="#010102"/><stop offset=".4" stop-color="#050607"/><stop offset=".78" stop-color="#0e1013"/><stop offset="1" stop-color="#17191d"/></radialGradient>
