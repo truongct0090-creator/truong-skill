@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truong-skill-animation-studio"
+version = "0.1.0"
+description = "Scene-based SVG animation to Full HD MP4 pipeline"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6.0.1", "playwright>=1.48.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+animstudio = "animstudio.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["animstudio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
