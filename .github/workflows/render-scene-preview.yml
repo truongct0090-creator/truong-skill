@@ -30,7 +30,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Select scene for this run
+        with:
+          fetch-depth: 0
+      - name: Select scene and read its timeline
         id: scene
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -43,22 +45,34 @@ jobs:
             SCENE="$INPUT_SCENE"
             OUTPUT="$INPUT_OUTPUT"
           else
-            SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'buidoiongcong-canh/**/*.svg' | tail -n 1)"
-            if [ -z "$SCENE" ]; then SCENE="buidoiongcong-canh/phancanh1/canh-001.svg"; fi
+            SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" | grep -E '^buidoiongcong-canh/.+\.svg$' | sort | tail -n 1 || true)"
+            if [ -z "$SCENE" ]; then
+              echo "No changed scene SVG was found in this push; refusing to fall back to canh-001." >&2
+              exit 1
+            fi
             BASE="$(basename "$SCENE" .svg)"
             OUTPUT="${BASE}-2k.mp4"
           fi
           python - "$SCENE" "$OUTPUT" <<'PY'
-          import pathlib, sys
-          scene, output = map(pathlib.PurePosixPath, sys.argv[1:])
-          if scene.is_absolute() or ".." in scene.parts or scene.suffix.lower() != ".svg":
+          import pathlib, re, sys
+          scene, output = sys.argv[1:]
+          scene_path = pathlib.PurePosixPath(scene)
+          output_path = pathlib.PurePosixPath(output)
+          if scene_path.is_absolute() or ".." in scene_path.parts or scene_path.suffix.lower() != ".svg":
               raise SystemExit("scene_path must be a safe relative .svg path")
-          if len(output.parts) != 1 or output.suffix.lower() != ".mp4":
+          if len(output_path.parts) != 1 or output_path.suffix.lower() != ".mp4":
               raise SystemExit("output_name must be a simple .mp4 filename")
+          source = pathlib.Path(scene).read_text(encoding="utf-8")
+          durations = [float(x) for x in re.findall(r"animation-duration\s*:\s*([0-9.]+)s", source)]
+          if not durations:
+              raise SystemExit(f"No CSS animation-duration found in {scene}; refusing to guess a duration")
+          duration = max(durations)
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"scene_path={scene}\noutput_name={output}\nduration={duration:g}\n")
+          print(f"Selected scene: {scene}")
+          print(f"Output: {output}")
+          print(f"Timeline duration: {duration:g}s (read from SVG)")
           PY
-          echo "scene_path=$SCENE" >> "$GITHUB_OUTPUT"
-          echo "output_name=$OUTPUT" >> "$GITHUB_OUTPUT"
-          echo "Rendering $SCENE -> $OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -69,11 +83,11 @@ jobs:
         run: python -m pip install "playwright>=1.48"
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Render source SVG directly at 2K, 60 fps with supersampling
+      - name: Render selected SVG directly at 2K, 60 fps with supersampling
         run: |
           python -m animstudio.scene_renderer "${{ steps.scene.outputs.scene_path }}" \
             --output "dist/${{ steps.scene.outputs.output_name }}" \
-            --duration 9 --fps 60 --width 2560 --height 1440 --supersample 2
+            --duration "${{ steps.scene.outputs.duration }}" --fps 60 --width 2560 --height 1440 --supersample 2
       - name: Verify MP4 resolution, frame rate and audio
         env:
           OUTPUT_INPUT: ${{ steps.scene.outputs.output_name }}
