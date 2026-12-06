@@ -1,12 +1,15 @@
-title: Example starter film
+title: Example render test
 id: example
 language: vi-VN
 video:
   width: 1920
   height: 1080
   fps: 24
+dialogue_file: dialogue/dialogue.yaml
+audio:
+  tracks: []
 scenes:
   - id: scene-001
-    title: Placeholder scene
+    title: Placeholder render test
     svg: scenes/scene-001.svg
     duration: 3
