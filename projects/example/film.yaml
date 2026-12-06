@@ -1,0 +1,12 @@
+title: Example starter film
+id: example
+language: vi-VN
+video:
+  width: 1920
+  height: 1080
+  fps: 24
+scenes:
+  - id: scene-001
+    title: Placeholder scene
+    svg: scenes/scene-001.svg
+    duration: 3
