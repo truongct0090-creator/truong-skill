@@ -63,7 +63,8 @@ jobs:
           if len(output_path.parts) != 1 or output_path.suffix.lower() != ".mp4":
               raise SystemExit("output_name must be a simple .mp4 filename")
           source = pathlib.Path(scene).read_text(encoding="utf-8")
-          durations = [float(x) for x in re.findall(r"animation-duration\s*:\s*([0-9.]+)s", source)]
+          declarations = re.findall(r"animation(?:-duration)?\s*:\s*([^;{}]+)", source)
+          durations = [float(token[:-1]) for declaration in declarations for token in declaration.split() if token.endswith("s") and token[:-1].replace(".", "", 1).isdigit()]
           if not durations:
               raise SystemExit(f"No CSS animation-duration found in {scene}; refusing to guess a duration")
           duration = max(durations)
