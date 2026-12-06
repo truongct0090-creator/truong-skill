@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -39,6 +40,7 @@ def _scene_timeline(project: FilmProject, fps: int) -> tuple[dict[str, tuple[int
 def _dialogue_assets(project: FilmProject, fps: int, build_dir: Path, synthesize: bool):
     provider = None
     timeline, _ = _scene_timeline(project, fps)
+    scenes = {scene.id: scene for scene in project.scenes}
     audio_tracks: list[dict] = []
     cues_by_scene: dict[str, list[dict]] = {}
     for line in project.dialogue:
@@ -61,6 +63,12 @@ def _dialogue_assets(project: FilmProject, fps: int, build_dir: Path, synthesize
                 provider.synthesize(line.text, voice_name, audio_path)
 
         clip_duration = probe_duration(audio_path)
+        scene = scenes[line.scene_id]
+        if line.start + clip_duration > scene.duration + 0.05:
+            raise ValueError(
+                f"Dialogue '{line.id}' audio ({clip_duration:.2f}s) exceeds the remaining "
+                f"time in scene '{line.scene_id}'"
+            )
         scene_start_frames, _ = timeline[line.scene_id]
         global_start = scene_start_frames / fps + line.start
         audio_tracks.append({
@@ -124,15 +132,23 @@ def render_project(
         mix_audio(audio_tracks, total_duration, audio_file)
 
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(headless=True)
+            browser = playwright.chromium.launch(
+                headless=True, args=["--allow-file-access-from-files"]
+            )
             page = browser.new_page(
                 viewport={"width": project.width, "height": project.height},
                 device_scale_factor=1,
             )
             for scene in project.scenes:
-                svg_source = scene.svg.read_text(encoding="utf-8")
+                svg_source = re.sub(
+                    r"^\s*<\?xml[^>]*\?>", "",
+                    scene.svg.read_text(encoding="utf-8"),
+                    count=1,
+                )
+                base_href = scene.svg.parent.as_uri().rstrip("/") + "/"
                 html = (
                     '<!doctype html><html><head><meta charset="utf-8">'
+                    f'<base href="{base_href}">'
                     '<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}'
                     '#stage{width:1920px;height:1080px;display:flex;align-items:center;'
                     'justify-content:center}#stage>svg{width:1920px;height:1080px;'
