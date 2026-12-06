@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
   <title>Underground Sewer — Scene 2</title>
-  <!-- Scene 2: static single-layer wall lettering; render with 4x supersampling for stable edges -->
+  <!-- Scene 2: manhole opening and light beam are screen-locked; dust in the beam is static -->
   <desc>Orthogonal deep subterranean sewer, elevated walkway, sewage channel, painted warning and dusk light from a manhole.</desc>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@800;900&amp;display=swap');
@@ -11,9 +11,7 @@
       50% { transform:translate(-185px,-124px) scale(1.28); }
       76% { transform:translate(595px,285px) scale(1.72); }
       100% { transform:translate(729px,307.8px) scale(2.08); }
-    }
-    .dusk-dust-mote { animation:driftDustMote9s 9s ease-in-out 1 forwards; will-change:transform; }
-    @keyframes driftDustMote9s { 0%{transform:translate(0,0)} 50%{transform:translate(6px,-10px)} 100%{transform:translate(11px,-18px)} }
+    }50%{transform:translate(6px,-10px)} 100%{transform:translate(11px,-18px)} }
     .sewage-ripple-line { animation:shimmerSewageRipple9s 9s ease-in-out 1 forwards; will-change:transform,opacity; }
     @keyframes shimmerSewageRipple9s { 0%{transform:translate(0,0);opacity:.3} 50%{transform:translate(12px,7px);opacity:.42} 100%{transform:translate(24px,14px);opacity:.28} }
     .sewage-item-slow { animation:driftSewageSlow9s 9s linear 1 forwards; will-change:transform; }
@@ -152,10 +150,10 @@
       <polygon points="865,114 1055,114 1230,920 690,920" fill="url(#duskLightBeam)" opacity=".65"/>
       <ellipse cx="960" cy="805" rx="390" ry="105" fill="url(#duskPoolGlow)"/>
       <g fill="#ffe0a3" opacity=".34">
-        <circle class="dusk-dust-mote" cx="880" cy="225" r="2.2"/><circle class="dusk-dust-mote" cx="1030" cy="205" r="1.8"/>
-        <circle class="dusk-dust-mote" cx="945" cy="295" r="2.4"/><circle class="dusk-dust-mote" cx="1085" cy="325" r="1.6"/>
-        <circle class="dusk-dust-mote" cx="820" cy="410" r="2"/><circle class="dusk-dust-mote" cx="1010" cy="510" r="2.2"/>
-        <circle class="dusk-dust-mote" cx="910" cy="615" r="1.7"/><circle class="dusk-dust-mote" cx="1125" cy="645" r="2"/>
+        <circle cx="880" cy="225" r="2.2"/><circle cx="1030" cy="205" r="1.8"/>
+        <circle cx="945" cy="295" r="2.4"/><circle cx="1085" cy="325" r="1.6"/>
+        <circle cx="820" cy="410" r="2"/><circle cx="1010" cy="510" r="2.2"/>
+        <circle cx="910" cy="615" r="1.7"/><circle cx="1125" cy="645" r="2"/>
       </g>
     </g>
   </g>
