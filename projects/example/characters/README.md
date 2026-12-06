@@ -1,3 +1,16 @@
 # Character profiles
 
-Add one YAML profile per character. Planned fields: stable ID, display name, visual rig, voice provider, confirmed voice ID, regional accent (North/Central/South), delivery style, and mouth-shape mapping. We will choose real voice IDs together after checking the VieNeu catalogue.
+Create one YAML file per recurring character. Give each character a stable ID and choose a VieNeu preset voice from the actual catalogue using `python -m animstudio voices`.
+
+Example profile:
+
+```yaml
+id: an
+name: An
+voice:
+  provider: vieneu-v3
+  name: Mai Anh
+  region: south
+```
+
+Voice selection is a creative decision we will make together when designing the cast.
