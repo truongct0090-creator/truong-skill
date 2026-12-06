@@ -65,9 +65,11 @@ def render_scene(
             '</style></head><body><div id="stage">'
             + source
             + '</div><script>'
-            'window.__setFrame=(t)=>{const s=document.querySelector("svg");'
-            'if(s&&typeof s.setCurrentTime==="function"){try{s.setCurrentTime(t)}catch(e){}}'
-            'document.getAnimations().forEach(a=>{try{a.pause();a.currentTime=t*1000}catch(e){}});};'
+            'window.__setFrame=async(t)=>{'
+            'const animations=document.getAnimations();'
+            'for(const a of animations){try{a.pause();a.currentTime=t*1000}catch(e){}}'
+            'await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));'
+            '};'
             '</script></body></html>'
         )
         with sync_playwright() as p:
@@ -82,7 +84,7 @@ def render_scene(
                 color_scheme="light",
             )
             page.set_content(html, wait_until="load")
-            page.evaluate("() => document.fonts.ready")
+            page.evaluate("async () => { await document.fonts.ready; await new Promise(requestAnimationFrame); }")
             frame_count = round(duration * fps)
             for frame in range(frame_count):
                 # Sample the original SVG/CSS animation timeline at an exact CFR timestamp.
