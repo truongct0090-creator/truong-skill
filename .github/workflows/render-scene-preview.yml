@@ -30,6 +30,35 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Select scene for this run
+        id: scene
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_SCENE: ${{ inputs.scene_path }}
+          INPUT_OUTPUT: ${{ inputs.output_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            SCENE="$INPUT_SCENE"
+            OUTPUT="$INPUT_OUTPUT"
+          else
+            SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" -- 'buidoiongcong-canh/**/*.svg' | tail -n 1)"
+            if [ -z "$SCENE" ]; then SCENE="buidoiongcong-canh/phancanh1/canh-001.svg"; fi
+            BASE="$(basename "$SCENE" .svg)"
+            OUTPUT="${BASE}-2k.mp4"
+          fi
+          python - "$SCENE" "$OUTPUT" <<'PY'
+          import pathlib, sys
+          scene, output = map(pathlib.PurePosixPath, sys.argv[1:])
+          if scene.is_absolute() or ".." in scene.parts or scene.suffix.lower() != ".svg":
+              raise SystemExit("scene_path must be a safe relative .svg path")
+          if len(output.parts) != 1 or output.suffix.lower() != ".mp4":
+              raise SystemExit("output_name must be a simple .mp4 filename")
+          PY
+          echo "scene_path=$SCENE" >> "$GITHUB_OUTPUT"
+          echo "output_name=$OUTPUT" >> "$GITHUB_OUTPUT"
+          echo "Rendering $SCENE -> $OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -41,32 +70,19 @@ jobs:
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Render source SVG directly at 2K, 60 fps with supersampling
-        env:
-          SCENE_INPUT: ${{ inputs.scene_path || 'buidoiongcong-canh/phancanh1/canh-001.svg' }}
-          OUTPUT_INPUT: ${{ inputs.output_name || 'canh-001-2k.mp4' }}
         run: |
-          python - <<'PY'
-          import os
-          from pathlib import PurePosixPath
-          scene = PurePosixPath(os.environ["SCENE_INPUT"])
-          output = PurePosixPath(os.environ["OUTPUT_INPUT"])
-          if scene.is_absolute() or ".." in scene.parts or scene.suffix.lower() != ".svg":
-              raise SystemExit("scene_path must be a safe relative .svg path")
-          if len(output.parts) != 1 or output.suffix.lower() != ".mp4":
-              raise SystemExit("output_name must be a simple .mp4 filename")
-          PY
-          python -m animstudio.scene_renderer "${{ inputs.scene_path || 'buidoiongcong-canh/phancanh1/canh-001.svg' }}" \
-            --output "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}" \
-            --duration 14 --fps 60 --width 2560 --height 1440 --supersample 2
+          python -m animstudio.scene_renderer "${{ steps.scene.outputs.scene_path }}" \
+            --output "dist/${{ steps.scene.outputs.output_name }}" \
+            --duration 9 --fps 60 --width 2560 --height 1440 --supersample 2
       - name: Verify MP4 resolution, frame rate and audio
         env:
-          OUTPUT_INPUT: ${{ inputs.output_name || 'canh-001-2k.mp4' }}
+          OUTPUT_INPUT: ${{ steps.scene.outputs.output_name }}
         run: |
-          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}"
-          test -s "dist/${{ inputs.output_name || 'canh-001-2k.mp4' }}"
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json "dist/$OUTPUT_INPUT"
+          test -s "dist/$OUTPUT_INPUT"
           python - <<'PY'
           import json, os, subprocess
-          path = "dist/" + os.environ.get("OUTPUT_INPUT", "canh-001-2k.mp4")
+          path = "dist/" + os.environ["OUTPUT_INPUT"]
           data = json.loads(subprocess.check_output([
               "ffprobe", "-v", "error", "-show_entries",
               "stream=codec_type,width,height,r_frame_rate,sample_rate,channels",
@@ -79,7 +95,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: canh-001-2k-mp4-preview
-          path: dist/*.mp4
+          name: ${{ steps.scene.outputs.output_name }}
+          path: dist/${{ steps.scene.outputs.output_name }}
           if-no-files-found: error
           retention-days: 30
