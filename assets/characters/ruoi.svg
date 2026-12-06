@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" width="360" height="520">
+  <defs>
+    <!-- Metallic dark green/blue-black fly gradients matching the gritty comic style -->
+    <linearGradient id="flyThoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111a18"/>
+      <stop offset="50%" stop-color="#28423b"/>
+      <stop offset="100%" stop-color="#0d1412"/>
+    </linearGradient>
+    <linearGradient id="flyAbdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#142420"/>
+      <stop offset="30%" stop-color="#2b5448"/>
+      <stop offset="50%" stop-color="#3a7060"/>
+      <stop offset="70%" stop-color="#2b5448"/>
+      <stop offset="100%" stop-color="#142420"/>
+    </linearGradient>
+    <linearGradient id="flyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cce0db" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#6b807a" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="flyHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16211e"/>
+      <stop offset="50%" stop-color="#2c423c"/>
+      <stop offset="100%" stop-color="#16211e"/>
+    </linearGradient>
+    <radialGradient id="flyEyeBag" cx="50%" cy="50%" r="50%">
+      <stop offset="35%" stop-color="#290838" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="compoundEyeRed" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="65%" stop-color="#a81414"/>
+      <stop offset="100%" stop-color="#4d0606"/>
+    </radialGradient>
+
+    <!-- Compound eye hex/grid pattern -->
+    <pattern id="facetPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#2b0202" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+
+    <!-- ClipPaths for smooth eyelid & pupil masking -->
+    <clipPath id="clip-fly-eye-L">
+      <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)"/>
+    </clipPath>
+    <clipPath id="clip-fly-eye-R">
+      <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)"/>
+    </clipPath>
+    <clipPath id="clip-fly-mouth">
+      <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .rig-hidden { display: none; }
+    .rig-bone { stroke: #00e5ff; stroke-width: 1.5; fill: none; stroke-dasharray: 4 2; }
+    .rig-pivot { fill: #ff2a6d; stroke: #ffffff; stroke-width: 1.2; }
+    .rig-ctrl { fill: #ffd166; stroke: #111111; stroke-width: 1.3; }
+    .rig-label { font-family: monospace; font-size: 7px; fill: #ffffff; paint-order: stroke; stroke: #000000; stroke-width: 2.2px; pointer-events: none; }
+  </style>
+
+  <!-- ==================== LAYER 0: ENVIRONMENT / SHADOW ==================== -->
+  <g id="layer-shadow" data-rig-role="shadow">
+    <ellipse id="rig-pivot-shadow" cx="180" cy="486" rx="85" ry="14" fill="#000000" opacity="0.25"/>
+  </g>
+
+  <!-- ==================== LAYER 1: ROOT & BODY RIG ==================== -->
+  <g id="rig-root" data-rig-pivot="180,385">
+
+    <!-- 1.1 TRANSLUCENT FLY WINGS (Pivots at dorsal thorax 146,184 and 214,184) -->
+    <g id="rig-wing-L" data-rig-pivot="146,184">
+      <path d="M 146 184 C 78 165, 52 245, 92 315 C 118 355, 145 275, 148 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 145 190 Q 95 215 85 280 M 145 196 Q 108 245 102 308 M 130 205 L 118 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+    </g>
+
+    <g id="rig-wing-R" data-rig-pivot="214,184">
+      <path d="M 214 184 C 282 165, 308 245, 268 315 C 242 355, 215 275, 212 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M 215 190 Q 265 215 275 280 M 215 196 Q 252 245 258 308 M 230 205 L 242 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+    </g>
+
+    <!-- 1.2 STANDING LEGS (Hierarchical FK: Hip -> Knee -> Ankle/Foot) -->
+    <g id="rig-leg-L-hip" data-rig-pivot="163,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-leg-L-knee" data-rig-pivot="144,432">
+        <g id="rig-leg-L-ankle" data-rig-pivot="138,482">
+          <path d="M 138 482 L 115 486 M 134 483 L 122 489" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 138 482 L 115 486" stroke="#2d4740" stroke-width="3"/>
+        </g>
+        <path d="M 144 432 L 138 482" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 144 432 L 138 482" stroke="#2d4740" stroke-width="3"/>
+        <!-- Fine bristles -->
+        <path d="M 142 448 L 134 452 M 140 464 L 132 468" stroke="#0d1211" stroke-width="1.5"/>
+      </g>
+      <path d="M 163 382 L 144 432" stroke="#0d1211" stroke-width="6.5"/>
+      <path d="M 163 382 L 144 432" stroke="#2d4740" stroke-width="3"/>
+      <ellipse cx="163" cy="384" rx="6.5" ry="9.5" transform="rotate(20 163 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <g id="rig-leg-R-hip" data-rig-pivot="197,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-leg-R-knee" data-rig-pivot="216,432">
+        <g id="rig-leg-R-ankle" data-rig-pivot="222,482">
+          <path d="M 222 482 L 245 486 M 226 483 L 238 489" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 222 482 L 245 486" stroke="#2d4740" stroke-width="3"/>
+        </g>
+        <path d="M 216 432 L 222 482" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 216 432 L 222 482" stroke="#2d4740" stroke-width="3"/>
+        <!-- Fine bristles -->
+        <path d="M 218 448 L 226 452 M 220 464 L 228 468" stroke="#0d1211" stroke-width="1.5"/>
+      </g>
+      <path d="M 197 382 L 216 432" stroke="#0d1211" stroke-width="6.5"/>
+      <path d="M 197 382 L 216 432" stroke="#2d4740" stroke-width="3"/>
+      <ellipse cx="197" cy="384" rx="6.5" ry="9.5" transform="rotate(-20 197 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <!-- 1.3 ABDOMEN (Bulbous fly abdomen shriveled/sunken from starvation) -->
+    <g id="rig-abdomen" data-rig-pivot="180,218">
+      <path d="M 148 214 C 122 258, 128 352, 180 404 C 232 352, 238 258, 212 214 Z" fill="url(#flyAbdomenGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+      <g id="rig-abdomen-ribs" data-rig-pivot="180,300">
+        <path d="M 140 245 Q 180 264 220 245" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+        <path d="M 135 280 Q 180 300 225 280" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+        <path d="M 140 315 Q 180 335 220 315" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+        <path d="M 152 350 Q 180 368 208 350" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+        <!-- Starving hollow core -->
+        <ellipse cx="180" cy="300" rx="18" ry="48" fill="#091210" opacity="0.32"/>
+      </g>
+      <!-- Body hairs / bristles -->
+      <path d="M 134 265 L 126 262 M 133 295 L 125 294 M 226 265 L 234 262 M 227 295 L 235 294" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- 1.4 THORAX (Hunched hairy fly thorax) -->
+    <g id="rig-thorax" data-rig-pivot="180,192">
+      <path d="M 138 192 C 138 156, 222 156, 222 192 C 222 216, 198 224, 180 224 C 162 224, 138 216, 138 192 Z" fill="url(#flyThoraxGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+      <!-- Longitudinal stripes on fly thorax -->
+      <path d="M 164 166 L 160 212 M 180 163 L 180 215 M 196 166 L 200 212" stroke="#0d1211" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+      <!-- Dorsal bristles -->
+      <path d="M 145 170 L 138 160 M 215 170 L 222 160" stroke="#0d1211" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- 1.5 MIDDLE ARMS (Clutching starving stomach) -->
+    <g id="rig-arm-mid-L-shoulder" data-rig-pivot="145,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-arm-mid-L-elbow" data-rig-pivot="110,264">
+        <g id="rig-arm-mid-L-claw" data-rig-pivot="152,302">
+          <path d="M 152 302 L 163 298 M 152 302 L 164 304 M 152 302 L 159 310" stroke="#0d1211" stroke-width="2"/>
+        </g>
+        <path d="M 110 264 L 152 302" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 110 264 L 152 302" stroke="#2d4740" stroke-width="2.5"/>
+      </g>
+      <path d="M 145 216 L 110 264" stroke="#0d1211" stroke-width="5.5"/>
+      <path d="M 145 216 L 110 264" stroke="#2d4740" stroke-width="2.5"/>
+      <circle cx="145" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <g id="rig-arm-mid-R-shoulder" data-rig-pivot="215,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-arm-mid-R-elbow" data-rig-pivot="250,264">
+        <g id="rig-arm-mid-R-claw" data-rig-pivot="208,302">
+          <path d="M 208 302 L 197 298 M 208 302 L 196 304 M 208 302 L 201 310" stroke="#0d1211" stroke-width="2"/>
+        </g>
+        <path d="M 250 264 L 208 302" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 250 264 L 208 302" stroke="#2d4740" stroke-width="2.5"/>
+      </g>
+      <path d="M 215 216 L 250 264" stroke="#0d1211" stroke-width="5.5"/>
+      <path d="M 215 216 L 250 264" stroke="#2d4740" stroke-width="2.5"/>
+      <circle cx="215" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <!-- 1.6 UPPER ARMS (Classic scheming/craving fly hand-rubbing / twitching pose) -->
+    <g id="rig-arm-up-L-shoulder" data-rig-pivot="144,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-arm-up-L-elbow" data-rig-pivot="102,196">
+        <g id="rig-arm-up-L-claw" data-rig-pivot="148,214">
+          <path d="M 148 214 L 158 209 M 148 214 L 160 215 M 148 214 L 155 221" stroke="#0d1211" stroke-width="2"/>
+        </g>
+        <path d="M 102 196 L 148 214" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 102 196 L 148 214" stroke="#2d4740" stroke-width="2.5"/>
+      </g>
+      <path d="M 144 186 L 102 196" stroke="#0d1211" stroke-width="5.5"/>
+      <path d="M 144 186 L 102 196" stroke="#2d4740" stroke-width="2.5"/>
+      <circle cx="144" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <g id="rig-arm-up-R-shoulder" data-rig-pivot="216,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g id="rig-arm-up-R-elbow" data-rig-pivot="258,196">
+        <g id="rig-arm-up-R-claw" data-rig-pivot="212,214">
+          <path d="M 212 214 L 202 209 M 212 214 L 200 215 M 212 214 L 205 221" stroke="#0d1211" stroke-width="2"/>
+        </g>
+        <path d="M 258 196 L 212 214" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 258 196 L 212 214" stroke="#2d4740" stroke-width="2.5"/>
+      </g>
+      <path d="M 216 186 L 258 196" stroke="#0d1211" stroke-width="5.5"/>
+      <path d="M 216 186 L 258 196" stroke="#2d4740" stroke-width="2.5"/>
+      <circle cx="216" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+    </g>
+
+    <!-- ==================== LAYER 2: NECK & HEAD RIG ==================== -->
+    <g id="rig-neck" data-rig-pivot="180,176">
+      <path d="M 164 166 L 164 180 Q 180 186 196 180 L 196 166 Z" fill="#111a18" stroke="#0d1211" stroke-width="2.5"/>
+
+      <g id="rig-head" data-rig-pivot="180,154">
+        <!-- 2.1 SHORT ARISTATE ANTENNAE (Stubby fly antennae with feathery arista) -->
+        <g id="rig-antenna-L-base" data-rig-pivot="173,115">
+          <ellipse cx="171" cy="121" rx="2.5" ry="5" transform="rotate(15 171 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5"/>
+          <g id="rig-antenna-L-tip" data-rig-pivot="169,125">
+            <path d="M 169 125 Q 162 132 157 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <g id="rig-antenna-R-base" data-rig-pivot="187,115">
+          <ellipse cx="189" cy="121" rx="2.5" ry="5" transform="rotate(-15 189 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5"/>
+          <g id="rig-antenna-R-tip" data-rig-pivot="191,125">
+            <path d="M 191 125 Q 198 132 203 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- 2.2 SKULL & SUNKEN CHEEKS -->
+        <g id="rig-skull">
+          <path d="M 142 118 C 142 92, 218 92, 218 118 C 220 138, 206 148, 198 164 C 190 176, 170 176, 162 164 C 154 148, 140 138, 142 118 Z" fill="url(#flyHeadGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+          <path id="rig-cheek-L" d="M 152 142 Q 162 150 160 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path id="rig-cheek-R" d="M 208 142 Q 198 150 200 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- 2.3 HUGE COMPOUND EYES (Asymmetrical bloodshot/addicted look) -->
+        <!-- LEFT EYE RIG -->
+        <g id="rig-eye-L" data-rig-pivot="155,122">
+          <ellipse cx="155" cy="126" rx="20" ry="23" fill="url(#flyEyeBag)"/>
+          <g clip-path="url(#clip-fly-eye-L)">
+            <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#compoundEyeRed)"/>
+            <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#facetPattern)"/>
+            <!-- Veins & Bloodshot rim -->
+            <path d="M 140 116 L 147 119 M 142 132 L 148 128 M 168 110 L 163 115" stroke="#ffcccc" stroke-width="1" opacity="0.65"/>
+            <!-- Dilated pseudo-pupil for crazed expression -->
+            <g id="rig-pupil-L" data-rig-pivot="157,122">
+              <circle cx="157" cy="122" r="6.5" fill="#1a0202" opacity="0.88"/>
+              <circle cx="154" cy="119" r="1.8" fill="#ffffff" opacity="0.85"/>
+            </g>
+            <!-- Upper Eyelid L -->
+            <g id="rig-eyelid-up-L" data-rig-pivot="155,100">
+              <rect x="133" y="96" width="44" height="24" fill="#182622"/>
+              <path d="M 136 119 Q 155 122 174 118" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+            </g>
+            <!-- Lower Eyelid L -->
+            <g id="rig-eyelid-low-L" data-rig-pivot="155,144">
+              <rect x="133" y="138" width="44" height="12" fill="#1f302b"/>
+              <path d="M 136 139 Q 155 142 174 138" stroke="#0d1211" stroke-width="1.5" fill="none"/>
+            </g>
+          </g>
+          <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="none" stroke="#0d1211" stroke-width="2.5"/>
+          <path d="M 142 141 Q 155 148 168 141" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+        </g>
+
+        <!-- RIGHT EYE RIG (Half-lidded, twitching, tiny pinpoint pseudo-pupil) -->
+        <g id="rig-eye-R" data-rig-pivot="205,123">
+          <ellipse cx="205" cy="126" rx="19" ry="22" fill="url(#flyEyeBag)"/>
+          <g clip-path="url(#clip-fly-eye-R)">
+            <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#compoundEyeRed)"/>
+            <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#facetPattern)"/>
+            <path d="M 192 118 L 198 121 M 218 130 L 211 127 M 208 107 L 205 114" stroke="#ffcccc" stroke-width="1" opacity="0.65"/>
+            <g id="rig-pupil-R" data-rig-pivot="202,125">
+              <circle cx="202" cy="125" r="2.6" fill="#1a0202" opacity="0.9"/>
+            </g>
+            <!-- Drooping Upper Eyelid R -->
+            <g id="rig-eyelid-up-R" data-rig-pivot="205,121">
+              <path d="M 186 120 Q 205 126 224 118 L 222 100 L 188 100 Z" fill="#182622" stroke="#0d1211" stroke-width="1.8"/>
+            </g>
+            <!-- Lower Eyelid R -->
+            <g id="rig-eyelid-low-R" data-rig-pivot="205,143">
+              <rect x="186" y="137" width="38" height="12" fill="#1f302b"/>
+              <path d="M 188 138 Q 205 142 222 138" stroke="#0d1211" stroke-width="1.5" fill="none"/>
+            </g>
+          </g>
+          <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="none" stroke="#0d1211" stroke-width="2.5"/>
+          <path d="M 192 141 Q 205 147 218 141" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+        </g>
+
+        <!-- 2.4 FURROWED EYEBROWS -->
+        <g id="rig-brow-L" data-rig-pivot="156,102">
+          <path d="M 138 101 Q 156 109 172 99" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <g id="rig-brow-R" data-rig-pivot="204,104">
+          <path d="M 188 101 Q 204 111 222 103" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- 2.5 FLY MOUTH / PROBOSCIS & DROOL RIG -->
+        <g id="rig-mouth" data-rig-pivot="180,158">
+          <g clip-path="url(#clip-fly-mouth)">
+            <rect x="165" y="146" width="30" height="22" fill="#240608"/>
+            <!-- Retractable fleshy proboscis / labellum -->
+            <g id="rig-proboscis" data-rig-pivot="180,156">
+              <path d="M 175 150 L 173 162 C 173 166, 187 166, 187 162 L 185 150 Z" fill="#8f2d3b" stroke="#0d1211" stroke-width="1.5"/>
+              <path d="M 180 155 L 180 165" stroke="#3d0c13" stroke-width="1.2"/>
+            </g>
+          </g>
+          <!-- Mouth Rim -->
+          <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" fill="none" stroke="#0d1211" stroke-width="2"/>
+          <!-- Lower Jaw / Chin fold -->
+          <g id="rig-jaw" data-rig-pivot="180,166">
+            <path d="M 173 169 Q 180 172 187 169" stroke="#0d1211" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- Drool Strands -->
+          <g id="rig-drool-R" data-rig-pivot="187,163">
+            <path d="M 188 162 C 190 172, 192 185, 190 196 C 189 200, 186 200, 186 195 C 186 185, 185 172, 184 164 Z" fill="#a8e6cf" opacity="0.88"/>
+            <circle cx="188" cy="206" r="2.5" fill="#a8e6cf" opacity="0.88"/>
+          </g>
+          <g id="rig-drool-L" data-rig-pivot="173,163">
+            <path d="M 172 163 C 171 170, 170 178, 171 183 C 172 185, 174 184, 174 181 C 174 175, 174 168, 175 164 Z" fill="#a8e6cf" opacity="0.88"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: COMIC FX ==================== -->
+  <g id="rig-fx" data-rig-role="fx">
+    <g id="rig-fx-twitch-L" data-rig-pivot="125,105">
+      <path d="M 130 102 L 120 97 M 128 112 L 116 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="rig-fx-twitch-R" data-rig-pivot="235,105">
+      <path d="M 230 102 L 240 97 M 232 112 L 244 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="rig-fx-rumble-L" data-rig-pivot="118,305">
+      <path d="M 118 291 Q 112 298 118 305 Q 124 312 118 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+    </g>
+    <g id="rig-fx-rumble-R" data-rig-pivot="242,305">
+      <path d="M 242 291 Q 248 298 242 305 Q 236 312 242 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: SKELETAL RIG OVERLAY (Remove class="rig-hidden" to view) ==================== -->
+  <g id="rig-overlay" class="rig-hidden" pointer-events="none">
+    <!-- Spine & Neck & Head Bones -->
+    <line class="rig-bone" x1="180" y1="385" x2="180" y2="300"/>
+    <line class="rig-bone" x1="180" y1="300" x2="180" y2="192"/>
+    <line class="rig-bone" x1="180" y1="192" x2="180" y2="176"/>
+    <line class="rig-bone" x1="180" y1="176" x2="180" y2="154"/>
+    <line class="rig-bone" x1="180" y1="154" x2="180" y2="122"/>
+
+    <!-- Wing Bones -->
+    <line class="rig-bone" x1="146" y1="184" x2="92" y2="315"/>
+    <line class="rig-bone" x1="214" y1="184" x2="268" y2="315"/>
+
+    <!-- Antenna Bones -->
+    <line class="rig-bone" x1="173" y1="115" x2="169" y2="125"/>
+    <line class="rig-bone" x1="169" y1="125" x2="157" y2="137"/>
+    <line class="rig-bone" x1="187" y1="115" x2="191" y2="125"/>
+    <line class="rig-bone" x1="191" y1="125" x2="203" y2="137"/>
+
+    <!-- Upper Arm Bones -->
+    <line class="rig-bone" x1="144" y1="186" x2="102" y2="196"/>
+    <line class="rig-bone" x1="102" y1="196" x2="148" y2="214"/>
+    <line class="rig-bone" x1="216" y1="186" x2="258" y2="196"/>
+    <line class="rig-bone" x1="258" y1="196" x2="212" y2="214"/>
+
+    <!-- Middle Arm Bones -->
+    <line class="rig-bone" x1="145" y1="216" x2="110" y2="264"/>
+    <line class="rig-bone" x1="110" y1="264" x2="152" y2="302"/>
+    <line class="rig-bone" x1="215" y1="216" x2="250" y2="264"/>
+    <line class="rig-bone" x1="250" y1="264" x2="208" y2="302"/>
+
+    <!-- Leg Bones -->
+    <line class="rig-bone" x1="163" y1="382" x2="144" y2="432"/>
+    <line class="rig-bone" x1="144" y1="432" x2="138" y2="482"/>
+    <line class="rig-bone" x1="138" y1="482" x2="115" y2="486"/>
+    <line class="rig-bone" x1="197" y1="382" x2="216" y2="432"/>
+    <line class="rig-bone" x1="216" y1="432" x2="222" y2="482"/>
+    <line class="rig-bone" x1="222" y1="482" x2="245" y2="486"/>
+
+    <!-- Pivots -->
+    <circle class="rig-pivot" cx="180" cy="385" r="4"/>
+    <circle class="rig-pivot" cx="180" cy="218" r="3.5"/>
+    <circle class="rig-pivot" cx="180" cy="192" r="3.5"/>
+    <circle class="rig-pivot" cx="180" cy="176" r="3"/>
+    <circle class="rig-pivot" cx="180" cy="154" r="3.5"/>
+
+    <circle class="rig-pivot" cx="146" cy="184" r="3"/>
+    <circle class="rig-pivot" cx="214" cy="184" r="3"/>
+
+    <circle class="rig-pivot" cx="144" cy="186" r="3"/>
+    <circle class="rig-pivot" cx="102" cy="196" r="2.8"/>
+    <circle class="rig-pivot" cx="148" cy="214" r="2.5"/>
+    <circle class="rig-pivot" cx="216" cy="186" r="3"/>
+    <circle class="rig-pivot" cx="258" cy="196" r="2.8"/>
+    <circle class="rig-pivot" cx="212" cy="214" r="2.5"/>
+
+    <circle class="rig-pivot" cx="145" cy="216" r="3"/>
+    <circle class="rig-pivot" cx="110" cy="264" r="2.8"/>
+    <circle class="rig-pivot" cx="152" cy="302" r="2.5"/>
+    <circle class="rig-pivot" cx="215" cy="216" r="3"/>
+    <circle class="rig-pivot" cx="250" cy="264" r="2.8"/>
+    <circle class="rig-pivot" cx="208" cy="302" r="2.5"/>
+
+    <circle class="rig-pivot" cx="163" cy="382" r="3"/>
+    <circle class="rig-pivot" cx="144" cy="432" r="2.8"/>
+    <circle class="rig-pivot" cx="138" cy="482" r="2.5"/>
+    <circle class="rig-pivot" cx="197" cy="382" r="3"/>
+    <circle class="rig-pivot" cx="216" cy="432" r="2.8"/>
+    <circle class="rig-pivot" cx="222" cy="482" r="2.5"/>
+
+    <!-- Facial Controls -->
+    <circle class="rig-ctrl" cx="156" cy="102" r="2.5"/>
+    <circle class="rig-ctrl" cx="204" cy="104" r="2.5"/>
+    <circle class="rig-ctrl" cx="157" cy="122" r="2.5"/>
+    <circle class="rig-ctrl" cx="202" cy="125" r="2.5"/>
+    <circle class="rig-ctrl" cx="155" cy="100" r="2"/>
+    <circle class="rig-ctrl" cx="205" cy="121" r="2"/>
+    <circle class="rig-ctrl" cx="180" cy="158" r="2.8"/>
+    <circle class="rig-ctrl" cx="180" cy="156" r="2.2"/>
+    <circle class="rig-ctrl" cx="187" cy="163" r="2"/>
+    <circle class="rig-ctrl" cx="173" cy="163" r="2"/>
+
+    <!-- Key Labels -->
+    <text class="rig-label" x="186" y="388">root</text>
+    <text class="rig-label" x="228" y="300">abdomen</text>
+    <text class="rig-label" x="226" y="192">thorax</text>
+    <text class="rig-label" x="203" y="168">neck/head</text>
+    <text class="rig-label" x="174" y="122">eye.L</text>
+    <text class="rig-label" x="218" y="123">eye.R</text>
+    <text class="rig-label" x="196" y="158">proboscis</text>
+  </g>
+</svg>
