@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<radialGradient id="deepEndVoidGrad"><stop stop-color="#010102"/><stop offset=".4" stop-color="#050607"/><stop offset=".78" stop-color="#0e1013"/><stop offset="1" stop-color="#17191d"/></radialGradient>
+<linearGradient id="leftWallGrad"><stop stop-color="#3c3933"/><stop offset=".55" stop-color="#22201d"/><stop offset="1" stop-color="#0a0b0c"/></linearGradient>
+<linearGradient id="rightWallGrad"><stop stop-color="#35322d"/><stop offset=".55" stop-color="#1d1b18"/><stop offset="1" stop-color="#090a0b"/></linearGradient>
+<linearGradient id="ceilingGrad" x2="0" y2="1"><stop stop-color="#2c2a25"/><stop offset=".65" stop-color="#171719"/><stop offset="1" stop-color="#070809"/></linearGradient>
+<linearGradient id="duskLightBeam" x2="0" y2="1"><stop stop-color="#f8ca7e" stop-opacity=".48"/><stop offset=".32" stop-color="#e39f59" stop-opacity=".24"/><stop offset=".72" stop-color="#9e6d4b" stop-opacity=".07"/><stop offset="1" stop-color="#9e6d4b" stop-opacity="0"/></linearGradient>
+<radialGradient id="duskPoolGlow"><stop stop-color="#f5be6e" stop-opacity=".32"/><stop offset=".6" stop-color="#b8783e" stop-opacity=".1"/><stop offset="1" stop-color="#b8783e" stop-opacity="0"/></radialGradient>
+<linearGradient id="straightWalkwayGrad" x1="0" y1="1" x2="1" y2=".5"><stop stop-color="#6e685c"/><stop offset=".48" stop-color="#47443c"/><stop offset=".82" stop-color="#211f1b"/><stop offset="1" stop-color="#060607"/></linearGradient>
+<linearGradient id="straightCurbWallGrad" x2="0" y2="1"><stop stop-color="#48453d"/><stop offset=".6" stop-color="#25231f"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+<linearGradient id="straightSewageGrad" x1="1" y1="1" x2="0" y2=".5"><stop stop-color="#495424"/><stop offset=".38" stop-color="#2b3315"/><stop offset=".76" stop-color="#13170a"/><stop offset="1" stop-color="#030402"/></linearGradient>
+<filter id="whitePaintRough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="17" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1"/></filter>
+<pattern id="concretePores" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="12" cy="18" r="1.4" fill="#0d0e10" opacity=".35"/><circle cx="38" cy="11" r="1" fill="#fff" opacity=".06"/><circle cx="51" cy="36" r="1.6" fill="#0d0e10" opacity=".3"/><circle cx="22" cy="47" r="1.2" fill="#fff" opacity=".05"/><path d="M0 32H64" stroke="#111214" opacity=".28"/></pattern>
+<clipPath id="topManholeHoleClip"><ellipse cx="960" cy="76" rx="188" ry="50"/></clipPath>
+<clipPath id="sewageWaterOnlyClip"><polygon points="976,570 1060,570 1920,1080 1152,1080"/></clipPath>
+</defs>
+<style>
+#sewer-camera-zoom{transform-origin:960px 540px;animation:choreographSewerToText9sSafe 9s ease-in-out 1 forwards}
+@keyframes choreographSewerToText9sSafe{0%{transform:translate(0,0) scale(1)}24%{transform:translate(18px,112px) scale(1.24)}50%{transform:translate(-185px,-124px) scale(1.28)}76%{transform:translate(595px,285px) scale(1.72)}100%{transform:translate(729px,307.8px) scale(2.08)}}
+.dusk-dust-mote{animation:driftDustMote9s 9s ease-in-out 1 forwards}
+@keyframes driftDustMote9s{0%{transform:translate(0,0)}50%{transform:translate(6px,-10px)}100%{transform:translate(11px,-18px)}}
+.sewage-ripple-line{animation:shimmerSewageRipple9s 9s ease-in-out 1 forwards}
+@keyframes shimmerSewageRipple9s{0%{transform:translate(0,0);opacity:.3}50%{transform:translate(12px,7px);opacity:.42}100%{transform:translate(24px,14px);opacity:.28}}
+.sewage-item-slow{animation:driftSewageSlow9s 9s linear 1 forwards}
+@keyframes driftSewageSlow9s{0%{transform:translate(0,0)}100%{transform:translate(28px,16px)}}
+.sewage-item-medium{animation:driftSewageMedium9s 9s linear 1 forwards}
+@keyframes driftSewageMedium9s{0%{transform:translate(0,0)}100%{transform:translate(48px,28px)}}
+</style>
+<rect width="1920" height="1080" fill="#040506"/>
+<g id="sewer-camera-zoom">
+<g id="orthogonal-sewer-walls">
+<polygon points="0,0 1920,0 1060,430 860,430" fill="url(#ceilingGrad)"/>
+<polygon points="0,0 860,430 860,570 0,1080" fill="url(#leftWallGrad)"/>
+<polygon points="0,0 860,430 860,570 0,1080" fill="url(#concretePores)" opacity=".6"/>
+<polygon points="1920,0 1920,1080 1060,570 1060,430" fill="url(#rightWallGrad)"/>
+<polygon points="1920,0 1920,1080 1060,570 1060,430" fill="url(#concretePores)" opacity=".5"/>
+<rect x="860" y="430" width="200" height="140" fill="url(#deepEndVoidGrad)"/>
+<g fill="none" stroke="#08090b" opacity=".72"><polygon points="215,107.5 1705,107.5 1705,972.5 215,972.5" stroke-width="4.5"/><polygon points="430,215 1490,215 1490,865 430,865" stroke-width="3.8"/><polygon points="645,322.5 1275,322.5 1275,757.5 645,757.5" stroke-width="3"/></g>
+<g stroke-linecap="round"><path d="M0 215L860 465M1920 215L1060 465M1920 540L1060 515" stroke="#2d2b26" stroke-width="7" opacity=".55"/></g>
+<g opacity=".44" fill="none" stroke-linecap="round"><path d="M520 260C514 350 526 440 518 530" stroke="#434b24" stroke-width="9"/><path d="M685 340C680 410 690 480 684 550" stroke="#363d1d" stroke-width="6.5"/><path d="M1460 280C1466 370 1454 455 1462 545" stroke="#434b24" stroke-width="8"/><path d="M1690 140C1696 260 1682 400 1692 560" stroke="#363d1d" stroke-width="9.5"/></g>
+</g>
+<g id="straight-elevated-walkway-and-sewage">
+<polygon points="976,570 1060,570 1920,1080 1152,1080" fill="url(#straightSewageGrad)"/>
+<polygon points="976,570 1152,1080 1122,1080 966,570" fill="url(#straightCurbWallGrad)"/>
+<polygon points="0,675 860,570 966,570 1122,1080 0,1080" fill="url(#straightWalkwayGrad)"/>
+<polygon points="0,675 860,570 966,570 1122,1080 0,1080" fill="url(#concretePores)" opacity=".45"/>
+<line x1="971" y1="570" x2="1137" y2="1080" stroke="#181b0e" stroke-width="5" opacity=".88"/>
+<g id="straight-sewage-filth" clip-path="url(#sewageWaterOnlyClip)">
+<g class="sewage-ripple-line" fill="none" stroke-linecap="round"><path d="M1048 585L1895 1080" stroke="#7d8c3c" stroke-width="3" opacity=".32"/><path d="M1018 585L1645 1080" stroke="#8e9d46" stroke-width="2.6" opacity=".28"/><path d="M992 585L1395 1080" stroke="#728035" stroke-width="3" opacity=".28"/></g>
+<g class="sewage-item-slow"><ellipse cx="1310" cy="790" rx="18" ry="5" fill="#232813" opacity=".72"/><circle cx="1520" cy="835" r="4" fill="#b4bf5d" opacity=".3"/><g transform="translate(1155 688) rotate(28)" opacity=".82"><rect x="-10" y="-3.5" width="20" height="7" rx="2" fill="#8fa39e" stroke="#232926"/><rect x="10" y="-2" width="4" height="4" fill="#6b807a"/></g></g>
+<g class="sewage-item-medium"><ellipse cx="1640" cy="945" rx="26" ry="7" fill="#212612" opacity=".78"/><circle cx="1765" cy="915" r="5" fill="#b4bf5d" opacity=".26"/><path d="M1395 812Q1412 802 1426 811Q1433 822 1416 828Q1398 825 1395 812Z" fill="#7c826d" stroke="#1b1e16"/><g transform="translate(1585 922) rotate(32)"><rect x="-20" y="-6.5" width="40" height="13" rx="3.5" fill="#9cb0ab" stroke="#1d2220"/><rect x="20" y="-3.5" width="7" height="7" fill="#5a736d"/><rect x="-6" y="-6" width="11" height="12" fill="#3f6580"/></g></g>
+</g></g>
+<g id="left-wall-white-paint-text" transform="matrix(.88 .43 0 1 125 255)">
+<text x="2" y="2" fill="#0b0c0e" opacity=".45" font-family="'Be Vietnam Pro','Be Vietnam',sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" filter="url(#whitePaintRough)">CẤM ĐÁI BẬY</text>
+<text x="0" y="0" fill="#f5f4ef" fill-opacity=".95" font-family="'Be Vietnam Pro','Be Vietnam',sans-serif" font-size="38" font-weight="800" letter-spacing="1.5" filter="url(#whitePaintRough)">CẤM ĐÁI BẬY</text>
+<g fill="#f5f4ef" opacity=".38"><rect x="84" y="14" width="2.2" height="15" rx="1"/><rect x="212" y="16" width="2" height="12" rx="1"/></g></g>
+<g id="dusk-light-from-top-manhole">
+<g id="top-manhole-opening"><ellipse cx="960" cy="78" rx="198" ry="56" fill="#18191c" stroke="#2d2f34" stroke-width="5"/><g clip-path="url(#topManholeHoleClip)"><rect x="750" y="18" width="420" height="125" fill="#e8a55d"/><ellipse cx="960" cy="68" rx="170" ry="42" fill="#ffd996" opacity=".76"/><path d="M760 82Q960 122 1160 82V135H760Z" fill="#3a2c22" opacity=".55"/><path d="M875 26L855 128M1045 26L1065 128" stroke="#4a382b" stroke-width="5" opacity=".32"/></g><ellipse cx="960" cy="76" rx="188" ry="50" fill="none" stroke="#5c5549" stroke-width="4"/></g>
+<polygon points="782,108 1138,108 1445,980 475,980" fill="url(#duskLightBeam)"/><polygon points="865,114 1055,114 1230,920 690,920" fill="url(#duskLightBeam)" opacity=".65"/><ellipse cx="960" cy="805" rx="390" ry="105" fill="url(#duskPoolGlow)"/>
+<g fill="#ffe0a3" opacity=".34"><circle class="dusk-dust-mote" cx="880" cy="225" r="2.2"/><circle class="dusk-dust-mote" cx="1030" cy="205" r="1.8"/><circle class="dusk-dust-mote" cx="945" cy="295" r="2.4"/><circle class="dusk-dust-mote" cx="1085" cy="325" r="1.6"/><circle class="dusk-dust-mote" cx="820" cy="410" r="2"/><circle class="dusk-dust-mote" cx="1010" cy="510" r="2.2"/><circle class="dusk-dust-mote" cx="910" cy="615" r="1.7"/><circle class="dusk-dust-mote" cx="1125" cy="645" r="2"/></g>
+</g></g></svg>
