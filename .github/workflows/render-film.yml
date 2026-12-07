@@ -23,6 +23,25 @@ on:
         type: choice
         options:
           - scene-001.svg
+          - scene-002.svg
+          - scene-003.svg
+          - scene-004.svg
+          - scene-005.svg
+          - scene-006.svg
+          - scene-007.svg
+          - scene-008.svg
+          - scene-009.svg
+          - scene-010.svg
+          - scene-011.svg
+          - scene-012.svg
+          - scene-013.svg
+          - scene-014.svg
+          - scene-015.svg
+          - scene-016.svg
+          - scene-017.svg
+          - scene-018.svg
+          - scene-019.svg
+          - scene-020.svg
       svg_duration:
         description: Duration in seconds for the uploaded SVG scene
         required: true
