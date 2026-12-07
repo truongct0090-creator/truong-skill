@@ -12,6 +12,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 from animstudio.procedural_audio import generate_procedural_audio
+from animstudio.audio import mix_audio, probe_duration
+from animstudio.tts.vieneu import VieNeuProvider
+import xml.etree.ElementTree as ET
 
 
 def run(command: list[str]) -> None:
@@ -54,7 +57,33 @@ def render_scene(
         frame_dir = temp / "frames"
         frame_dir.mkdir()
         audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration, scene_id=svg.stem)
-        source = re.sub(r"^\s*<\?xml[^>]*\?>", "", svg.read_text(encoding="utf-8"), count=1)
+        source_text = svg.read_text(encoding="utf-8")
+        root = ET.fromstring(source_text)
+        dialogue_node = root.find("./metadata[@id='sewer-gang-dialogue']")
+        if dialogue_node is not None and dialogue_node.text:
+            dialogue_data = json.loads(dialogue_node.text)
+            provider = VieNeuProvider()
+            tracks = [{"path": audio, "start": 0.0, "volume": 0.62}]
+            voice_cache: dict[str, Path] = {}
+            for index, line in enumerate(dialogue_data.get("dialogue", []), start=1):
+                voice = str(line["voice"])
+                if voice not in voice_cache:
+                    voice_cache[voice] = temp / f"voice-{index}.wav"
+                    # Voice preset names are fixed by the Sewer Gang character cast.
+                raw_voice = temp / f"dialogue-{index:02d}.wav"
+                provider.synthesize(str(line["text"]), voice, raw_voice)
+                slot = max(0.25, float(line["end"]) - float(line["start"]))
+                speech_duration = probe_duration(raw_voice)
+                if speech_duration > slot:
+                    tempo = min(2.0, speech_duration / slot)
+                    fitted = temp / f"dialogue-{index:02d}-fit.wav"
+                    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                         "-i", str(raw_voice), "-filter:a", f"atempo={tempo:.5f}",
+                         "-ar", "48000", "-ac", "2", str(fitted)])
+                    raw_voice = fitted
+                tracks.append({"path": raw_voice, "start": float(line["start"]), "volume": 1.0})
+            audio = mix_audio(tracks, duration, temp / "scene4-full-mix.wav")
+        source = re.sub(r"^\s*<\?xml[^>]*\?>", "", source_text, count=1)
         base_href = svg.parent.as_uri().rstrip("/") + "/"
         html = (
             '<!doctype html><html><head><meta charset="utf-8">'
