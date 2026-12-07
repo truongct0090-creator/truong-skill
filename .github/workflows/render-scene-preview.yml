@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - ".github/workflows/render-scene-preview.yml"
+      - "animstudio/scene_renderer.py"
   workflow_dispatch:
     inputs:
       scene_path:
