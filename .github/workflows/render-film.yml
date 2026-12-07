@@ -94,7 +94,7 @@ jobs:
           import shutil
           import subprocess
           import tempfile
-          from pathlib import PurePosixPath
+          from pathlib import Path, PurePosixPath
           
           event = os.environ["EVENT_NAME"]
           mode = os.environ["RENDER_MODE"]
@@ -108,14 +108,14 @@ jobs:
                   svg_name = PurePosixPath(filename)
                   if len(svg_name.parts) != 1 or svg_name.suffix.lower() != ".svg":
                       raise SystemExit("Choose an SVG filename from the dropdown.")
-                  source = PurePosixPath("uploads/scenes") / filename
+                  source = Path("uploads/scenes") / filename
                   if not source.is_file():
                       raise SystemExit(f"SVG not found: {source}. Upload it to uploads/scenes/ and add its filename to the svg_file dropdown options.")
                   duration = float(os.environ["SVG_DURATION"])
                   if not 0.1 <= duration <= 3600:
                       raise SystemExit("svg_duration must be between 0.1 and 3600 seconds")
                   with tempfile.TemporaryDirectory(prefix="animstudio-svg-") as temp:
-                      project = PurePosixPath(temp) / "project"
+                      project = Path(temp) / "project"
                       project.mkdir()
                       shutil.copy2(source, project / "scene.svg")
                       (project / "film.yaml").write_text(
