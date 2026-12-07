@@ -60,10 +60,11 @@ def render_scene(
             '<!doctype html><html><head><meta charset="utf-8">'
             f'<base href="{base_href}">'
             '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}'
-            f'#stage{{width:{width}px;height:{height}px}}'
-            f'#stage>svg{{width:{width}px;height:{height}px;display:block;overflow:hidden}}'
+            f'#stage{{width:{width}px;height:{height}px;display:flex;align-items:center;justify-content:center}}'
+            f'#stage>svg{{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block;overflow:hidden}}'
             '</style></head><body><div id="stage">'
             + source
+            + '<style id="renderer-root-svg-override">#stage>svg{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;display:block}</style>'
             + '</div><script>'
             'window.__setFrame=async(t)=>{'
             'const animations=document.getAnimations();'
