@@ -59,10 +59,14 @@ def render_scene(
         audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration, scene_id=svg.stem)
         source_text = svg.read_text(encoding="utf-8")
         root = ET.fromstring(source_text)
-        dialogue_node = root.find("./metadata[@id='sewer-gang-dialogue']")
-        if dialogue_node is not None and dialogue_node.text:
-            dialogue_data = json.loads(dialogue_node.text)
+        dialogue_node = root.find("./{http://www.w3.org/2000/svg}metadata[@id='sewer-gang-dialogue']")
+        if dialogue_node is None or not (dialogue_node.text or "").strip():
+            raise RuntimeError("Missing Sewer Gang dialogue metadata; refusing to render a video without TTS.")
+        dialogue_data = json.loads(dialogue_node.text)
+        if not dialogue_data.get("dialogue"):
+            raise RuntimeError("Sewer Gang dialogue metadata contains no dialogue lines; refusing silent TTS render.")
             provider = VieNeuProvider()
+            print(f"Generating TTS for {len(dialogue_data['dialogue'])} dialogue cues.", flush=True)
             tracks = [{"path": audio, "start": 0.0, "volume": 0.62}]
             voice_cache: dict[str, Path] = {}
             for index, line in enumerate(dialogue_data.get("dialogue", []), start=1):
@@ -71,6 +75,7 @@ def render_scene(
                     voice_cache[voice] = temp / f"voice-{index}.wav"
                     # Voice preset names are fixed by the Sewer Gang character cast.
                 raw_voice = temp / f"dialogue-{index:02d}.wav"
+                print(f"TTS cue {index}/{len(dialogue_data['dialogue'])}: {voice}", flush=True)
                 provider.synthesize(str(line["text"]), voice, raw_voice)
                 slot = max(0.25, float(line["end"]) - float(line["start"]))
                 speech_duration = probe_duration(raw_voice)
