@@ -43,9 +43,9 @@ pytest
 
 ## GitHub Actions
 
-Open **Actions → Render film → Run workflow**. Choose **film-project** to render a project directory, or **uploaded-svg** to render one SVG from `uploads/scenes/`. In uploaded-SVG mode, select the filename, set its duration, and choose the MP4 output filename. The workflow installs FFmpeg, Python dependencies, Chromium and VieNeu; validates and renders the MP4; and uploads it as the `animation-film-mp4` artifact. See [uploads/scenes](uploads/scenes/README.md) for upload instructions and the dropdown limitation.
+Open **Actions → Render film → Run workflow**. Choose **film-project** to render a project directory, or **uploaded-scene** to render one uploaded HTML/SVG animation from `uploads/scenes/`. Select the scene filename and MP4 output name; the scene duration is read from its own HTML code, so no duration needs to be entered. The workflow renders deterministic frames in Chromium at 24 fps, encodes 1920×1080 H.264 video with silent AAC audio, and uploads the `animation-film-mp4` artifact. See [uploads/scenes](uploads/scenes/README.md) for upload instructions and the static-dropdown limitation.
 
-Pushing a new or updated film under `projects/` starts the film render workflow. Single SVG previews are started manually from **Actions → Render SVG scene preview** by supplying the SVG path. The Hugging Face model cache is retained between runs to reduce repeated downloads.
+Pushing a new or updated film under `projects/` starts the film render workflow. The Hugging Face model cache is retained between runs to reduce repeated downloads.
 
 ## Add a film
 
