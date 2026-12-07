@@ -185,9 +185,59 @@ def generate_procedural_audio(output: Path, duration: float = 14.0, sample_rate:
                     right += crunch
 
         elif scene_id == "canh-004":
-            # Scene 4 dialogue scene: keep only the shared quiet underscore.
-            # Do not add invented Foley; character dialogue is handled separately.
-            pass
+            # Scene 4 Foley follows visible actions; the shared music bed above
+            # is intentionally identical to scenes 1-3.
+            # Cigarette ember/finger movement and lazy fly-wing flutter.
+            for at, length in ((0.65, 0.75), (18.5, 0.55)):
+                u = (t - at) / length
+                if 0 <= u <= 1:
+                    env = math.sin(math.pi * u)
+                    crackle = (rng.random() * 2 - 1) * 0.022 * env
+                    flutter = 0.018 * env * _tone(t, 150 + 35 * math.sin(2 * math.pi * 3 * t))
+                    left += crackle + flutter * 0.85
+                    right += crackle * 0.75 + flutter
+            # Mosquito wing buzz while perched on the swaying wire.
+            u = (t - 10.6) / 4.7
+            if 0 <= u <= 1:
+                pulse = 0.5 + 0.5 * math.sin(2 * math.pi * 34 * t)
+                buzz = 0.028 * pulse * (_tone(t, 760) + 0.42 * _tone(t, 1120))
+                left += buzz * 0.82
+                right += buzz
+                wire = 0.014 * math.sin(2 * math.pi * (180 - 50 * u) * (t - 10.6)) * math.exp(-1.8 * u)
+                left += wire
+                right += wire * 0.8
+            # Mouse keeps chewing the stale bread under the first exchange.
+            for bite_at in (15.9, 16.35, 17.0, 22.7, 23.15, 24.0, 25.1):
+                bite_t = t - bite_at
+                if 0 <= bite_t <= 0.18:
+                    env = math.exp(-20 * bite_t)
+                    crunch = (rng.random() * 2 - 1) * 0.065 * env
+                    crunch += 0.022 * _tone(bite_t, 235) * env
+                    left += crunch * 0.9
+                    right += crunch
+            # Roach shifts on the cardboard before sitting upright.
+            for at, length in ((33.9, 0.7), (44.0, 0.4)):
+                u = (t - at) / length
+                if 0 <= u <= 1:
+                    env = math.sin(math.pi * u)
+                    rustle = (rng.random() * 2 - 1) * 0.035 * env
+                    creak = 0.025 * _tone(t, 95 + 25 * u) * env
+                    left += rustle * 0.75 + creak
+                    right += rustle + creak
+            # Group laughter, then the roach's quick angry walk-off.
+            laugh = t - 39.7
+            if 0 <= laugh <= 4.3:
+                pulse = max(0.0, math.sin(2 * math.pi * 3.2 * laugh)) ** 3
+                chuckle = (rng.random() * 2 - 1) * 0.018 * pulse
+                left += chuckle * 0.9
+                right += chuckle
+            for step_at in (44.35, 45.15, 46.0, 46.85, 47.55):
+                step_t = t - step_at
+                if 0 <= step_t <= 0.22:
+                    thud = 0.075 * math.exp(-17 * step_t) * _tone(step_t, 58)
+                    scuff = (rng.random() * 2 - 1) * 0.028 * math.exp(-12 * step_t)
+                    left += thud + scuff * 0.8
+                    right += thud + scuff
 
         else:
             raise ValueError(f"Unsupported scene audio profile: {scene_id}")
