@@ -184,6 +184,11 @@ def generate_procedural_audio(output: Path, duration: float = 14.0, sample_rate:
                     left += crunch * 0.9
                     right += crunch
 
+        elif scene_id == "canh-004":
+            # Scene 4 dialogue scene: keep only the shared quiet underscore.
+            # Do not add invented Foley; character dialogue is handled separately.
+            pass
+
         else:
             raise ValueError(f"Unsupported scene audio profile: {scene_id}")
 
