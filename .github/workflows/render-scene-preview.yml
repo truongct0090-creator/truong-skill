@@ -6,12 +6,12 @@ on:
       scene_path:
         description: SVG scene path
         required: true
-        default: buidoiongcong-canh/phancanh1/canh-001.svg
+        default: buidoiongcong-canh/phancanh1/canh-004.svg
         type: string
       output_name:
         description: Output MP4 filename
         required: true
-        default: canh-001-2k.mp4
+        default: canh-004-2k.mp4
         type: string
   push:
     branches: [main]
@@ -48,7 +48,7 @@ jobs:
             SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" | grep -E '^buidoiongcong-canh/.+\.svg$' | sort | tail -n 1 || true)"
             if [ -z "$SCENE" ]; then
               # Audio-engine or workflow-only changes still need a real scene render.
-              SCENE="buidoiongcong-canh/phancanh1/canh-001.svg"
+              SCENE="buidoiongcong-canh/phancanh1/canh-004.svg"
             fi
             BASE="$(basename "$SCENE" .svg)"
             OUTPUT="${BASE}-2k.mp4"
