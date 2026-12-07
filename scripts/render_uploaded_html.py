@@ -27,7 +27,7 @@ def main() -> None:
 
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="animstudio-html-") as temp:
-        frames = Path(temp) / "frame-%06d.png"
+        frame_pattern = str(Path(temp) / "frame-%06d.png")
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch()
             page = browser.new_page(
@@ -51,13 +51,13 @@ def main() -> None:
             for index in range(frame_count):
                 timestamp = min(index / args.fps, duration)
                 page.evaluate("(t) => window.__animstudioRenderAt(t)", timestamp)
-                page.screenshot(path=str(frames % (index + 1)), animations="disabled")
+                page.screenshot(path=str(Path(temp) / f"frame-{index + 1:06d}.png"), animations="disabled")
             browser.close()
 
         subprocess.run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-framerate", str(args.fps), "-i", str(frames),
+                "-framerate", str(args.fps), "-i", frame_pattern,
                 "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
                 "-map", "0:v:0", "-map", "1:a:0",
                 "-frames:v", str(frame_count), "-t", f"{duration:.6f}",
