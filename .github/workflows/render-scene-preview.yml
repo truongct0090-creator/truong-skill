@@ -47,8 +47,8 @@ jobs:
           else
             SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" | grep -E '^buidoiongcong-canh/.+\.svg$' | sort | tail -n 1 || true)"
             if [ -z "$SCENE" ]; then
-              echo "No changed scene SVG was found in this push; refusing to fall back to canh-001." >&2
-              exit 1
+              # Audio-engine or workflow-only changes still need a real scene render.
+              SCENE="buidoiongcong-canh/phancanh1/canh-001.svg"
             fi
             BASE="$(basename "$SCENE" .svg)"
             OUTPUT="${BASE}-2k.mp4"
