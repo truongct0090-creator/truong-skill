@@ -1,0 +1,63 @@
+name: Generate VieNeu voice previews
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "animstudio/tts/**"
+      - "animstudio/cli.py"
+      - "pyproject.toml"
+      - ".github/workflows/voice-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vieneu-voice-previews
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_HOME: ${{ github.workspace }}/.cache/huggingface
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Cache VieNeu model
+        uses: actions/cache@v4
+        with:
+          path: .cache/huggingface
+          key: vieneu-v3-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: vieneu-v3-${{ runner.os }}-
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install project and VieNeu
+        run: python -m pip install .
+      - name: Generate a sample for every preset voice
+        run: python -m animstudio preview-voices --output-dir dist/voice-previews
+      - name: Convert samples to compact MP3 files
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(dist/voice-previews/*.wav)
+          if (( ${#files[@]} == 0 )); then
+            echo "No WAV voice previews were generated."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            ffmpeg -hide_banner -loglevel error -y -i "$file" -codec:a libmp3lame -b:a 128k "${file%.wav}.mp3"
+            rm "$file"
+          done
+      - name: Upload playable voice previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: vieneu-voice-previews
+          path: dist/voice-previews/
+          if-no-files-found: error
+          retention-days: 30
