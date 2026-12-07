@@ -78,8 +78,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RENDER_MODE: ${{ inputs.render_mode || 'film-project' }}
           PROJECT_INPUT: ${{ inputs.project_path || '' }}
-          SVG_INPUT: ${{ inputs.scene_file || '' }}
-          SVG_DURATION: ${{ inputs.svg_duration || '5' }}
+          SCENE_INPUT: ${{ inputs.scene_file || '' }}
           OUTPUT_INPUT: ${{ inputs.output_name || '' }}
           BEFORE_SHA: ${{ github.event.before || '' }}
           HEAD_SHA: ${{ github.sha }}
