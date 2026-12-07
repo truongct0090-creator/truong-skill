@@ -6,6 +6,7 @@ from pathlib import Path
 from animstudio.project import load_project, validate_project
 from animstudio.renderer import render_project
 from animstudio.tts.vieneu import VieNeuProvider
+from animstudio.tts.preview import generate_voice_previews
 
 
 def main() -> None:
@@ -24,11 +25,25 @@ def main() -> None:
 
     commands.add_parser("voices", help="List all installed VieNeu v3 preset voices")
 
+    previews = commands.add_parser(
+        "preview-voices", help="Generate one audio sample for every installed VieNeu preset voice"
+    )
+    previews.add_argument("--output-dir", type=Path, default=Path("dist/voice-previews"))
+    previews.add_argument(
+        "--text",
+        default="Chào mọi người! Hôm nay chúng ta cùng xem chuyện gì đang xảy ra ở khu phố nhé.",
+    )
+
     args = parser.parse_args()
     try:
         if args.command == "voices":
             for voice in VieNeuProvider().voices():
                 print(f"{voice['name']} ({voice['id']})")
+            return
+
+        if args.command == "preview-voices":
+            generated = generate_voice_previews(args.output_dir, args.text)
+            print(f"Generated {len(generated)} voice previews in {args.output_dir}")
             return
 
         project = load_project(args.project)
