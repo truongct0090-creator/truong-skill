@@ -5,8 +5,18 @@ import pytest
 from animstudio.project import load_project, validate_project
 
 
-def test_example_project_is_valid():
-    project = load_project(ROOT / "projects" / "example")
+def test_minimal_project_is_valid(tmp_path):
+    (tmp_path / "scenes").mkdir()
+    (tmp_path / "scenes" / "scene.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8"
+    )
+    (tmp_path / "film.yaml").write_text(
+        "title: Temporary test project\n"
+        "video: {width: 1920, height: 1080, fps: 24}\n"
+        "scenes:\n  - {id: scene-001, svg: scenes/scene.svg, duration: 1}\n",
+        encoding="utf-8",
+    )
+    project = load_project(tmp_path)
     validate_project(project)
     assert (project.width, project.height) == (1920, 1080)
     assert len(project.scenes) == 1
