@@ -4,22 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       scene_path:
-        description: SVG scene path
+        description: Exact SVG scene path to render
         required: true
-        default: buidoiongcong-canh/phancanh1/canh-004.svg
         type: string
-      output_name:
-        description: Output MP4 filename
-        required: true
-        default: canh-004-2k.mp4
-        type: string
-  push:
-    branches: [main]
-    paths:
-      - "buidoiongcong-canh/**/*.svg"
-      - "animstudio/procedural_audio.py"
-      - "animstudio/scene_renderer.py"
-      - ".github/workflows/render-scene-preview.yml"
 
 permissions:
   contents: read
@@ -35,24 +22,10 @@ jobs:
       - name: Select scene and read its timeline
         id: scene
         env:
-          EVENT_NAME: ${{ github.event_name }}
           INPUT_SCENE: ${{ inputs.scene_path }}
-          INPUT_OUTPUT: ${{ inputs.output_name }}
-          BEFORE_SHA: ${{ github.event.before }}
-          AFTER_SHA: ${{ github.sha }}
         run: |
-          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
-            SCENE="$INPUT_SCENE"
-            OUTPUT="$INPUT_OUTPUT"
-          else
-            SCENE="$(git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" | grep -E '^buidoiongcong-canh/.+\.svg$' | sort | tail -n 1 || true)"
-            if [ -z "$SCENE" ]; then
-              # Audio-engine or workflow-only changes still need a real scene render.
-              SCENE="buidoiongcong-canh/phancanh1/canh-004.svg"
-            fi
-            BASE="$(basename "$SCENE" .svg)"
-            OUTPUT="${BASE}-2k.mp4"
-          fi
+          SCENE="$INPUT_SCENE"
+          OUTPUT="$(basename "$SCENE" .svg)-2k.mp4"
           python - "$SCENE" "$OUTPUT" <<'PY'
           import pathlib, re, sys
           scene, output = sys.argv[1:]
