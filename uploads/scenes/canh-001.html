@@ -625,9 +625,16 @@
         requestAnimationFrame(loop);
       }
 
-      // Render khung đầu tiên ngay lập tức và bắt đầu vòng lặp
-      renderAtTime(0);
-      requestAnimationFrame(loop);
+      // Chế độ capture cho renderer: điều khiển khung hình theo timestamp chính xác.
+      if (window.__ANIMSTUDIO_CAPTURE__ === true) {
+        window.__ANIMSTUDIO_DURATION__ = TOTAL_DURATION;
+        window.__animstudioRenderAt = (timeSeconds) => renderAtTime(timeSeconds);
+        renderAtTime(0);
+      } else {
+        // Render khung đầu tiên ngay lập tức và bắt đầu vòng lặp phát thông thường.
+        renderAtTime(0);
+        requestAnimationFrame(loop);
+      }
     })();
   </script>
 </body>
