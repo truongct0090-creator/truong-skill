@@ -3,13 +3,33 @@ name: Render film
 on:
   workflow_dispatch:
     inputs:
+      render_mode:
+        description: Choose a film project or one uploaded SVG scene
+        required: true
+        default: film-project
+        type: choice
+        options:
+          - film-project
+          - uploaded-svg
       project_path:
-        description: Film project folder, e.g. projects/my-film
+        description: Film project folder (used in film-project mode)
         required: true
         default: projects/my-film
         type: string
+      svg_file:
+        description: SVG file in uploads/scenes (used in uploaded-svg mode)
+        required: true
+        default: scene-001.svg
+        type: choice
+        options:
+          - scene-001.svg
+      svg_duration:
+        description: Duration in seconds for the uploaded SVG scene
+        required: true
+        default: 5
+        type: number
       output_name:
-        description: MP4 filename (manual runs only)
+        description: MP4 filename
         required: true
         default: film.mp4
         type: string
@@ -57,10 +77,13 @@ jobs:
         run: python -m pip install .
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
-      - name: Validate, render and verify every changed film
+      - name: Validate, render and verify
         env:
           EVENT_NAME: ${{ github.event_name }}
+          RENDER_MODE: ${{ inputs.render_mode || 'film-project' }}
           PROJECT_INPUT: ${{ inputs.project_path || '' }}
+          SVG_INPUT: ${{ inputs.svg_file || '' }}
+          SVG_DURATION: ${{ inputs.svg_duration || '5' }}
           OUTPUT_INPUT: ${{ inputs.output_name || '' }}
           BEFORE_SHA: ${{ github.event.before || '' }}
           HEAD_SHA: ${{ github.sha }}
@@ -68,60 +91,83 @@ jobs:
           python - <<'PY'
           import json
           import os
+          import shutil
           import subprocess
+          import tempfile
           from pathlib import PurePosixPath
-
+          
           event = os.environ["EVENT_NAME"]
+          mode = os.environ["RENDER_MODE"]
+          output_name = os.environ["OUTPUT_INPUT"] if event == "workflow_dispatch" else ""
           if event == "workflow_dispatch":
-              projects = [os.environ["PROJECT_INPUT"]]
+              output = PurePosixPath(output_name)
+              if len(output.parts) != 1 or not output.name.endswith(".mp4"):
+                  raise SystemExit("output_name must be a simple .mp4 filename")
+              if mode == "uploaded-svg":
+                  filename = os.environ["SVG_INPUT"]
+                  svg_name = PurePosixPath(filename)
+                  if len(svg_name.parts) != 1 or svg_name.suffix.lower() != ".svg":
+                      raise SystemExit("Choose an SVG filename from the dropdown.")
+                  source = PurePosixPath("uploads/scenes") / filename
+                  if not source.is_file():
+                      raise SystemExit(f"SVG not found: {source}. Upload it to uploads/scenes/ and add its filename to the svg_file dropdown options.")
+                  duration = float(os.environ["SVG_DURATION"])
+                  if not 0.1 <= duration <= 3600:
+                      raise SystemExit("svg_duration must be between 0.1 and 3600 seconds")
+                  with tempfile.TemporaryDirectory(prefix="animstudio-svg-") as temp:
+                      project = PurePosixPath(temp) / "project"
+                      project.mkdir()
+                      shutil.copy2(source, project / "scene.svg")
+                      (project / "film.yaml").write_text(
+                          "title: Uploaded SVG preview\n"
+                          "id: uploaded-svg-preview\n"
+                          "video:\n  width: 1920\n  height: 1080\n  fps: 24\n"
+                          "scenes:\n  - id: uploaded-scene\n    svg: scene.svg\n"
+                          f"    duration: {duration}\n",
+                          encoding="utf-8",
+                      )
+                      target = f"dist/{output_name}"
+                      os.makedirs("dist", exist_ok=True)
+                      subprocess.run(["python", "-m", "animstudio", "validate", str(project)], check=True)
+                      subprocess.run(["python", "-m", "animstudio", "render", str(project), "--output", target], check=True)
+              else:
+                  project = os.environ["PROJECT_INPUT"]
+                  folder = PurePosixPath(project)
+                  if len(folder.parts) != 2 or folder.parts[0] != "projects" or ".." in folder.parts:
+                      raise SystemExit(f"Invalid project path: {project}")
+                  if not os.path.isdir(project):
+                      raise SystemExit(f"Project directory does not exist: {project}")
+                  target = f"dist/{output_name}"
+                  subprocess.run(["python", "-m", "animstudio", "validate", project], check=True)
+                  subprocess.run(["python", "-m", "animstudio", "render", project, "--output", target], check=True)
           else:
               before = os.environ.get("BEFORE_SHA", "")
               head = os.environ["HEAD_SHA"]
               if not before or set(before) == {"0"}:
-                  changed = subprocess.check_output(
-                      ["git", "ls-tree", "-r", "--name-only", head], text=True
-                  ).splitlines()
+                  changed = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", head], text=True).splitlines()
               else:
-                  changed = subprocess.check_output(
-                      ["git", "diff", "--name-only", before, head], text=True
-                  ).splitlines()
+                  changed = subprocess.check_output(["git", "diff", "--name-only", before, head], text=True).splitlines()
               projects = sorted({
                   "/".join(PurePosixPath(item).parts[:2])
                   for item in changed
-                  if len(PurePosixPath(item).parts) >= 3
-                  and PurePosixPath(item).parts[0] == "projects"
+                  if len(PurePosixPath(item).parts) >= 3 and PurePosixPath(item).parts[0] == "projects"
               })
               projects = [project for project in projects if os.path.isdir(project)]
               if not projects:
                   print("Only deleted project files changed; no render is required.")
                   raise SystemExit(0)
-
-          for project in projects:
-              folder = PurePosixPath(project)
-              if len(folder.parts) != 2 or folder.parts[0] != "projects" or ".." in folder.parts:
-                  raise SystemExit(f"Invalid project path: {project}")
-              if not os.path.isdir(project):
-                  raise SystemExit(f"Project directory does not exist: {project}")
-
-              if event == "workflow_dispatch":
-                  output_name = os.environ["OUTPUT_INPUT"]
-                  output = PurePosixPath(output_name)
-                  if len(output.parts) != 1 or not output.name.endswith(".mp4"):
-                      raise SystemExit("output_name must be a simple .mp4 filename")
-              else:
-                  output_name = f"{folder.name}.mp4"
-
-              target = f"dist/{output_name}"
-              print(f"Validating {project}")
-              subprocess.run(["python", "-m", "animstudio", "validate", project], check=True)
-              print(f"Rendering {project} -> {target}")
-              subprocess.run(
-                  ["python", "-m", "animstudio", "render", project, "--output", target],
-                  check=True,
-              )
+              os.makedirs("dist", exist_ok=True)
+              for project in projects:
+                  folder = PurePosixPath(project)
+                  target = f"dist/{folder.name}.mp4"
+                  subprocess.run(["python", "-m", "animstudio", "validate", project], check=True)
+                  subprocess.run(["python", "-m", "animstudio", "render", project, "--output", target], check=True)
+          
+          target = f"dist/{output_name}" if event == "workflow_dispatch" else None
+          targets = [target] if target else [f"dist/{PurePosixPath(p).name}.mp4" for p in projects]
+          for target in targets:
               probe = subprocess.check_output(
-                  ["ffprobe", "-v", "error", "-show_entries",
-                   "stream=codec_type,codec_name,width,height", "-of", "json", target],
+                  ["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,codec_name,width,height", "-of", "json", target],
                   text=True,
               )
               streams = json.loads(probe)["streams"]
