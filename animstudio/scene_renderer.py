@@ -53,7 +53,7 @@ def render_scene(
         temp = Path(tmp)
         frame_dir = temp / "frames"
         frame_dir.mkdir()
-        audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration)
+        audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration, scene_id=svg.stem)
         source = re.sub(r"^\s*<\?xml[^>]*\?>", "", svg.read_text(encoding="utf-8"), count=1)
         base_href = svg.parent.as_uri().rstrip("/") + "/"
         html = (
