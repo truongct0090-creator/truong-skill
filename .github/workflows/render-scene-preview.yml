@@ -53,8 +53,14 @@ jobs:
           cache: pip
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - name: Install renderer dependencies
-        run: python -m pip install "playwright>=1.48"
+      - name: Cache VieNeu model files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vieneu-v3-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: vieneu-v3-${{ runner.os }}-
+      - name: Install renderer and Vietnamese TTS dependencies
+        run: python -m pip install .
       - name: Install Chromium
         run: python -m playwright install --with-deps chromium
       - name: Render selected SVG directly at native 2K, 60 fps
