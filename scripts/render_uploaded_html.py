@@ -57,7 +57,7 @@ def main() -> None:
         subprocess.run(
             [
                 "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-framerate", str(args.fps), "-i", frame_pattern,
+                "-framerate", str(args.fps), "-start_number", "1", "-i", frame_pattern,
                 "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
                 "-map", "0:v:0", "-map", "1:a:0",
                 "-frames:v", str(frame_count), "-t", f"{duration:.6f}",
