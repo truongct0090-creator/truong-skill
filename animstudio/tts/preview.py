@@ -31,7 +31,7 @@ def generate_voice_previews(output_dir: Path, sample_text: str = DEFAULT_SAMPLE)
         voice_id = voice["id"]
         filename = f"{index:02d}-{_slug(name)}-{_slug(voice_id)}.wav"
         output = output_dir / filename
-        provider.synthesize(sample_text, name, output)
+        provider.synthesize(sample_text, voice["id"], output)
         manifest.append({
             "index": str(index),
             "name": name,
