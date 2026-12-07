@@ -569,8 +569,15 @@
         ro.observe(outerBackdrop);
       }
 
-      renderFrameAt(0);
-      requestAnimationFrame(onFrame);
+      // Chế độ capture cho renderer: điều khiển khung hình theo timestamp chính xác.
+      if (window.__ANIMSTUDIO_CAPTURE__ === true) {
+        window.__ANIMSTUDIO_DURATION__ = DURATION_S;
+        window.__animstudioRenderAt = (timeSeconds) => renderFrameAt(timeSeconds);
+        renderFrameAt(0);
+      } else {
+        renderFrameAt(0);
+        requestAnimationFrame(onFrame);
+      }
     })();
   </script>
 </body>
