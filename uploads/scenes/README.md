@@ -1,13 +1,23 @@
-# Uploaded SVG scenes
+# Uploaded animation scenes
 
-Upload individual animated SVG files into this folder.
+Upload complete animated HTML/SVG scene files into this folder.
 
-When starting **Actions → Render film → Run workflow**:
-1. Set **Render mode** to `uploaded-svg`.
-2. Choose the SVG filename from the **SVG file** dropdown.
-3. Set the scene duration in seconds and the MP4 output filename.
-4. Run the workflow and download the `animation-film-mp4` artifact.
+## Run a scene
 
-The GitHub Actions `workflow_dispatch` form only supports static dropdown choices; it cannot populate a dropdown dynamically from files in the repository. Whenever you add an SVG with a new filename, add that filename to the `svg_file.options` list in `.github/workflows/render-film.yml`. The dropdown includes `scene-001.svg` through `scene-020.svg`. Upload your files using one of these filenames to select them immediately. For a different filename, add it to the `svg_file.options` list in `.github/workflows/render-film.yml`.
+1. Open **Actions → Render film → Run workflow**.
+2. Set **Render mode** to `uploaded-scene`.
+3. Choose `canh-001.html` or `canh-002.html` from the **Scene file** dropdown.
+4. Set the MP4 output filename and run the workflow.
+5. Download the `animation-film-mp4` artifact when the workflow finishes.
 
-Uploaded-SVG mode renders the selected SVG as one scene for the configured duration, with a silent audio track. It does not load a film project's dialogue, character profiles, or music tracks.
+The renderer reads the duration declared inside each HTML scene. There is no separate duration input. It opens the HTML in Chromium and asks the scene's own animation code to render each timestamp deterministically, then encodes the frames as 1920×1080 H.264 video at 24 fps with a silent AAC audio track.
+
+## Adding more scenes
+
+GitHub Actions' `workflow_dispatch` dropdown is static and cannot discover repository files dynamically. When uploading another HTML scene, add its filename to the `scene_file.options` list in `.github/workflows/render-film.yml`. The HTML file must expose a deterministic capture hook in the same format as the current scenes:
+
+- Set `window.__ANIMSTUDIO_DURATION__` to the scene duration in seconds.
+- Set `window.__animstudioRenderAt(timeSeconds)` to render the complete scene at that timestamp.
+- When `window.__ANIMSTUDIO_CAPTURE__` is true, do not start a real-time `requestAnimationFrame` playback loop.
+
+Keep the normal real-time playback path for opening the HTML in a browser. The renderer executes the capture hook at 24 frames per second and uses the duration embedded in the HTML.
