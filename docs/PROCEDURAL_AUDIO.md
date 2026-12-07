@@ -11,8 +11,8 @@ Requirements: Python 3.11+, FFmpeg/ffprobe, Chromium and Playwright.
 ```bash
 python -m pip install "playwright>=1.48"
 python -m playwright install chromium
-python -m animstudio.scene_renderer buidoiongcong-canh/phancanh1/canh-001.svg \
-  --output dist/canh-001-2k.mp4 --duration 14 --fps 60 \
+python -m animstudio.scene_renderer projects/my-film/scenes/scene-001.svg \
+  --output dist/scene-001-2k.mp4 --duration 14 --fps 60 \
   --width 2560 --height 1440 --supersample 2
 ```
 
@@ -35,10 +35,6 @@ from animstudio.procedural_audio import generate_procedural_audio
 generate_procedural_audio(Path("dist/my-original-score.wav"), duration=30.0)
 ```
 
-The first-pass soundtrack contains an ambient music bed, passing-car whooshes,
-a rising camera-dive rush and a metallic manhole resonance. Adjust the chord
-progression, note motif, SFX timings and levels in
-`animstudio/procedural_audio.py` as the film's sound direction develops.
+The generator contains an ambient music bed and reusable synthesized sound-effect profiles. Adjust the chord progression, note motif, SFX timings and levels in `animstudio/procedural_audio.py` as the film's sound direction develops.
 
-A push affecting scene SVGs or renderer/audio code automatically runs the
-**Render SVG scene preview** workflow and uploads a 30-day MP4 artifact.
+Start **Render SVG scene preview** manually from GitHub Actions and provide the relative path to the SVG scene. The workflow uploads a 30-day MP4 artifact.

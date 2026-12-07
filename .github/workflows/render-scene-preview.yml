@@ -2,10 +2,6 @@
 name: Render SVG scene preview
 
 on:
-  push:
-    paths:
-      - ".github/workflows/render-scene-preview.yml"
-      - "animstudio/scene_renderer.py"
   workflow_dispatch:
     inputs:
       scene_path:
@@ -27,7 +23,7 @@ jobs:
       - name: Select scene and read its timeline
         id: scene
         env:
-          INPUT_SCENE: ${{ inputs.scene_path || 'buidoiongcong-canh/phancanh1/canh-004.svg' }}
+          INPUT_SCENE: ${{ inputs.scene_path }}
         run: |
           SCENE="$INPUT_SCENE"
           OUTPUT="$(basename "$SCENE" .svg)-2k.mp4"

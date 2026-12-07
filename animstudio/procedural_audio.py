@@ -22,8 +22,8 @@ def _tone(t: float, freq: float, phase: float = 0.0) -> float:
     return math.sin(2 * math.pi * freq * t + phase)
 
 
-def generate_procedural_audio(output: Path, duration: float = 14.0, sample_rate: int = 48000, scene_id: str = "canh-001") -> Path:
-    """Create a stereo WAV with original ambient music and timed street/manhole SFX."""
+def generate_procedural_audio(output: Path, duration: float = 14.0, sample_rate: int = 48000, scene_id: str = "generic") -> Path:
+    """Create a stereo WAV with an original music bed and optional scene SFX profile."""
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     rng = random.Random(20261206)

@@ -45,11 +45,11 @@ pytest
 
 Open **Actions → Render film → Run workflow**. Choose the project directory and output filename. The workflow installs FFmpeg, Python dependencies, Chromium and VieNeu; validates the project; renders the MP4; and uploads it as the `animation-film-mp4` artifact.
 
-Pushing changes under `projects/` or `animstudio/` also starts a render. The Hugging Face model cache is retained between runs to reduce repeated downloads.
+Pushing a new or updated film under `projects/` starts the film render workflow. Single SVG previews are started manually from **Actions → Render SVG scene preview** by supplying the SVG path. The Hugging Face model cache is retained between runs to reduce repeated downloads.
 
 ## Add a film
 
-Copy `projects/example/` to `projects/<film-id>/`, then create `film.yaml`, character profiles, dialogue lines, and SVG scenes. See [the project format](docs/PROJECT_FORMAT.md), [architecture](docs/ARCHITECTURE.md), and [contribution guide](CONTRIBUTING.md).
+Create `projects/<film-id>/`, then add `film.yaml`, character profiles, dialogue lines, and SVG scenes. See [the project format](docs/PROJECT_FORMAT.md), [architecture](docs/ARCHITECTURE.md), and [contribution guide](CONTRIBUTING.md).
 
 ## VieNeu v3 note
 
@@ -57,7 +57,7 @@ VieNeu's hosted Cloud API retired engine v3. This repository deliberately uses t
 
 ## Project status
 
-This repository is the reusable production engine. The example project is a technical render test, not a film story. Film-specific scripts, characters, locations, and SVG animation will be developed collaboratively after the engine is verified.
+This repository contains the reusable production engine only. Story scripts, characters, locations, SVG scenes, dialogue, generated audio and rendered MP4 files belong in a project folder and can be replaced for each new story.
 
 ## License
 

@@ -6,7 +6,7 @@ on:
       project_path:
         description: Film project folder, e.g. projects/my-film
         required: true
-        default: projects/example
+        default: projects/my-film
         type: string
       output_name:
         description: MP4 filename (manual runs only)

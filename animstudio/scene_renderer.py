@@ -59,21 +59,17 @@ def render_scene(
         audio = generate_procedural_audio(temp / "procedural-soundtrack.wav", duration, scene_id=svg.stem)
         source_text = svg.read_text(encoding="utf-8")
         root = ET.fromstring(source_text)
-        dialogue_node = root.find("./{http://www.w3.org/2000/svg}metadata[@id='sewer-gang-dialogue']")
+        dialogue_node = root.find("./{http://www.w3.org/2000/svg}metadata[@id='animstudio-dialogue']")
         if dialogue_node is None or not (dialogue_node.text or "").strip():
-            raise RuntimeError("Missing Sewer Gang dialogue metadata; refusing to render a video without TTS.")
+            raise RuntimeError("Missing animstudio-dialogue metadata; refusing to render a video without TTS.")
         dialogue_data = json.loads(dialogue_node.text)
         if not dialogue_data.get("dialogue"):
-            raise RuntimeError("Sewer Gang dialogue metadata contains no dialogue lines; refusing silent TTS render.")
+            raise RuntimeError("animstudio-dialogue metadata contains no dialogue lines; refusing silent TTS render.")
         provider = VieNeuProvider()
         print(f"Generating TTS for {len(dialogue_data['dialogue'])} dialogue cues.", flush=True)
         tracks = [{"path": audio, "start": 0.0, "volume": 0.62}]
-        voice_cache: dict[str, Path] = {}
         for index, line in enumerate(dialogue_data.get("dialogue", []), start=1):
             voice = str(line["voice"])
-            if voice not in voice_cache:
-                voice_cache[voice] = temp / f"voice-{index}.wav"
-                # Voice preset names are fixed by the Sewer Gang character cast.
             raw_voice = temp / f"dialogue-{index:02d}.wav"
             print(f"TTS cue {index}/{len(dialogue_data['dialogue'])}: {voice}", flush=True)
             provider.synthesize(str(line["text"]), voice, raw_voice)
@@ -87,7 +83,7 @@ def render_scene(
                      "-ar", "48000", "-ac", "2", str(fitted)])
                 raw_voice = fitted
             tracks.append({"path": raw_voice, "start": float(line["start"]), "volume": 1.0})
-        audio = mix_audio(tracks, duration, temp / "scene4-full-mix.wav")
+        audio = mix_audio(tracks, duration, temp / "scene-full-mix.wav")
         source = re.sub(r"^\s*<\?xml[^>]*\?>", "", source_text, count=1)
         base_href = svg.parent.as_uri().rstrip("/") + "/"
         html = (
@@ -158,7 +154,7 @@ def render_scene(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Render an animated SVG as supersampled 2K MP4 with code-generated audio")
     parser.add_argument("svg", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("dist/canh-001-2k.mp4"))
+    parser.add_argument("--output", type=Path, default=Path("dist/scene-2k.mp4"))
     parser.add_argument("--duration", type=float, default=14.0)
     parser.add_argument("--fps", type=int, default=60)
     parser.add_argument("--width", type=int, default=2560)
