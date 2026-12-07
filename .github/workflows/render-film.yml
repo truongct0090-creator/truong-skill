@@ -4,49 +4,26 @@ on:
   workflow_dispatch:
     inputs:
       render_mode:
-        description: Choose a film project or one uploaded SVG scene
+        description: Choose a film project or one uploaded HTML animation scene
         required: true
         default: film-project
         type: choice
         options:
           - film-project
-          - uploaded-svg
+          - uploaded-scene
       project_path:
         description: Film project folder (used in film-project mode)
         required: true
         default: projects/my-film
         type: string
-      svg_file:
-        description: SVG file in uploads/scenes (used in uploaded-svg mode)
+      scene_file:
+        description: HTML animation file in uploads/scenes (used in uploaded-scene mode)
         required: true
-        default: scene-001.svg
+        default: canh-001.html
         type: choice
         options:
-          - scene-001.svg
-          - scene-002.svg
-          - scene-003.svg
-          - scene-004.svg
-          - scene-005.svg
-          - scene-006.svg
-          - scene-007.svg
-          - scene-008.svg
-          - scene-009.svg
-          - scene-010.svg
-          - scene-011.svg
-          - scene-012.svg
-          - scene-013.svg
-          - scene-014.svg
-          - scene-015.svg
-          - scene-016.svg
-          - scene-017.svg
-          - scene-018.svg
-          - scene-019.svg
-          - scene-020.svg
-      svg_duration:
-        description: Duration in seconds for the uploaded SVG scene
-        required: true
-        default: 5
-        type: number
+          - canh-001.html
+          - canh-002.html
       output_name:
         description: MP4 filename
         required: true
@@ -101,7 +78,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           RENDER_MODE: ${{ inputs.render_mode || 'film-project' }}
           PROJECT_INPUT: ${{ inputs.project_path || '' }}
-          SVG_INPUT: ${{ inputs.svg_file || '' }}
+          SVG_INPUT: ${{ inputs.scene_file || '' }}
           SVG_DURATION: ${{ inputs.svg_duration || '5' }}
           OUTPUT_INPUT: ${{ inputs.output_name || '' }}
           BEFORE_SHA: ${{ github.event.before || '' }}
@@ -122,33 +99,20 @@ jobs:
               output = PurePosixPath(output_name)
               if len(output.parts) != 1 or not output.name.endswith(".mp4"):
                   raise SystemExit("output_name must be a simple .mp4 filename")
-              if mode == "uploaded-svg":
-                  filename = os.environ["SVG_INPUT"]
-                  svg_name = PurePosixPath(filename)
-                  if len(svg_name.parts) != 1 or svg_name.suffix.lower() != ".svg":
-                      raise SystemExit("Choose an SVG filename from the dropdown.")
+              if mode == "uploaded-scene":
+                  filename = os.environ["SCENE_INPUT"]
+                  scene_name = PurePosixPath(filename)
+                  if len(scene_name.parts) != 1 or scene_name.suffix.lower() not in {".html", ".htm"}:
+                      raise SystemExit("Choose an HTML scene filename from the dropdown.")
                   source = Path("uploads/scenes") / filename
                   if not source.is_file():
-                      raise SystemExit(f"SVG not found: {source}. Upload it to uploads/scenes/ and add its filename to the svg_file dropdown options.")
-                  duration = float(os.environ["SVG_DURATION"])
-                  if not 0.1 <= duration <= 3600:
-                      raise SystemExit("svg_duration must be between 0.1 and 3600 seconds")
-                  with tempfile.TemporaryDirectory(prefix="animstudio-svg-") as temp:
-                      project = Path(temp) / "project"
-                      project.mkdir()
-                      shutil.copy2(source, project / "scene.svg")
-                      (project / "film.yaml").write_text(
-                          "title: Uploaded SVG preview\n"
-                          "id: uploaded-svg-preview\n"
-                          "video:\n  width: 1920\n  height: 1080\n  fps: 24\n"
-                          "scenes:\n  - id: uploaded-scene\n    svg: scene.svg\n"
-                          f"    duration: {duration}\n",
-                          encoding="utf-8",
-                      )
-                      target = f"dist/{output_name}"
-                      os.makedirs("dist", exist_ok=True)
-                      subprocess.run(["python", "-m", "animstudio", "validate", str(project)], check=True)
-                      subprocess.run(["python", "-m", "animstudio", "render", str(project), "--output", target], check=True)
+                      raise SystemExit(f"HTML scene not found: {source}. Upload it to uploads/scenes/ and add its filename to the scene_file dropdown options.")
+                  target = f"dist/{output_name}"
+                  os.makedirs("dist", exist_ok=True)
+                  subprocess.run(
+                      ["python", "scripts/render_uploaded_html.py", "--input", str(source), "--output", target, "--fps", "24"],
+                      check=True,
+                  )
               else:
                   project = os.environ["PROJECT_INPUT"]
                   folder = PurePosixPath(project)
