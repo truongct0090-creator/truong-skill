@@ -1,4 +1,4 @@
-# Retry trigger: scene 4 SVG structure repaired
+# Retry trigger: enable SVG metadata TTS parsing
 name: Render SVG scene preview
 
 on:
