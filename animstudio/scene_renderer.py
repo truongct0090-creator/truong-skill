@@ -65,29 +65,29 @@ def render_scene(
         dialogue_data = json.loads(dialogue_node.text)
         if not dialogue_data.get("dialogue"):
             raise RuntimeError("Sewer Gang dialogue metadata contains no dialogue lines; refusing silent TTS render.")
-            provider = VieNeuProvider()
-            print(f"Generating TTS for {len(dialogue_data['dialogue'])} dialogue cues.", flush=True)
-            tracks = [{"path": audio, "start": 0.0, "volume": 0.62}]
-            voice_cache: dict[str, Path] = {}
-            for index, line in enumerate(dialogue_data.get("dialogue", []), start=1):
-                voice = str(line["voice"])
-                if voice not in voice_cache:
-                    voice_cache[voice] = temp / f"voice-{index}.wav"
-                    # Voice preset names are fixed by the Sewer Gang character cast.
-                raw_voice = temp / f"dialogue-{index:02d}.wav"
-                print(f"TTS cue {index}/{len(dialogue_data['dialogue'])}: {voice}", flush=True)
-                provider.synthesize(str(line["text"]), voice, raw_voice)
-                slot = max(0.25, float(line["end"]) - float(line["start"]))
-                speech_duration = probe_duration(raw_voice)
-                if speech_duration > slot:
-                    tempo = min(2.0, speech_duration / slot)
-                    fitted = temp / f"dialogue-{index:02d}-fit.wav"
-                    run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                         "-i", str(raw_voice), "-filter:a", f"atempo={tempo:.5f}",
-                         "-ar", "48000", "-ac", "2", str(fitted)])
-                    raw_voice = fitted
-                tracks.append({"path": raw_voice, "start": float(line["start"]), "volume": 1.0})
-            audio = mix_audio(tracks, duration, temp / "scene4-full-mix.wav")
+        provider = VieNeuProvider()
+        print(f"Generating TTS for {len(dialogue_data['dialogue'])} dialogue cues.", flush=True)
+        tracks = [{"path": audio, "start": 0.0, "volume": 0.62}]
+        voice_cache: dict[str, Path] = {}
+        for index, line in enumerate(dialogue_data.get("dialogue", []), start=1):
+            voice = str(line["voice"])
+            if voice not in voice_cache:
+                voice_cache[voice] = temp / f"voice-{index}.wav"
+                # Voice preset names are fixed by the Sewer Gang character cast.
+            raw_voice = temp / f"dialogue-{index:02d}.wav"
+            print(f"TTS cue {index}/{len(dialogue_data['dialogue'])}: {voice}", flush=True)
+            provider.synthesize(str(line["text"]), voice, raw_voice)
+            slot = max(0.25, float(line["end"]) - float(line["start"]))
+            speech_duration = probe_duration(raw_voice)
+            if speech_duration > slot:
+                tempo = min(2.0, speech_duration / slot)
+                fitted = temp / f"dialogue-{index:02d}-fit.wav"
+                run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                     "-i", str(raw_voice), "-filter:a", f"atempo={tempo:.5f}",
+                     "-ar", "48000", "-ac", "2", str(fitted)])
+                raw_voice = fitted
+            tracks.append({"path": raw_voice, "start": float(line["start"]), "volume": 1.0})
+        audio = mix_audio(tracks, duration, temp / "scene4-full-mix.wav")
         source = re.sub(r"^\s*<\?xml[^>]*\?>", "", source_text, count=1)
         base_href = svg.parent.as_uri().rstrip("/") + "/"
         html = (
