@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Delete all workflow runs and remove this temporary workflow
+      - name: Cancel active runs, delete completed history, and remove temporary workflow
         env:
           GH_TOKEN: ${{ github.token }}
           KEEP_RUN: ${{ github.run_id }}
@@ -25,23 +25,31 @@ jobs:
           set -euo pipefail
           mapfile -t run_ids < <(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[].id')
           echo "Found ${#run_ids[@]} workflow runs."
-          deleted=0
+
           for run_id in "${run_ids[@]}"; do
-            if [[ "$run_id" == "$KEEP_RUN" ]]; then
-              continue
+            [[ "$run_id" == "$KEEP_RUN" ]] && continue
+            status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.status')"
+            if [[ "$status" == "queued" || "$status" == "in_progress" || "$status" == "waiting" || "$status" == "requested" ]]; then
+              echo "Cancelling active run $run_id ($status)"
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/cancel" || true
+              for attempt in {1..60}; do
+                status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.status' 2>/dev/null || echo completed)"
+                [[ "$status" == "completed" ]] && break
+                sleep 5
+              done
             fi
-            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
-            deleted=$((deleted + 1))
-            echo "Deleted workflow run $run_id"
+            status="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id" --jq '.status' 2>/dev/null || echo missing)"
+            if [[ "$status" == "completed" ]]; then
+              gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
+              echo "Deleted workflow run $run_id"
+            else
+              echo "Could not finish cancelling run $run_id (status=$status)"
+            fi
           done
-          echo "Deleted $deleted old workflow runs."
 
           file_sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/$CLEANUP_PATH?ref=$GITHUB_REF_NAME" --jq '.sha')"
           gh api --method DELETE "repos/$GITHUB_REPOSITORY/contents/$CLEANUP_PATH" \
             -f message="Remove temporary workflow history cleanup" \
             -f sha="$file_sha" \
             -f branch="$GITHUB_REF_NAME"
-          echo "Removed temporary cleanup workflow."
-
-          gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$KEEP_RUN"
-          echo "Deleted this final cleanup run."
+          echo "Removed temporary cleanup workflow. This cleanup run will be the final remaining run."
