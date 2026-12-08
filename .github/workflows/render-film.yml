@@ -17,13 +17,10 @@ on:
         default: projects/my-film
         type: string
       scene_file:
-        description: HTML animation file in uploads/scenes (used in uploaded-scene mode)
+        description: HTML filename in uploads/scenes, e.g. canh-003.html (used in uploaded-scene mode)
         required: true
         default: canh-001.html
-        type: choice
-        options:
-          - canh-001.html
-          - canh-002.html
+        type: string
       output_name:
         description: MP4 filename
         required: true
@@ -102,10 +99,10 @@ jobs:
                   filename = os.environ["SCENE_INPUT"]
                   scene_name = PurePosixPath(filename)
                   if len(scene_name.parts) != 1 or scene_name.suffix.lower() not in {".html", ".htm"}:
-                      raise SystemExit("Choose an HTML scene filename from the dropdown.")
+                      raise SystemExit("scene_file must be a single HTML filename, for example canh-003.html.")
                   source = Path("uploads/scenes") / filename
                   if not source.is_file():
-                      raise SystemExit(f"HTML scene not found: {source}. Upload it to uploads/scenes/ and add its filename to the scene_file dropdown options.")
+                      raise SystemExit(f"HTML scene not found: {source}. Confirm the filename exists in uploads/scenes/ on the branch being rendered.")
                   target = f"dist/{output_name}"
                   os.makedirs("dist", exist_ok=True)
                   subprocess.run(
