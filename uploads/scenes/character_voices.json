@@ -11,7 +11,8 @@
       "voice_name": "Hải Ngân"
     },
     "Chuột": {
-      "voice_name": "Adam"
+      "voice_id": "Adam",
+      "voice_name": "Adam Nam"
     }
   },
   "notes": "Stable character-to-voice assignments for all uploaded SVG scenes. Dialogue cues should identify the speaker by the exact character name; renderers resolve voice_name through the installed VieNeu v3 preset catalogue."
