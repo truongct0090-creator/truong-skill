@@ -81,7 +81,7 @@ def generate_procedural_audio(
 
         # Scene-specific Foley/SFX.
         if include_sfx:
-        if scene_id == "canh-001":
+            if scene_id == "canh-001":
                 # Street traffic passes in alternating lanes.
                 for start, pan, length in ((0.8, -0.45, 2.6), (3.1, 0.4, 2.8),
                                            (6.2, -0.2, 2.4), (9.2, 0.35, 2.5)):
