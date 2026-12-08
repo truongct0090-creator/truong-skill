@@ -58,6 +58,12 @@ jobs:
           path: .cache/huggingface
           key: vieneu-v3-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
           restore-keys: vieneu-v3-${{ runner.os }}-
+      - name: Cache Playwright Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: playwright-chromium-${{ runner.os }}-
       - name: Cache generated dialogue WAVs
         uses: actions/cache@v4
         with:
