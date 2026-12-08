@@ -12,7 +12,11 @@
     },
     "canh-002.html": {
       "sfx_profile": "canh-002",
-      "sfx_volume": 1.0
+      "sfx_volume": 1
+    },
+    "canh-003.html": {
+      "sfx_profile": "canh-003",
+      "sfx_volume": 1
     }
   }
 }
