@@ -61,8 +61,10 @@ jobs:
       - name: Cache generated dialogue WAVs
         uses: actions/cache@v4
         with:
-          path: projects/*/.animstudio/tts-cache
-          key: tts-audio-${{ runner.os }}-${{ hashFiles('projects/**/dialogue/*.yaml', 'projects/**/characters/*.yaml') }}
+          path: |
+            projects/*/.animstudio/tts-cache
+            uploads/scenes/.animstudio/tts-cache
+          key: tts-audio-${{ runner.os }}-${{ hashFiles('projects/**/dialogue/*.yaml', 'projects/**/characters/*.yaml', 'uploads/scenes/*.html', 'uploads/scenes/character_voices.json') }}
           restore-keys: tts-audio-${{ runner.os }}-
       - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
