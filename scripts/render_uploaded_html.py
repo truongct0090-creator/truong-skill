@@ -111,6 +111,7 @@ def main() -> None:
                 "-frames:v", str(frame_count), "-t", f"{duration:.6f}",
                 "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                 "-pix_fmt", "yuv420p", "-r", str(args.fps),
+                "-af", f"afade=t=out:st={max(0.0, duration - 0.8):.6f}:d={min(0.8, duration):.6f}",
                 "-c:a", "aac", "-b:a", "192k", "-shortest",
                 str(output),
             ],
