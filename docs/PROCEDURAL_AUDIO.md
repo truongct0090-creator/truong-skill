@@ -38,3 +38,7 @@ generate_procedural_audio(Path("dist/my-original-score.wav"), duration=30.0)
 The generator contains an ambient music bed and reusable synthesized sound-effect profiles. Adjust the chord progression, note motif, SFX timings and levels in `animstudio/procedural_audio.py` as the film's sound direction develops.
 
 Start **Render SVG scene preview** manually from GitHub Actions and provide the relative path to the SVG scene. The workflow uploads a 30-day MP4 artifact.
+
+## Uploaded HTML scene workflow audio
+
+The `uploaded-scene` mode calls the same procedural generator, but separates the music bed from scene-specific Foley so that scenes belonging to one story share exactly the same deterministic background score. The per-story settings and filename-to-Foley mapping live in `uploads/scenes/audio_profile.json`. Generate the shared bed with `include_music=True, include_sfx=False`, generate each scene's Foley with `include_music=False, include_sfx=True`, then combine them with `animstudio.audio.mix_audio` and trim/fade to the HTML-declared duration. No external audio samples or APIs are required.
