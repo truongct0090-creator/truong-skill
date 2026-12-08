@@ -253,6 +253,8 @@ def generate_procedural_audio(
                         left += thud + scuff * 0.8
                         right += thud + scuff
 
+            elif scene_id == "generic":
+                pass
             else:
                 raise ValueError(f"Unsupported scene audio profile: {scene_id}")
 
