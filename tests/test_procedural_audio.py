@@ -55,3 +55,10 @@ def test_scene_effect_profiles_are_distinct_and_repeatable(tmp_path: Path) -> No
     )
     assert first.read_bytes() != second.read_bytes()
     assert first.read_bytes() == repeat.read_bytes()
+
+
+def test_uploaded_html_renderer_script_compiles() -> None:
+    import ast
+
+    renderer = Path("scripts/render_uploaded_html.py")
+    ast.parse(renderer.read_text(encoding="utf-8"))
