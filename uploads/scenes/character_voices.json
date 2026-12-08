@@ -1,0 +1,18 @@
+{
+  "engine": "VieNeu-TTS-v3",
+  "characters": {
+    "Ruồi": {
+      "voice_name": "Xuân Vĩnh"
+    },
+    "Muỗi": {
+      "voice_name": "Quang Sơn"
+    },
+    "Gián": {
+      "voice_name": "Hải Ngân"
+    },
+    "Chuột": {
+      "voice_name": "Adam"
+    }
+  },
+  "notes": "Stable character-to-voice assignments for all uploaded SVG scenes. Dialogue cues should identify the speaker by the exact character name; renderers resolve voice_name through the installed VieNeu v3 preset catalogue."
+}
