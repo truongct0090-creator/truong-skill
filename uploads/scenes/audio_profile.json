@@ -3,12 +3,12 @@
   "background_music": {
     "seed": 20261206,
     "duration_seconds": 120,
-    "volume": 0.62
+    "volume": 1.24
   },
   "scenes": {
     "canh-001.html": {
       "sfx_profile": "canh-001",
-      "sfx_volume": 1.0
+      "sfx_volume": 1.24
     },
     "canh-002.html": {
       "sfx_profile": "canh-002",
