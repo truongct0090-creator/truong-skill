@@ -1489,9 +1489,18 @@
         ro.observe(document.documentElement);
       }
 
-      // Render đồng bộ ngay khung hình đầu tiên trước requestAnimationFrame
+      // Expose deterministic hooks for the headless renderer.
+      window.__ANIMSTUDIO_DURATION__ = DURATION_S;
+      window.__animstudioRenderAt = function (timeSeconds) {
+        renderFrameAt(timeSeconds);
+      };
+
+      // In capture mode, the renderer advances time explicitly frame by frame.
+      // Keep the realtime animation loop only for normal browser playback.
       renderFrameAt(0);
-      requestAnimationFrame(onFrame);
+      if (!window.__ANIMSTUDIO_CAPTURE__) {
+        requestAnimationFrame(onFrame);
+      }
     })();
   </script>
 </body>
