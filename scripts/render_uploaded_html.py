@@ -150,19 +150,11 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory(prefix="animstudio-html-") as temp_name:
         temp = Path(temp_name)
-        frame_pattern = str(temp / "frame-%06d.png")
-        stage_started = time.perf_counter()
+
+        # Read the scene's timeline and dialogue before generating audio.
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch(args=[
-                "--disable-background-timer-throttling",
-                "--disable-renderer-backgrounding",
-                "--disable-backgrounding-occluded-windows",
-            ])
-            page = browser.new_page(
-                viewport={"width": 1920, "height": 1080},
-                device_scale_factor=1,
-                is_mobile=False,
-            )
+            browser = playwright.chromium.launch()
+            page = browser.new_page(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
             page.add_init_script("window.__ANIMSTUDIO_CAPTURE__ = true;")
             page.goto(source.as_uri(), wait_until="domcontentloaded", timeout=120000)
             page.wait_for_function(
@@ -180,30 +172,13 @@ def main() -> None:
             for cue in dialogue_cues:
                 if float(cue.get("end", 0)) > duration:
                     raise RuntimeError(f"Dialogue cue ends after scene duration: {cue!r}")
-
-            frame_count = math.ceil(duration * args.fps)
-            print(
-                f"Capturing {frame_count} frames ({duration:.2f}s, 1920x1080, {args.fps} fps); "
-                f"dialogue cues: {len(dialogue_cues)}",
-                flush=True,
-            )
-            for index in range(frame_count):
-                timestamp = min(index / args.fps, duration)
-                page.evaluate("(t) => window.__animstudioRenderAt(t)", timestamp)
-                page.screenshot(
-                    path=str(temp / f"frame-{index + 1:06d}.png"),
-                    animations="disabled",
-                )
             browser.close()
-        timings["capture"] = time.perf_counter() - stage_started
 
+        # Build audio before frame capture so FFmpeg can encode while Chromium produces frames.
         stage_started = time.perf_counter()
         music_path = temp / "shared-background-music.wav"
         sfx_path = temp / "scene-sfx.wav"
         mixed_audio_path = temp / "scene-audio-mix.wav"
-
-        # Generate only the part of the deterministic shared music bed used by this scene.
-        # The original renderer made a 120s WAV even for a 13.5s scene, then discarded most of it.
         generate_procedural_audio(
             music_path,
             duration=duration,
@@ -234,23 +209,64 @@ def main() -> None:
         mix_audio(tracks, duration, mixed_audio_path)
         timings["audio"] = time.perf_counter() - stage_started
 
+        frame_count = math.ceil(duration * args.fps)
+        ffmpeg_command = [
+            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+            "-f", "image2pipe", "-vcodec", "png", "-framerate", str(args.fps), "-i", "pipe:0",
+            "-i", str(mixed_audio_path),
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-frames:v", str(frame_count), "-t", f"{duration:.6f}",
+            "-c:v", "libx264", "-preset", args.preset, "-crf", "18",
+            "-pix_fmt", "yuv420p", "-r", str(args.fps),
+            "-af", f"afade=t=out:st={max(0.0, duration - 0.8):.6f}:d={min(0.8, duration):.6f}",
+            "-c:a", "aac", "-b:a", "192k", "-shortest",
+            str(output),
+        ]
+        encoder = subprocess.Popen(ffmpeg_command, stdin=subprocess.PIPE, stderr=subprocess.PIPE)
         stage_started = time.perf_counter()
-        subprocess.run(
-            [
-                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-                "-framerate", str(args.fps), "-start_number", "1", "-i", frame_pattern,
-                "-i", str(mixed_audio_path),
-                "-map", "0:v:0", "-map", "1:a:0",
-                "-frames:v", str(frame_count), "-t", f"{duration:.6f}",
-                "-c:v", "libx264", "-preset", args.preset, "-crf", "18",
-                "-pix_fmt", "yuv420p", "-r", str(args.fps),
-                "-af", f"afade=t=out:st={max(0.0, duration - 0.8):.6f}:d={min(0.8, duration):.6f}",
-                "-c:a", "aac", "-b:a", "192k", "-shortest",
-                str(output),
-            ],
-            check=True,
-        )
-        timings["encode"] = time.perf_counter() - stage_started
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(args=[
+                    "--disable-background-timer-throttling",
+                    "--disable-renderer-backgrounding",
+                    "--disable-backgrounding-occluded-windows",
+                ])
+                page = browser.new_page(
+                    viewport={"width": 1920, "height": 1080},
+                    device_scale_factor=1,
+                    is_mobile=False,
+                )
+                page.add_init_script("window.__ANIMSTUDIO_CAPTURE__ = true;")
+                page.goto(source.as_uri(), wait_until="domcontentloaded", timeout=120000)
+                page.wait_for_function(
+                    "typeof window.__animstudioRenderAt === 'function' && "
+                    "typeof window.__ANIMSTUDIO_DURATION__ === 'number'",
+                    timeout=30000,
+                )
+                print(
+                    f"Streaming {frame_count} frames ({duration:.2f}s, 1920x1080, {args.fps} fps); "
+                    f"dialogue cues: {len(dialogue_cues)}",
+                    flush=True,
+                )
+                # Stream lossless PNG screenshots straight into FFmpeg: no hundreds of
+                # temporary frame files and no second disk read before encoding.
+                for index in range(frame_count):
+                    timestamp = min(index / args.fps, duration)
+                    page.evaluate("(t) => window.__animstudioRenderAt(t)", timestamp)
+                    frame_png = page.screenshot(animations="disabled", type="png")
+                    encoder.stdin.write(frame_png)
+                browser.close()
+            encoder.stdin.close()
+            stderr = encoder.stderr.read().decode("utf-8", errors="replace")
+            return_code = encoder.wait()
+            if return_code:
+                raise RuntimeError(stderr.strip() or f"FFmpeg exited with status {return_code}")
+        except Exception:
+            if encoder.poll() is None:
+                encoder.kill()
+            encoder.wait()
+            raise
+        timings["capture_and_encode"] = time.perf_counter() - stage_started
 
     timings["total"] = time.perf_counter() - total_started
     print(
