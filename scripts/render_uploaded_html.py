@@ -243,6 +243,7 @@ def main() -> None:
                     "typeof window.__ANIMSTUDIO_DURATION__ === 'number'",
                     timeout=30000,
                 )
+                page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
                 print(
                     f"Streaming {frame_count} frames ({duration:.2f}s, 1920x1080, {args.fps} fps); "
                     f"dialogue cues: {len(dialogue_cues)}",
