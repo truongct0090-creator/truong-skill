@@ -1489,6 +1489,14 @@
         ro.observe(document.documentElement);
       }
 
+      // Dialogue cues consumed by the uploaded-HTML renderer (speaker maps to VieNeu preset).
+      window.__ANIMSTUDIO_DIALOGUE__ = [{
+        speaker: "Ruồi",
+        text: FLY_DIALOGUE_LINE,
+        start: 9.5,
+        end: 13.0
+      }];
+
       // Expose deterministic hooks for the headless renderer.
       window.__ANIMSTUDIO_DURATION__ = DURATION_S;
       window.__animstudioRenderAt = function (timeSeconds) {
