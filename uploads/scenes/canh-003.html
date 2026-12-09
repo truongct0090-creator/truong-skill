@@ -1043,6 +1043,33 @@
         }
       }
 
+      // Renderer injects exact WAV timings after synthesis and atempo fitting.
+      // Browser preview falls back to the authored timeline.
+      function getDialogueAudioTiming(speaker) {
+        const timings = window.__ANIMSTUDIO_AUDIO_TIMING__;
+        if (!Array.isArray(timings)) return null;
+        return timings.find((item) => item && item.speaker === speaker) || null;
+      }
+
+      function isDialogueAudioActive(tSec, speaker, fallbackStart, fallbackEnd) {
+        const timing = getDialogueAudioTiming(speaker);
+        const start = timing ? Number(timing.start) : fallbackStart;
+        const end = timing ? Number(timing.end) : fallbackEnd;
+        return Number.isFinite(start) && Number.isFinite(end) && tSec >= start && tSec < end;
+      }
+
+      function mapDialogueAudioTime(tSec, speaker, authoredStart, authoredEnd) {
+        const timing = getDialogueAudioTiming(speaker);
+        if (!timing) return tSec;
+        const start = Number(timing.start);
+        const end = Number(timing.end);
+        if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || tSec < start || tSec >= end) {
+          return null;
+        }
+        const progress = clamp01((tSec - start) / (end - start));
+        return lerp(authoredStart, authoredEnd, progress);
+      }
+
       // ==================== LỊCH NHÉP MIỆNG ÂM TIẾT CỦA RUỒI (8.2s - 12.2s) ====================
       // "á đụ má, thằng nào vừa xô bố ngã đấy"
       const FLY_SYLLABLES = [
@@ -1059,10 +1086,14 @@
       ];
 
       function sampleFlySpeech(tSec) {
+        const speechTime = mapDialogueAudioTime(tSec, "Ruồi", 8.25, 12.18);
+        if (speechTime === null) {
+          return { mouthScaleX: 1.0, mouthScaleY: 1.0, proboscisDrop: 0.4, jawDrop: 0.25, tongueDrop: 0.1, browAngle: -8, thrust: 0.12, pulse: 0 };
+        }
         for (let i = 0; i < FLY_SYLLABLES.length; i++) {
           const seg = FLY_SYLLABLES[i];
-          if (tSec >= seg.s && tSec <= seg.e) {
-            const localP = (tSec - seg.s) / Math.max(0.02, seg.e - seg.s);
+          if (speechTime >= seg.s && speechTime <= seg.e) {
+            const localP = (speechTime - seg.s) / Math.max(0.02, seg.e - seg.s);
             const env = Math.sin(clamp01(localP) * Math.PI);
             const shape = 0.35 + 0.65 * Math.pow(env, 0.72);
             return {
@@ -1110,10 +1141,14 @@
       ];
 
       function sampleRoachSpeech(tSec) {
+        const speechTime = mapDialogueAudioTime(tSec, "Gián", 14.55, 19.95);
+        if (speechTime === null) {
+          return { mouthScaleX: 1.0, mouthScaleY: 1.0, jawDrop: 0.25, tongueLift: -0.1, browAngle: -9, thrust: 0.14, pulse: 0 };
+        }
         for (let i = 0; i < ROACH_SYLLABLES.length; i++) {
           const seg = ROACH_SYLLABLES[i];
-          if (tSec >= seg.s && tSec <= seg.e) {
-            const localP = (tSec - seg.s) / Math.max(0.02, seg.e - seg.s);
+          if (speechTime >= seg.s && speechTime <= seg.e) {
+            const localP = (speechTime - seg.s) / Math.max(0.02, seg.e - seg.s);
             const env = Math.sin(clamp01(localP) * Math.PI);
             const shape = 0.35 + 0.65 * Math.pow(env, 0.72);
             return {
@@ -1349,13 +1384,13 @@
         const worldScale = lerp(0.62, 0.65, standP);
 
         const sp = sampleFlySpeech(t);
-        const talkGate = t >= 8.25 && t <= 12.20 ? 1.0 : 0.0;
+        const talkGate = isDialogueAudioActive(t, "Ruồi", 8.25, 12.20) ? 1.0 : 0.0;
         const effThrust = sp.thrust * talkGate;
         const effPulse = sp.pulse * talkGate;
 
         // Phản ứng ngạc nhiên của ruồi khi gián bước lại gần và mỉa mai (13.4s - 20.0s)
         const roachNoticeP = quinticSmooth(clamp01((t - 13.4) / 0.8));
-        const roachTalkReact = t >= 14.5 && t <= 19.95 ? Math.sin((t - 14.5) * 4.2) * 0.5 + 0.5 : 0;
+        const roachTalkReact = isDialogueAudioActive(t, "Gián", 14.5, 19.95) ? Math.sin((t - 14.5) * 4.2) * 0.5 + 0.5 : 0;
         const endHold = quinticSmooth(clamp01((t - 19.65) / 0.35));
         const reactStrength = roachNoticeP * (1 - endHold * 0.75);
 
@@ -1402,10 +1437,10 @@
           browLRot: lerp(0, sp.browAngle * talkGate + reactStrength * 9.0, standP),
           browRRot: lerp(0, -sp.browAngle * talkGate - reactStrength * 9.0, standP),
           proboscisY: lerp(2.0, 0.8 + sp.proboscisDrop * talkGate + reactStrength * 1.4, standP),
-          jawY: lerp(1.0, 0.3 + sp.jawDrop * talkGate + reactStrength * 0.8, standP),
+          jawY: lerp(1.0, 0.3 + sp.jawDrop * talkGate, standP),
           tongueY: lerp(0.5, 0.1 + sp.tongueDrop * talkGate, standP),
-          mouthScaleX: lerp(1.0, lerp(1.0, sp.mouthScaleX, talkGate) * (1 - reactStrength * 0.06), standP),
-          mouthScaleY: lerp(1.0, lerp(1.0, sp.mouthScaleY, talkGate) * (1 + reactStrength * 0.08), standP),
+          mouthScaleX: lerp(1.0, lerp(1.0, sp.mouthScaleX, talkGate), standP),
+          mouthScaleY: lerp(1.0, lerp(1.0, sp.mouthScaleY, talkGate), standP),
           droolSway: lerp(7, 2.5 + effPulse * 7.0 + roachTalkReact * 3.5, standP),
           pupilDx: lerp(1.5, 2.2 + effThrust * 1.0 + reactStrength * 2.2, standP),
           pupilDy: lerp(1.2, -0.5 - reactStrength * 1.2, standP),
@@ -1545,7 +1580,7 @@
         // Phase 6 (14.5s - 20.0s): Gián đứng đối diện trước mặt ruồi và thoại:
         // "mày làm gì mà sáng sớm đã giả vờ té để đớp cục cức thế" (14.55s - 19.95s)
         const sp = sampleRoachSpeech(t);
-        const talkGate = t >= 14.55 && t <= 19.95 ? 1.0 : 0.0;
+        const talkGate = isDialogueAudioActive(t, "Gián", 14.55, 19.95) ? 1.0 : 0.0;
         const endSettle = quinticSmooth(clamp01((t - 19.75) / 0.25));
 
         const effThrust = sp.thrust * talkGate * (1 - endSettle * 0.6);
