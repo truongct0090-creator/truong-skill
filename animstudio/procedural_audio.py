@@ -125,7 +125,9 @@ def generate_procedural_audio(
                 right += sewer_hum * 0.94
 
                 # Rat takes repeated drags from the cigarette and exhales softly.
-                for inhale_at in (17.2, 20.7, 24.2, 27.7, 31.2, 34.7):
+                inhale_index = int((t - 17.2) / 3.5)
+                inhale_at = 17.2 + inhale_index * 3.5
+                if 0 <= inhale_index <= 5:
                     inhale_t = t - inhale_at
                     if 0 <= inhale_t <= 0.42:
                         env = math.sin(math.pi * inhale_t / 0.42) ** 1.4
@@ -191,19 +193,19 @@ def generate_procedural_audio(
                     right += body_hit * 0.92
 
                 # Quick scrambling steps as the final chase begins at 47.2s.
-                for step_index in range(24):
-                    step_at = 47.2 + step_index * 0.22
-                    step_t = t - step_at
-                    if 0 <= step_t <= 0.13:
-                        step_env = math.exp(-24 * step_t)
-                        foot = 0.062 * step_env * _tone(step_t, 78 + (step_index % 2) * 13)
-                        grit = (sfx_rng.random() * 2 - 1) * 0.026 * step_env
-                        if step_index % 2:
-                            left += foot * 0.72 + grit * 0.7
-                            right += foot + grit
-                        else:
-                            left += foot + grit
-                            right += foot * 0.72 + grit * 0.7
+                step_index = int(round((t - 47.2) / 0.22))
+                step_at = 47.2 + step_index * 0.22
+                step_t = t - step_at
+                if 0 <= step_index <= 23 and 0 <= step_t <= 0.13:
+                    step_env = math.exp(-24 * step_t)
+                    foot = 0.062 * step_env * _tone(step_t, 78 + (step_index % 2) * 13)
+                    grit = (sfx_rng.random() * 2 - 1) * 0.026 * step_env
+                    if step_index % 2:
+                        left += foot * 0.72 + grit * 0.7
+                        right += foot + grit
+                    else:
+                        left += foot + grit
+                        right += foot * 0.72 + grit * 0.7
 
                 # A final pair of heavier scuffs as the runner slows into the fade.
                 for step_at in (52.15, 52.62):
