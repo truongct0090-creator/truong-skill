@@ -756,10 +756,8 @@
           </g>
         </g>
 
-        <!-- ==================== 7. CHUỘT NGỒI TRÊN LON BIA CŨ HÚT THUỐC TẠI (1520, 785) ==================== -->
-        <g id="ratSmokingSeatGroup" transform="translate(1520, 785)">
-          <ellipse id="ratGroundShadow" cx="0" cy="18" rx="126" ry="22" fill="#080b07" opacity="0.58" />
-
+        <!-- Lon bia được đặt độc lập trong scene world nên không chạy theo Chuột. -->
+        <g id="fixedBeerCanAnchor" transform="translate(1520, 785)">
           <g id="dentedOldBeerCan" transform="translate(-48, -68)">
             <ellipse cx="48" cy="88" rx="42" ry="10" fill="#070906" opacity="0.52" />
             <path
@@ -770,12 +768,17 @@
               stroke-linejoin="round"
             />
             <path d="M 22 34 C 34 41, 46 40, 54 32 C 44 28, 32 29, 22 34 Z" fill="#292e33" opacity="0.45" />
-            <path d="M 56 52 C 66 57, 74 53, 78 46" fill="none" stroke="#1f2429" stroke-width="2.1" stroke-linecap="round" opacity="0.6" />
+            <path d="M 56 52 C 66 57, 74 53, 78 46" fill="none" stroke="#1f2426" stroke-width="2.1" stroke-linecap="round" opacity="0.6" />
             <path d="M 11 25 Q 48 32 85 25 L 84 65 Q 48 72 12 65 Z" fill="#b86b19" opacity="0.34" />
             <line x1="20" y1="44" x2="72" y2="50" stroke="#f7eedc" stroke-width="1.9" stroke-linecap="round" opacity="0.38" />
             <ellipse cx="48" cy="12" rx="38" ry="8" fill="url(#beerCanRimGrad)" stroke="#1d2226" stroke-width="2.1" />
             <ellipse cx="48" cy="12" rx="31" ry="5" fill="#32383e" opacity="0.55" />
           </g>
+        </g>
+
+        <!-- ==================== 7. CHUỘT NGỒI TRÊN LON BIA CŨ HÚT THUỐC TẠI (1520, 785) ==================== -->
+        <g id="ratSmokingSeatGroup" transform="translate(1520, 785)">
+          <ellipse id="ratGroundShadow" cx="0" cy="18" rx="126" ry="22" fill="#080b07" opacity="0.58" />
 
           <!-- Rig Chuột nhúng trực tiếp không có thẻ <svg> lồng nhau -->
           <g id="ratRigContainer" transform="translate(-118, -372) scale(0.82)">
@@ -2187,7 +2190,6 @@
 
           // Giai đoạn rượt đuổi trên nền bệ đất (t >= 47.2s)
           if (st >= CHASE_START) {
-            setAttr("dentedOldBeerCan", "opacity", clamp01(1.0 - chaseP * 0.9).toFixed(3));
 
             const runSpan = Math.max(0.1, TOTAL_DURATION - CHASE_START);
             const runU = clamp01(chaseRunT / runSpan);
@@ -2588,7 +2590,8 @@
             st >= POOP_THROW_START - 0.35 && st <= POOP_HIT_TIME
               ? quinticSmooth(clamp01((st - (POOP_THROW_START - 0.35)) / 0.5))
               : 0;
-          const poopThrownAway = st >= POOP_THROW_START + 0.08;
+          // Giữ bãi phân trên tay Ruồi trong suốt cú ném; chỉ ẩn đúng lúc chạm mặt Chuột.
+          const poopThrownAway = st >= POOP_HIT_TIME;
 
           setAttr("fly-poop-pile", "opacity", poopThrownAway ? "0" : "1");
 
