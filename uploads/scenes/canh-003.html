@@ -2148,6 +2148,30 @@
         requestAnimationFrame(onFrame);
       }
 
+      // Chuẩn hóa các câu thoại của cảnh sang định dạng renderer VieNeu.
+      const dialogueMetadataNode = document.getElementById("tts-dialogue-metadata");
+      let dialogueMetadata = null;
+      if (dialogueMetadataNode) {
+        try {
+          dialogueMetadata = JSON.parse(dialogueMetadataNode.textContent || "{}");
+        } catch (error) {
+          throw new Error("Invalid tts-dialogue-metadata JSON: " + error.message);
+        }
+      }
+
+      const speakerAliases = { fly: "Ruồi", cockroach: "Gián" };
+      window.__ANIMSTUDIO_DURATION__ = DURATION_S;
+      window.__ANIMSTUDIO_DIALOGUE__ = Array.isArray(dialogueMetadata && dialogueMetadata.dialogues)
+        ? dialogueMetadata.dialogues.map((cue) => ({
+            speaker: speakerAliases[cue.character] || cue.character,
+            text: cue.line,
+            start: Number(cue.startTime),
+            end: Number(cue.endTime)
+          }))
+        : [];
+      // Renderer sẽ gọi hàm này theo timestamp cố định cho từng frame.
+      window.__animstudioRenderAt = renderFrameAt;
+
       measureStage16x9();
       window.addEventListener("resize", measureStage16x9, { passive: true });
       if (typeof ResizeObserver !== "undefined") {
@@ -2157,7 +2181,10 @@
 
       // Render ngay khung hình đầu tiên ở t = 0.0s trước requestAnimationFrame
       renderFrameAt(0);
-      requestAnimationFrame(onFrame);
+      // Không chạy RAF theo đồng hồ thật trong chế độ capture của renderer.
+      if (!window.__ANIMSTUDIO_CAPTURE__) {
+        requestAnimationFrame(onFrame);
+      }
     })();
   </script>
 </body>
