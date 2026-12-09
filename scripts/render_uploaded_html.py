@@ -111,7 +111,15 @@ def _prepare_dialogue(
                 check=True,
             )
             speech_path = fitted
-        tracks.append({"path": speech_path, "start": start, "volume": 1.0})
+        actual_duration = probe_duration(speech_path)
+        tracks.append({
+            "path": speech_path,
+            "start": start,
+            "volume": 1.0,
+            "speaker": speaker,
+            "audio_end": start + actual_duration,
+            "audio_duration": actual_duration,
+        })
     return tracks
 
 
@@ -207,6 +215,15 @@ def main() -> None:
             *dialogue_tracks,
         ]
         mix_audio(tracks, duration, mixed_audio_path)
+        dialogue_timing = [
+            {
+                "speaker": track["speaker"],
+                "start": float(track["start"]),
+                "end": min(duration, float(track["audio_end"])),
+                "audioDuration": float(track["audio_duration"]),
+            }
+            for track in dialogue_tracks
+        ]
         timings["audio"] = time.perf_counter() - stage_started
 
         frame_count = math.ceil(duration * args.fps)
@@ -244,6 +261,10 @@ def main() -> None:
                     timeout=30000,
                 )
                 page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
+                page.evaluate(
+                    "(timings) => { window.__ANIMSTUDIO_AUDIO_TIMING__ = timings; }",
+                    dialogue_timing,
+                )
                 print(
                     f"Streaming {frame_count} frames ({duration:.2f}s, 1920x1080, {args.fps} fps); "
                     f"dialogue cues: {len(dialogue_cues)}",
