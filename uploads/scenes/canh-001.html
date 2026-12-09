@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bụi Đời Ống Cống</title>
+  <style>
+    /* Nền đen #000000 tuyệt đối, không thanh cuộn, không UI điều khiển hay phụ đề hiển thị */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Khung sân khấu 16:9 khóa tỷ lệ nghiêm ngặt, cập nhật qua ResizeObserver và window.resize */
+    #stage16x9 {
+      position: relative;
+      width: 100%;
+      max-width: 177.78vh;
+      aspect-ratio: 16 / 9;
+      background-color: #000000;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    #mergedSeamlessSvg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+
+    #scene1World,
+    #scene2World,
+    #shaftPlungeLayer,
+    #ratSmokingSeatGroup,
+    #flyScene4Group,
+    #thrownCigaretteGroup,
+    #thrownPoopGroup,
+    #thrown-poop-projectile,
+    #poop-impact-burst,
+    #sewageRipplesAnim,
+    #sewageFoamAnim,
+    #sewageDebrisAnim,
+    #topLightAnim,
+    #smokeWispsGroup,
+    #cinematicVignette {
+      will-change: transform, opacity;
+    }
+
+    /* Ẩn toàn bộ rig handles và lớp overlay xương khớp của cả Chuột và Ruồi */
+    #rat_controls_overlay,
+    #rat-rig-overlay,
+    #fly-rig-overlay {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sân khấu 16:9 hoàn toàn sạch: không nút bấm, không thanh tua, không timer hay phụ đề hiển thị -->
+  <div id="stage16x9">
+    <svg
+      id="mergedSeamlessSvg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1920 1080"
+      width="1920"
+      height="1080"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label="Hoạt cảnh 16:9 liền mạch từ đường phố xuống miệng cống, hầm cống, chữ cấm đái bậy, chuột hút thuốc, ruồi cầm bãi cức đối đáp và màn rượt đuổi ở cảnh 5"
+    >
+      <defs>
+        <!-- ==================== DEFS CẢNH 1 (ĐƯỜNG PHỐ & MIỆNG CỐNG) ==================== -->
+        <linearGradient id="asphaltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#373c46" />
+          <stop offset="50%" stop-color="#424854" />
+          <stop offset="100%" stop-color="#353a43" />
+        </linearGradient>
+
+        <linearGradient id="sidewalkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c8bfb0" />
+          <stop offset="100%" stop-color="#b2a898" />
+        </linearGradient>
+
+        <radialGradient id="manholePitGrad" cx="50%" cy="48%" r="54%">
+          <stop offset="0%" stop-color="#020305" />
+          <stop offset="55%" stop-color="#090c11" />
+          <stop offset="84%" stop-color="#171c25" />
+          <stop offset="100%" stop-color="#2a313e" />
+        </radialGradient>
+
+        <radialGradient id="deepPitCoreGrad" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#000000" />
+          <stop offset="68%" stop-color="#05070a" />
+          <stop offset="100%" stop-color="#121720" />
+        </radialGradient>
+
+        <radialGradient id="coverMetalGrad" cx="38%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#6b7485" />
+          <stop offset="55%" stop-color="#474f5c" />
+          <stop offset="100%" stop-color="#2b303a" />
+        </radialGradient>
+
+        <radialGradient id="canopyAGrad" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#68b856" />
+          <stop offset="60%" stop-color="#3f8e38" />
+          <stop offset="100%" stop-color="#265e23" />
+        </radialGradient>
+
+        <radialGradient id="canopyBGrad" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#7bc964" />
+          <stop offset="65%" stop-color="#4b9c3f" />
+          <stop offset="100%" stop-color="#2c6927" />
+        </radialGradient>
+
+        <clipPath id="manholePitClip">
+          <circle cx="0" cy="0" r="53" />
+        </clipPath>
+
+        <radialGradient id="cinematicVignetteGrad" cx="50%" cy="50%" r="68%">
+          <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+          <stop offset="56%" stop-color="#010203" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0.92" />
+        </radialGradient>
+
+        <!-- ==================== DEFS CẢNH 2, 3, 4 & 5 (HẦM CỐNG, CHỮ XỊT SƠN, CHUỘT & RUỒI) ==================== -->
+        <radialGradient id="abyssGrad" cx="50%" cy="46%" r="55%">
+          <stop offset="0%" stop-color="#040507" />
+          <stop offset="45%" stop-color="#0e1211" />
+          <stop offset="78%" stop-color="#1b201a" />
+          <stop offset="100%" stop-color="#282e24" />
+        </radialGradient>
+
+        <linearGradient id="archCeilingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#353b30" />
+          <stop offset="60%" stop-color="#1d2219" />
+          <stop offset="100%" stop-color="#0d100c" />
+        </linearGradient>
+
+        <linearGradient id="wallLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3b4031" />
+          <stop offset="70%" stop-color="#22271d" />
+          <stop offset="100%" stop-color="#0f130e" />
+        </linearGradient>
+
+        <linearGradient id="wallRightGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#3d4232" />
+          <stop offset="70%" stop-color="#24291f" />
+          <stop offset="100%" stop-color="#0f130e" />
+        </linearGradient>
+
+        <linearGradient id="ledgeLeftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#323526" />
+          <stop offset="75%" stop-color="#1e2219" />
+          <stop offset="100%" stop-color="#10140f" />
+        </linearGradient>
+
+        <linearGradient id="ledgeRightGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#303324" />
+          <stop offset="75%" stop-color="#1d2118" />
+          <stop offset="100%" stop-color="#10140f" />
+        </linearGradient>
+
+        <linearGradient id="sewageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#151913" />
+          <stop offset="40%" stop-color="#2a2d1d" />
+          <stop offset="78%" stop-color="#3c3d26" />
+          <stop offset="100%" stop-color="#47462b" />
+        </linearGradient>
+
+        <linearGradient id="scumGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#7c7a52" stop-opacity="0.22" />
+          <stop offset="65%" stop-color="#969262" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#47462b" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="topLightGrad" x1="50%" y1="0%" x2="50%" y2="75%">
+          <stop offset="0%" stop-color="#8da198" stop-opacity="0.2" />
+          <stop offset="55%" stop-color="#4f5e52" stop-opacity="0.06" />
+          <stop offset="100%" stop-color="#0b0e0b" stop-opacity="0" />
+        </linearGradient>
+
+        <filter id="sprayMist" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="1.6" />
+        </filter>
+
+        <radialGradient id="sprayFocusGlowGrad" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#f2f5f0" stop-opacity="0.16" />
+          <stop offset="65%" stop-color="#9cb2a7" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#0e1211" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Gradient lon bia cũ, điếu thuốc, tàn đỏ, khói, bãi cức & đỏ mặt giận dữ -->
+        <linearGradient id="beerCanBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#5d656d" />
+          <stop offset="22%" stop-color="#b8c0c8" />
+          <stop offset="48%" stop-color="#d88f28" />
+          <stop offset="74%" stop-color="#a86214" />
+          <stop offset="100%" stop-color="#464d54" />
+        </linearGradient>
+
+        <linearGradient id="beerCanRimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#6c757e" />
+          <stop offset="50%" stop-color="#d0d7de" />
+          <stop offset="100%" stop-color="#525a62" />
+        </linearGradient>
+
+        <linearGradient id="cigPaperGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#e5dcc9" />
+          <stop offset="70%" stop-color="#f7f2e7" />
+          <stop offset="100%" stop-color="#d2c7b2" />
+        </linearGradient>
+
+        <linearGradient id="cigFilterGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#b47b38" />
+          <stop offset="55%" stop-color="#d69a4e" />
+          <stop offset="100%" stop-color="#8f5d24" />
+        </linearGradient>
+
+        <radialGradient id="emberGlowGrad" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#fff4b8" />
+          <stop offset="45%" stop-color="#ff5a1f" />
+          <stop offset="85%" stop-color="#b81d08" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#4d0902" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="smokeWispGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#edf1ee" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#d5ddd8" stop-opacity="0.36" />
+          <stop offset="100%" stop-color="#b2bbb5" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="poopPileGrad" x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stop-color="#7c5326" />
+          <stop offset="48%" stop-color="#5a3916" />
+          <stop offset="85%" stop-color="#3c240c" />
+          <stop offset="100%" stop-color="#271606" />
+        </linearGradient>
+
+        <radialGradient id="ratAngerFlushGrad" cx="50%" cy="48%" r="56%">
+          <stop offset="0%" stop-color="#ff2418" stop-opacity="0.78" />
+          <stop offset="55%" stop-color="#d81111" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#7d0404" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="ratFullRedRageGrad" cx="50%" cy="50%" r="58%">
+          <stop offset="0%" stop-color="#ff1e12" stop-opacity="0.92" />
+          <stop offset="58%" stop-color="#e01010" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#8c0505" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- ==================== DEFS RIÊNG CỦA CHUỘT (KHÔNG TRÙNG ID) ==================== -->
+        <linearGradient id="ratFurBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4e463f" />
+          <stop offset="50%" stop-color="#685e55" />
+          <stop offset="100%" stop-color="#3c352f" />
+        </linearGradient>
+        <linearGradient id="ratBellyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7c7065" />
+          <stop offset="50%" stop-color="#96897b" />
+          <stop offset="100%" stop-color="#6a5f55" />
+        </linearGradient>
+        <linearGradient id="ratSkinTailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b5838d" />
+          <stop offset="50%" stop-color="#9e6d77" />
+          <stop offset="100%" stop-color="#7a5159" />
+        </linearGradient>
+        <radialGradient id="ratBloodshotEyeGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="60%" stop-color="#fff8e7" />
+          <stop offset="85%" stop-color="#ffadad" />
+          <stop offset="100%" stop-color="#d90429" />
+        </radialGradient>
+
+        <clipPath id="clipRatEyeL">
+          <circle cx="134" cy="130" r="11" />
+        </clipPath>
+        <clipPath id="clipRatEyeR">
+          <circle cx="170" cy="131" r="10" />
+        </clipPath>
+        <clipPath id="clipRatMouth">
+          <path d="M 141 168 Q 152 162 163 168 Q 160 183 152 183 Q 144 183 141 168 Z" />
+        </clipPath>
+
+        <!-- ==================== DEFS RIÊNG CỦA RUỒI (KHÔNG TRÙNG ID) ==================== -->
+        <linearGradient id="flyThoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#111a18" />
+          <stop offset="50%" stop-color="#28423b" />
+          <stop offset="100%" stop-color="#0d1412" />
+        </linearGradient>
+        <linearGradient id="flyAbdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#142420" />
+          <stop offset="30%" stop-color="#2b5448" />
+          <stop offset="50%" stop-color="#3a7060" />
+          <stop offset="70%" stop-color="#2b5448" />
+          <stop offset="100%" stop-color="#142420" />
+        </linearGradient>
+        <linearGradient id="flyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#cce0db" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#6b807a" stop-opacity="0.25" />
+        </linearGradient>
+        <linearGradient id="flyHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#16211e" />
+          <stop offset="50%" stop-color="#2c423c" />
+          <stop offset="100%" stop-color="#16211e" />
+        </linearGradient>
+        <radialGradient id="flyEyeBagGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="flyCompoundEyeRedGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ff4d4d" />
+          <stop offset="65%" stop-color="#a81414" />
+          <stop offset="100%" stop-color="#4d0606" />
+        </radialGradient>
+
+        <pattern id="flyFacetPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#2b0202" stroke-width="0.6" opacity="0.5" />
+        </pattern>
+
+        <clipPath id="clipFlyEyeL">
+          <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" />
+        </clipPath>
+        <clipPath id="clipFlyEyeR">
+          <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" />
+        </clipPath>
+        <clipPath id="clipFlyMouth">
+          <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- ==================== LỚP 1: CẢNH 1 (ĐƯỜNG PHỐ TRÊN CAO & MIỆNG CỐNG MỞ TẠI 640, 672) ==================== -->
+      <g id="scene1World">
+        <g id="staticEnvironment">
+          <rect x="-800" y="-500" width="3520" height="2080" fill="#5e8d44" />
+
+          <rect x="-800" y="255" width="3520" height="95" fill="url(#sidewalkGrad)" />
+          <rect x="-800" y="340" width="3520" height="10" fill="#8b8274" />
+
+          <rect x="-800" y="730" width="3520" height="105" fill="url(#sidewalkGrad)" />
+          <rect x="-800" y="730" width="3520" height="10" fill="#e2dbd0" />
+          <rect x="-800" y="738" width="3520" height="6" fill="#7c7365" />
+
+          <rect x="-800" y="350" width="3520" height="380" fill="url(#asphaltGrad)" />
+
+          <line x1="-800" y1="362" x2="2720" y2="362" stroke="#dce2ec" stroke-width="4" opacity="0.8" />
+          <line x1="-800" y1="718" x2="2720" y2="718" stroke="#dce2ec" stroke-width="4" opacity="0.85" />
+
+          <line
+            x1="-800"
+            y1="540"
+            x2="2720"
+            y2="540"
+            stroke="#f4c430"
+            stroke-width="6"
+            stroke-dasharray="56 38"
+            stroke-linecap="round"
+          />
+
+          <g stroke="#eef2f7" stroke-width="3.5" stroke-dasharray="42 46" opacity="0.75">
+            <line x1="-800" y1="445" x2="2720" y2="445" />
+            <line x1="-800" y1="635" x2="2720" y2="635" />
+          </g>
+
+          <g fill="#f3f6fa" opacity="0.9">
+            <rect x="1390" y="368" width="22" height="344" rx="2" />
+            <rect x="1426" y="368" width="22" height="344" rx="2" />
+            <rect x="1462" y="368" width="22" height="344" rx="2" />
+            <rect x="1498" y="368" width="22" height="344" rx="2" />
+            <rect x="1534" y="368" width="22" height="344" rx="2" />
+            <rect x="1570" y="368" width="22" height="344" rx="2" />
+          </g>
+
+          <g id="houses-top">
+            <rect x="46" y="32" width="310" height="205" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="40" y="24" width="310" height="205" rx="6" fill="#c85a3e" stroke="#7d3220" stroke-width="3" />
+            <polygon points="40,24 350,24 328,46 62,46" fill="#a9442b" opacity="0.45" />
+            <rect x="115" y="72" width="68" height="36" rx="4" fill="#d9e4ec" stroke="#6d584b" stroke-width="2.5" />
+            <rect x="215" y="72" width="68" height="36" rx="4" fill="#d9e4ec" stroke="#6d584b" stroke-width="2.5" />
+            <rect x="130" y="138" width="185" height="62" rx="4" fill="#b84d33" stroke="#7d3220" stroke-width="2" />
+
+            <rect x="391" y="44" width="270" height="193" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="385" y="36" width="270" height="193" rx="6" fill="#4b6f8c" stroke="#2b455b" stroke-width="3" />
+            <rect x="425" y="68" width="82" height="44" rx="4" fill="#dce8f2" stroke="#2b455b" stroke-width="2.5" />
+            <rect x="535" y="68" width="82" height="44" rx="4" fill="#dce8f2" stroke="#2b455b" stroke-width="2.5" />
+            <circle cx="466" cy="168" r="24" fill="#8faec4" stroke="#2b455b" stroke-width="2" />
+
+            <rect x="696" y="28" width="350" height="209" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="690" y="20" width="350" height="209" rx="6" fill="#b84d35" stroke="#702a1b" stroke-width="3" />
+            <rect x="740" y="64" width="110" height="50" rx="4" fill="#e6ecf2" stroke="#702a1b" stroke-width="2.5" />
+            <rect x="885" y="64" width="110" height="50" rx="4" fill="#e6ecf2" stroke="#702a1b" stroke-width="2.5" />
+
+            <rect x="1081" y="40" width="320" height="197" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="1075" y="32" width="320" height="197" rx="6" fill="#8b7d6b" stroke="#574d41" stroke-width="3" />
+            <rect x="1120" y="70" width="90" height="46" rx="4" fill="#d6e2ea" stroke="#574d41" stroke-width="2.5" />
+            <rect x="1245" y="70" width="90" height="46" rx="4" fill="#d6e2ea" stroke="#574d41" stroke-width="2.5" />
+            <rect x="1120" y="142" width="215" height="54" rx="4" fill="#9c8e7b" stroke="#574d41" stroke-width="2" />
+
+            <rect x="1436" y="32" width="445" height="205" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="1430" y="24" width="445" height="205" rx="6" fill="#b5543a" stroke="#73301e" stroke-width="3" />
+            <rect x="1485" y="68" width="96" height="44" rx="4" fill="#e5edf4" stroke="#73301e" stroke-width="2.5" />
+            <rect x="1615" y="68" width="96" height="44" rx="4" fill="#e5edf4" stroke="#73301e" stroke-width="2.5" />
+            <rect x="1745" y="68" width="96" height="44" rx="4" fill="#e5edf4" stroke="#73301e" stroke-width="2.5" />
+          </g>
+
+          <g id="houses-bottom">
+            <rect x="61" y="870" width="340" height="192" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="55" y="862" width="340" height="192" rx="6" fill="#577894" stroke="#31495e" stroke-width="3" />
+            <rect x="105" y="902" width="95" height="48" rx="4" fill="#dce8f2" stroke="#31495e" stroke-width="2.5" />
+            <rect x="245" y="902" width="95" height="48" rx="4" fill="#dce8f2" stroke="#31495e" stroke-width="2.5" />
+
+            <rect x="441" y="864" width="380" height="198" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="435" y="856" width="380" height="198" rx="6" fill="#c2593c" stroke="#7c321f" stroke-width="3" />
+            <rect x="495" y="904" width="110" height="50" rx="4" fill="#e7eef5" stroke="#7c321f" stroke-width="2.5" />
+            <rect x="645" y="904" width="110" height="50" rx="4" fill="#e7eef5" stroke="#7c321f" stroke-width="2.5" />
+
+            <rect x="861" y="872" width="320" height="190" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="855" y="864" width="320" height="190" rx="6" fill="#8e806d" stroke="#594f42" stroke-width="3" />
+            <rect x="910" y="906" width="88" height="46" rx="4" fill="#d9e5ed" stroke="#594f42" stroke-width="2.5" />
+            <rect x="1030" y="906" width="88" height="46" rx="4" fill="#d9e5ed" stroke="#594f42" stroke-width="2.5" />
+
+            <rect x="1221" y="866" width="645" height="196" rx="6" fill="#0d1015" opacity="0.26" />
+            <rect x="1215" y="858" width="645" height="196" rx="6" fill="#b44d35" stroke="#6e2919" stroke-width="3" />
+            <rect x="1280" y="902" width="115" height="50" rx="4" fill="#e7eef5" stroke="#6e2919" stroke-width="2.5" />
+            <rect x="1435" y="902" width="115" height="50" rx="4" fill="#e7eef5" stroke="#6e2919" stroke-width="2.5" />
+            <rect x="1590" y="902" width="115" height="50" rx="4" fill="#e7eef5" stroke="#6e2919" stroke-width="2.5" />
+          </g>
+
+          <g id="trees">
+            <ellipse cx="199" cy="308" rx="38" ry="38" fill="#0d1015" opacity="0.24" />
+            <circle cx="195" cy="302" r="38" fill="url(#canopyAGrad)" stroke="#235420" stroke-width="2" />
+            <circle cx="182" cy="292" r="14" fill="#8ed975" opacity="0.45" />
+
+            <ellipse cx="539" cy="308" rx="42" ry="42" fill="#0d1015" opacity="0.24" />
+            <circle cx="535" cy="302" r="42" fill="url(#canopyBGrad)" stroke="#235420" stroke-width="2" />
+            <circle cx="520" cy="290" r="15" fill="#9be382" opacity="0.45" />
+
+            <ellipse cx="914" cy="308" rx="36" ry="36" fill="#0d1015" opacity="0.24" />
+            <circle cx="910" cy="302" r="36" fill="url(#canopyAGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="1289" cy="308" rx="40" ry="40" fill="#0d1015" opacity="0.24" />
+            <circle cx="1285" cy="302" r="40" fill="url(#canopyBGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="1664" cy="308" rx="42" ry="42" fill="#0d1015" opacity="0.24" />
+            <circle cx="1660" cy="302" r="42" fill="url(#canopyAGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="244" cy="788" rx="40" ry="40" fill="#0d1015" opacity="0.24" />
+            <circle cx="240" cy="782" r="40" fill="url(#canopyBGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="1014" cy="788" rx="38" ry="38" fill="#0d1015" opacity="0.24" />
+            <circle cx="1010" cy="782" r="38" fill="url(#canopyAGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="1414" cy="788" rx="42" ry="42" fill="#0d1015" opacity="0.24" />
+            <circle cx="1410" cy="782" r="42" fill="url(#canopyBGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="1769" cy="788" rx="39" ry="39" fill="#0d1015" opacity="0.24" />
+            <circle cx="1765" cy="782" r="39" fill="url(#canopyAGrad)" stroke="#235420" stroke-width="2" />
+
+            <ellipse cx="116" cy="147" rx="56" ry="56" fill="#0d1015" opacity="0.24" />
+            <circle cx="110" cy="140" r="56" fill="url(#canopyBGrad)" stroke="#214f1e" stroke-width="2.5" />
+
+            <ellipse cx="1796" cy="152" rx="62" ry="62" fill="#0d1015" opacity="0.24" />
+            <circle cx="1790" cy="145" r="62" fill="url(#canopyAGrad)" stroke="#214f1e" stroke-width="2.5" />
+
+            <ellipse cx="141" cy="972" rx="54" ry="54" fill="#0d1015" opacity="0.24" />
+            <circle cx="135" cy="965" r="54" fill="url(#canopyAGrad)" stroke="#214f1e" stroke-width="2.5" />
+
+            <ellipse cx="1781" cy="967" rx="58" ry="58" fill="#0d1015" opacity="0.24" />
+            <circle cx="1775" cy="960" r="58" fill="url(#canopyBGrad)" stroke="#214f1e" stroke-width="2.5" />
+          </g>
+        </g>
+
+        <!-- Trọng tâm miệng cống tròn mở tại (640, 672) -->
+        <g id="manhole-focus" transform="translate(640, 672) scale(0.5)">
+          <ellipse cx="14" cy="10" rx="74" ry="68" fill="#090c10" opacity="0.45" />
+          <ellipse cx="164" cy="18" rx="64" ry="58" fill="#090c10" opacity="0.42" />
+
+          <circle cx="0" cy="0" r="68" fill="#7c8490" stroke="#484f5a" stroke-width="3" />
+          <circle cx="0" cy="0" r="60" fill="#3a414d" stroke="#232831" stroke-width="3" />
+
+          <circle cx="0" cy="0" r="53" fill="url(#manholePitGrad)" />
+
+          <g clip-path="url(#manholePitClip)">
+            <path d="M-44 -14 A46 46 0 0 1 42 -18" fill="none" stroke="#2c3340" stroke-width="4" opacity="0.7" />
+            <rect x="-14" y="18" width="28" height="10" rx="2" fill="#505866" opacity="0.65" />
+            <rect x="-14" y="34" width="28" height="10" rx="2" fill="#505866" opacity="0.5" />
+
+            <g id="pitDepthRings" opacity="0">
+              <circle cx="0" cy="0" r="44" fill="none" stroke="#1e2430" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="35" fill="none" stroke="#161b24" stroke-width="2.1" />
+              <circle cx="0" cy="0" r="26" fill="none" stroke="#10141b" stroke-width="1.9" />
+              <circle cx="0" cy="0" r="17" fill="url(#deepPitCoreGrad)" stroke="#1b2230" stroke-width="1.5" />
+
+              <line x1="0" y1="-52" x2="0" y2="-17" stroke="#232a38" stroke-width="2" />
+              <line x1="0" y1="17" x2="0" y2="52" stroke="#232a38" stroke-width="2" />
+              <line x1="-36" y1="-36" x2="-12" y2="-12" stroke="#1e2430" stroke-width="1.7" />
+              <line x1="36" y1="-36" x2="12" y2="-12" stroke="#1e2430" stroke-width="1.7" />
+              <line x1="-36" y1="36" x2="-12" y2="12" stroke="#1e2430" stroke-width="1.7" />
+              <line x1="36" y1="36" x2="12" y2="12" stroke="#1e2430" stroke-width="1.7" />
+
+              <rect x="-10" y="-33" width="20" height="4.5" rx="1.5" fill="#464f5e" />
+              <rect x="-10" y="-13" width="20" height="4.5" rx="1.5" fill="#3a4250" />
+              <rect x="-10" y="7" width="20" height="4.5" rx="1.5" fill="#2e3542" />
+            </g>
+          </g>
+
+          <g transform="translate(154, 6)">
+            <circle cx="0" cy="0" r="57" fill="url(#coverMetalGrad)" stroke="#232730" stroke-width="3.5" />
+            <circle cx="0" cy="0" r="49" fill="none" stroke="#646e80" stroke-width="1.5" opacity="0.65" />
+
+            <g stroke="#2a2f38" stroke-width="3" stroke-linecap="round" opacity="0.85">
+              <line x1="-28" y1="-22" x2="-8" y2="-22" />
+              <line x1="-28" y1="-12" x2="-8" y2="-12" />
+              <line x1="-28" y1="-2" x2="-8" y2="-2" />
+              <line x1="-28" y1="8" x2="-8" y2="8" />
+              <line x1="-28" y1="18" x2="-8" y2="18" />
+
+              <line x1="8" y1="-22" x2="28" y2="-22" />
+              <line x1="8" y1="-12" x2="28" y2="-12" />
+              <line x1="8" y1="-2" x2="28" y2="-2" />
+              <line x1="8" y1="8" x2="28" y2="8" />
+              <line x1="8" y1="18" x2="28" y2="18" />
+            </g>
+
+            <circle cx="-18" cy="32" r="4.5" fill="#181b21" />
+            <circle cx="18" cy="32" r="4.5" fill="#181b21" />
+          </g>
+        </g>
+
+        <g id="vehiclesLayer">
+          <g id="carBlue" transform="translate(260, 376)">
+            <rect x="4" y="6" width="112" height="54" rx="13" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="0" width="112" height="54" rx="13" fill="#2b7de9" stroke="#184c96" stroke-width="2.5" />
+            <rect x="22" y="8" width="64" height="38" rx="7" fill="#5aa0ff" />
+            <rect x="32" y="12" width="40" height="30" rx="5" fill="#9fd0ff" opacity="0.65" />
+            <polygon points="74,9 86,13 86,41 74,45" fill="#cbe5ff" opacity="0.8" />
+            <polygon points="30,12 22,8 22,46 30,42" fill="#8bc2f8" opacity="0.7" />
+            <rect x="106" y="7" width="5" height="11" rx="2" fill="#fff3b0" />
+            <rect x="106" y="36" width="5" height="11" rx="2" fill="#fff3b0" />
+          </g>
+
+          <g id="truckWhite" transform="translate(880, 466)">
+            <rect x="4" y="7" width="132" height="54" rx="7" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="3" width="96" height="52" rx="6" fill="#eef2f6" stroke="#8b95a5" stroke-width="2.5" />
+            <line x1="24" y1="3" x2="24" y2="55" stroke="#b6c0cf" stroke-width="1.8" />
+            <line x1="48" y1="3" x2="48" y2="55" stroke="#b6c0cf" stroke-width="1.8" />
+            <line x1="72" y1="3" x2="72" y2="55" stroke="#b6c0cf" stroke-width="1.8" />
+            <rect x="94" y="5" width="38" height="48" rx="8" fill="#dce3ec" stroke="#8b95a5" stroke-width="2.5" />
+            <rect x="114" y="10" width="12" height="38" rx="3" fill="#6d8ba8" />
+          </g>
+
+          <g id="carRed" transform="translate(1430, 378)">
+            <rect x="4" y="6" width="108" height="52" rx="12" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="0" width="108" height="52" rx="12" fill="#d94136" stroke="#88221b" stroke-width="2.5" />
+            <rect x="20" y="7" width="62" height="38" rx="7" fill="#ef6d63" />
+            <rect x="30" y="11" width="38" height="30" rx="5" fill="#f7a8a2" opacity="0.55" />
+            <polygon points="72,8 83,12 83,40 72,44" fill="#d8e9f8" opacity="0.82" />
+            <rect x="102" y="7" width="5" height="10" rx="2" fill="#fff3b0" />
+            <rect x="102" y="35" width="5" height="10" rx="2" fill="#fff3b0" />
+          </g>
+
+          <g id="carOrange" transform="translate(320, 566)">
+            <rect x="4" y="6" width="112" height="54" rx="13" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="0" width="112" height="54" rx="13" fill="#eb8c23" stroke="#995209" stroke-width="2.5" />
+            <rect x="26" y="8" width="64" height="38" rx="7" fill="#f7ab4d" />
+            <rect x="38" y="12" width="40" height="30" rx="5" fill="#fde0a6" opacity="0.6" />
+            <polygon points="38,9 26,13 26,41 38,45" fill="#d8e9f8" opacity="0.82" />
+            <rect x="1" y="7" width="5" height="11" rx="2" fill="#fff3b0" />
+            <rect x="1" y="36" width="5" height="11" rx="2" fill="#fff3b0" />
+          </g>
+
+          <g id="busTeal" transform="translate(1060, 562)">
+            <rect x="4" y="6" width="176" height="60" rx="10" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="0" width="176" height="60" rx="10" fill="#4f8699" stroke="#284c59" stroke-width="2.5" />
+            <rect x="14" y="6" width="148" height="48" rx="6" fill="#77adc0" />
+            <line x1="42" y1="6" x2="42" y2="54" stroke="#366273" stroke-width="2" />
+            <line x1="72" y1="6" x2="72" y2="54" stroke="#366273" stroke-width="2" />
+            <line x1="102" y1="6" x2="102" y2="54" stroke="#366273" stroke-width="2" />
+            <line x1="132" y1="6" x2="132" y2="54" stroke="#366273" stroke-width="2" />
+            <rect x="4" y="11" width="12" height="38" rx="3" fill="#cbe5f2" />
+          </g>
+
+          <g id="carGrey" transform="translate(1630, 568)">
+            <rect x="4" y="6" width="106" height="50" rx="12" fill="#080a0e" opacity="0.34" />
+            <rect x="0" y="0" width="106" height="50" rx="12" fill="#687385" stroke="#3a414d" stroke-width="2.5" />
+            <rect x="24" y="7" width="58" height="36" rx="6" fill="#8b97ab" />
+            <rect x="35" y="11" width="36" height="28" rx="4" fill="#c5d0e0" opacity="0.55" />
+            <polygon points="36,8 25,12 25,38 36,42" fill="#d8e9f8" opacity="0.8" />
+            <rect x="1" y="7" width="5" height="10" rx="2" fill="#fff3b0" />
+            <rect x="1" y="33" width="5" height="10" rx="2" fill="#fff3b0" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ==================== LỚP 2: CẢNH 2, 3, 4 & 5 (HẦM CỐNG, CHỮ XỊT SƠN, CHUỘT & RUỒI) ==================== -->
+      <g id="scene2World" opacity="0">
+        <!-- 1. NỀN HẦM & CÁC MẶT PHẲNG CHÍNH -->
+        <rect x="-800" y="-500" width="3520" height="2080" fill="url(#abyssGrad)" />
+
+        <!-- Vòm trần, tường trái và tường phải -->
+        <path d="M 0 0 L 1920 0 L 1250 315 Q 960 265 670 315 Z" fill="url(#archCeilingGrad)" />
+        <path d="M 0 0 L 670 315 L 670 675 L 0 940 Z" fill="url(#wallLeftGrad)" />
+        <path d="M 1920 0 L 1250 315 L 1250 675 L 1920 940 Z" fill="url(#wallRightGrad)" />
+
+        <!-- 2. ĐƯỜNG NÉT TRÊN TƯỜNG 2 BÊN -->
+        <g fill="none" stroke-linecap="round">
+          <line x1="0" y1="240" x2="670" y2="395" stroke="#10140f" stroke-width="3" opacity="0.7" />
+          <line x1="0" y1="237" x2="670" y2="392" stroke="#66705c" stroke-width="1.4" opacity="0.45" />
+
+          <line x1="0" y1="485" x2="670" y2="525" stroke="#10140f" stroke-width="3" opacity="0.7" />
+          <line x1="0" y1="482" x2="670" y2="522" stroke="#66705c" stroke-width="1.4" opacity="0.45" />
+
+          <line x1="1920" y1="240" x2="1250" y2="395" stroke="#10140f" stroke-width="3" opacity="0.7" />
+          <line x1="1920" y1="237" x2="1250" y2="392" stroke="#66705c" stroke-width="1.4" opacity="0.45" />
+
+          <line x1="1920" y1="485" x2="1250" y2="525" stroke="#10140f" stroke-width="3" opacity="0.7" />
+          <line x1="1920" y1="482" x2="1250" y2="522" stroke="#66705c" stroke-width="1.4" opacity="0.45" />
+        </g>
+
+        <!-- Vùng sáng dịu tập trung vào dòng chữ phun sơn trên tường trái -->
+        <ellipse id="sprayFocusGlow" cx="315" cy="435" rx="260" ry="135" fill="url(#sprayFocusGlowGrad)" opacity="0" />
+
+        <!-- 3. CHỮ XỊT SƠN "cấm đái bậy" ĐỒNG NHẤT NÉT CỌ (#left-wall-spray) -->
+        <g id="left-wall-spray" transform="translate(275, 425) skewY(11) rotate(-2)">
+          <g fill="#eef2ec" opacity="0.2" filter="url(#sprayMist)">
+            <circle cx="-125" cy="-10" r="10" />
+            <circle cx="-62" cy="12" r="12" />
+            <circle cx="12" cy="-14" r="11" />
+            <circle cx="85" cy="10" r="9" />
+            <circle cx="148" cy="-8" r="10" />
+          </g>
+
+          <g fill="none" stroke="#f2f5f0" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+            <path d="M -137 -10 C -148 -18, -161 -11, -161 2 C -161 16, -147 21, -135 14" />
+            <path d="M -109 2 C -117 -4, -127 2, -126 11 C -125 18, -114 19, -107 12 L -106 2 L -104 17" />
+            <path d="M -123 -8 Q -116 -18 -108 -8" />
+            <path d="M -112 -14 Q -108 -20 -104 -23" />
+            <path d="M -87 17 L -86 -2 C -81 -10, -74 -8, -73 1 L -72 17 M -73 0 C -68 -9, -60 -8, -59 2 L -58 17" />
+            <path d="M -19 -24 L -17 17 M -18 3 C -25 -4, -37 0, -37 10 C -37 18, -25 20, -18 13" />
+            <path d="M -29 -13 Q -19 -14 -10 -12" />
+            <path d="M 14 2 C 6 -4, -4 2, -3 11 C -2 18, 9 19, 15 12 L 16 2 L 18 17" />
+            <path d="M 11 -11 Q 16 -17 21 -22" />
+            <path d="M 35 -1 L 36 17" />
+            <path d="M 35.5 -14.5 L 35.5 -14.5" />
+            <path d="M 72 -24 L 73 17 M 73 3 C 81 -5, 93 -1, 93 9 C 93 17, 81 20, 73 13" />
+            <path d="M 124 2 C 116 -4, 106 2, 107 11 C 108 18, 118 19, 125 12 L 126 2 L 128 17" />
+            <path d="M 109 -8 Q 116 -18 124 -8" />
+            <path d="M 117 26.5 L 117 26.5" />
+            <path d="M 141 -2 C 143 12, 153 14, 159 2 L 161 -3 L 156 22 C 153 31, 143 33, 137 27" />
+          </g>
+
+          <g stroke="#e5eae2" stroke-linecap="round" opacity="0.6">
+            <line x1="-136" y1="15" x2="-137" y2="26" stroke-width="2.6" />
+            <line x1="-72" y1="17" x2="-72" y2="28" stroke-width="2.4" />
+            <line x1="73" y1="16" x2="72" y2="30" stroke-width="2.8" />
+            <line x1="126" y1="16" x2="127" y2="25" stroke-width="2.2" />
+          </g>
+        </g>
+
+        <!-- 4. ÁNH SÁNG TỪ TRÊN & RÊU MỐC NHẸ -->
+        <g id="topLightAnim">
+          <polygon points="755,0 1165,0 1295,675 625,675" fill="url(#topLightGrad)" />
+        </g>
+
+        <g fill="#203017" opacity="0.52">
+          <ellipse cx="235" cy="560" rx="68" ry="16" transform="rotate(-9 235 560)" />
+          <ellipse cx="485" cy="575" rx="46" ry="12" transform="rotate(-7 485 575)" />
+          <ellipse cx="1685" cy="560" rx="68" ry="16" transform="rotate(9 1685 560)" />
+          <ellipse cx="1435" cy="575" rx="46" ry="12" transform="rotate(7 1435 575)" />
+        </g>
+
+        <!-- 5. BỆ LẦY LỘI, NƯỚC CỐNG BẨN & RÁC THẢI -->
+        <polygon points="0,940 670,675 770,675 340,1080 0,1080" fill="url(#ledgeLeftGrad)" stroke="#0d100c" stroke-width="2" />
+        <polygon points="1920,940 1250,675 1150,675 1580,1080 1920,1080" fill="url(#ledgeRightGrad)" stroke="#0d100c" stroke-width="2" />
+
+        <!-- Vũng bùn nhớp bẩn trên bệ -->
+        <g fill="#11160d" opacity="0.72">
+          <ellipse cx="220" cy="965" rx="84" ry="22" transform="rotate(-16 220 965)" />
+          <ellipse cx="465" cy="835" rx="54" ry="14" transform="rotate(-14 465 835)" />
+          <ellipse cx="1700" cy="965" rx="84" ry="22" transform="rotate(16 1700 965)" />
+          <ellipse cx="1455" cy="835" rx="54" ry="14" transform="rotate(14 1455 835)" />
+        </g>
+
+        <!-- Dòng nước cống đục ngầu chảy ở giữa -->
+        <polygon points="770,675 1150,675 1580,1080 340,1080" fill="url(#sewageGrad)" />
+        <polygon points="850,675 1070,675 1290,1080 630,1080" fill="url(#scumGrad)" />
+
+        <g id="sewageRipplesAnim" stroke="#8e8a58" stroke-linecap="round" opacity="0.35">
+          <path d="M 920 715 Q 905 740 892 765" fill="none" stroke-width="2.5" />
+          <path d="M 1005 725 Q 1022 755 1038 785" fill="none" stroke-width="2.5" />
+          <path d="M 865 795 Q 838 835 812 875" fill="none" stroke-width="3" />
+          <path d="M 1055 805 Q 1088 850 1122 895" fill="none" stroke-width="3" />
+          <path d="M 760 905 Q 715 965 670 1025" fill="none" stroke-width="3.5" />
+          <path d="M 1165 915 Q 1215 975 1265 1035" fill="none" stroke-width="3.5" />
+        </g>
+
+        <g id="sewageFoamAnim" fill="#c9c49c" opacity="0.42">
+          <ellipse cx="930" cy="760" rx="14" ry="5" />
+          <ellipse cx="1015" cy="810" rx="18" ry="6" />
+          <ellipse cx="835" cy="885" rx="22" ry="7" />
+          <ellipse cx="1110" cy="935" rx="24" ry="8" />
+          <ellipse cx="735" cy="1010" rx="28" ry="9" />
+        </g>
+
+        <g id="sewage-debris">
+          <path d="M 310 965 Q 332 945 358 958 Q 372 975 350 992 Q 322 995 310 965 Z"
+                fill="#9aa39e" fill-opacity="0.52" stroke="#58615c" stroke-width="1.5" />
+          <rect x="1565" y="942" width="26" height="13" rx="4"
+                fill="#6e695a" stroke="#2d2b24" stroke-width="1.5" transform="rotate(-18 1578 948)" />
+          <g id="sewageDebrisAnim">
+            <line x1="945" y1="845" x2="995" y2="862" stroke="#2b2419" stroke-width="4" stroke-linecap="round" opacity="0.78" />
+            <circle cx="885" cy="965" r="8" fill="#4f4c36" opacity="0.65" />
+          </g>
+        </g>
+
+        <!-- 6. VÙNG TỐI SÂU HÚT CUỐI HẦM -->
+        <ellipse cx="960" cy="495" rx="145" ry="155" fill="#040506" opacity="0.85" />
+
+        <!-- Điếu thuốc bị Chuột văng xuống ở Cảnh 4 (38.2s+), rơi nảy và nằm lại trên mặt bệ bê tông (1442, 852) -->
+        <g id="thrownCigaretteGroup" opacity="0" transform="translate(1545, 625)">
+          <ellipse id="thrownCigShadow" cx="16" cy="5" rx="16" ry="3.2" fill="#070906" opacity="0" />
+          <g id="thrownCigBody" transform="rotate(-20)">
+            <rect x="0" y="-2.5" width="11" height="5" rx="1.4" fill="url(#cigFilterGrad)" stroke="#2b2622" stroke-width="1.2" />
+            <rect x="11" y="-2.5" width="22" height="5" rx="1" fill="url(#cigPaperGrad)" stroke="#2b2622" stroke-width="1.2" />
+            <circle id="thrownCigEmber" cx="34" cy="0" r="6.5" fill="url(#emberGlowGrad)" />
+            <circle id="thrownCigTip" cx="33.5" cy="0" r="2.2" fill="#ff7b29" />
+          </g>
+          <path
+            id="thrownCigSmoke"
+            d="M 33 -4 C 29 -14, 38 -22, 33 -32"
+            fill="none"
+            stroke="url(#smokeWispGrad)"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            opacity="0"
+          />
+          <g id="thrownSparksGroup" fill="#ff9f43">
+            <circle id="sparkDot1" cx="-10" cy="-6" r="2.2" opacity="0.9" />
+            <circle id="sparkDot2" cx="-22" cy="-14" r="1.7" opacity="0.75" />
+            <circle id="sparkDot3" cx="8" cy="-12" r="1.5" opacity="0.7" />
+          </g>
+        </g>
+
+        <!-- ==================== 7. CHUỘT NGỒI TRÊN LON BIA CŨ HÚT THUỐC TẠI (1520, 785) ==================== -->
+        <g id="ratSmokingSeatGroup" transform="translate(1520, 785)">
+          <ellipse id="ratGroundShadow" cx="0" cy="18" rx="126" ry="22" fill="#080b07" opacity="0.58" />
+
+          <g id="dentedOldBeerCan" transform="translate(-48, -68)">
+            <ellipse cx="48" cy="88" rx="42" ry="10" fill="#070906" opacity="0.52" />
+            <path
+              d="M 10 12 C 24 6, 72 6, 86 12 L 83 80 C 70 87, 26 87, 13 80 Z"
+              fill="url(#beerCanBodyGrad)"
+              stroke="#1d2226"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <path d="M 22 34 C 34 41, 46 40, 54 32 C 44 28, 32 29, 22 34 Z" fill="#292e33" opacity="0.45" />
+            <path d="M 56 52 C 66 57, 74 53, 78 46" fill="none" stroke="#1f2429" stroke-width="2.1" stroke-linecap="round" opacity="0.6" />
+            <path d="M 11 25 Q 48 32 85 25 L 84 65 Q 48 72 12 65 Z" fill="#b86b19" opacity="0.34" />
+            <line x1="20" y1="44" x2="72" y2="50" stroke="#f7eedc" stroke-width="1.9" stroke-linecap="round" opacity="0.38" />
+            <ellipse cx="48" cy="12" rx="38" ry="8" fill="url(#beerCanRimGrad)" stroke="#1d2226" stroke-width="2.1" />
+            <ellipse cx="48" cy="12" rx="31" ry="5" fill="#32383e" opacity="0.55" />
+          </g>
+
+          <!-- Rig Chuột nhúng trực tiếp không có thẻ <svg> lồng nhau -->
+          <g id="ratRigContainer" transform="translate(-118, -372) scale(0.82)">
+            <g id="rat_rig_root" transform="translate(0, 0)">
+              <ellipse id="rat_rig_shadow" cx="155" cy="496" rx="70" ry="12" fill="#1a1817" opacity="0.35" />
+
+              <!-- ĐUÔI RIG -->
+              <g id="rat_rig_tail" transform="rotate(0 162 355)">
+                <path d="M 162 355 C 210 375, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                      fill="none" stroke="#3a262a" stroke-width="16" stroke-linecap="round" />
+                <path d="M 162 355 C 210 375, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                      fill="none" stroke="url(#ratSkinTailGrad)" stroke-width="11" stroke-linecap="round" />
+                <path d="M 195 362 L 198 352 M 220 360 L 221 349 M 245 348 L 240 338 M 264 325 L 254 320 M 271 295 L 260 295 M 266 265 L 256 268 M 252 238 L 244 244 M 242 208 L 234 210 M 245 178 L 237 175 M 260 150 L 253 145 M 278 130 L 272 124"
+                      stroke="#5c3a41" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- CHÂN TRÁI RIG -->
+              <g id="rat_rig_leg_L">
+                <g id="rat_rig_thigh_L" transform="rotate(0 140 348)">
+                  <path d="M 140 348 L 116 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+                  <path d="M 140 348 L 116 408" fill="none" stroke="#4e463f" stroke-width="13" stroke-linecap="round" />
+                  <g id="rat_rig_shin_L" transform="rotate(0 116 408)">
+                    <path d="M 116 408 L 132 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                    <path d="M 116 408 L 132 482" fill="none" stroke="#5e544c" stroke-width="8" stroke-linecap="round" />
+                    <g id="rat_rig_foot_L" transform="rotate(0 132 482)">
+                      <circle cx="132" cy="482" r="4.5" fill="#9e6d77" stroke="#2b2622" stroke-width="2" />
+                      <path d="M 132 482 L 98 492 M 132 482 L 106 496 M 132 482 L 118 498 M 132 482 L 139 488"
+                            stroke="#9e6d77" stroke-width="4" stroke-linecap="round" />
+                      <path d="M 98 492 L 92 494 M 106 496 L 100 499 M 118 498 L 113 501" stroke="#e0d8c3" stroke-width="1.5" stroke-linecap="round" />
+                    </g>
+                  </g>
+                  <circle cx="116" cy="408" r="6.5" fill="#453d37" stroke="#2b2622" stroke-width="2.5" />
+                </g>
+              </g>
+
+              <!-- CHÂN PHẢI RIG -->
+              <g id="rat_rig_leg_R">
+                <g id="rat_rig_thigh_R" transform="rotate(0 170 348)">
+                  <path d="M 170 348 L 194 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+                  <path d="M 170 348 L 194 408" fill="none" stroke="#5e544c" stroke-width="13" stroke-linecap="round" />
+                  <g id="rat_rig_shin_R" transform="rotate(0 194 408)">
+                    <path d="M 194 408 L 178 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                    <path d="M 194 408 L 178 482" fill="none" stroke="#685e55" stroke-width="8" stroke-linecap="round" />
+                    <g id="rat_rig_foot_R" transform="rotate(0 178 482)">
+                      <circle cx="178" cy="482" r="4.5" fill="#b5838d" stroke="#2b2622" stroke-width="2" />
+                      <path d="M 178 482 L 212 492 M 178 482 L 204 496 M 178 482 L 192 498 M 178 482 L 171 488"
+                            stroke="#b5838d" stroke-width="4" stroke-linecap="round" />
+                      <path d="M 212 492 L 218 494 M 204 496 L 210 499 M 192 498 L 197 501" stroke="#e0d8c3" stroke-width="1.5" stroke-linecap="round" />
+                    </g>
+                  </g>
+                  <circle cx="194" cy="408" r="6.5" fill="#4e463f" stroke="#2b2622" stroke-width="2.5" />
+                </g>
+              </g>
+
+              <!-- THÂN / HÔNG RIG -->
+              <g id="rat_rig_torso" transform="rotate(0 155 355)">
+                <path d="M 134 170 
+                         C 120 190, 122 225, 132 255 
+                         C 138 275, 136 295, 132 320 
+                         C 128 340, 135 360, 155 362 
+                         C 175 360, 182 340, 178 320 
+                         C 174 295, 172 275, 178 255 
+                         C 188 225, 190 190, 176 170 Z"
+                      fill="url(#ratFurBodyGrad)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+
+                <path d="M 140 195 
+                         C 134 220, 138 250, 143 275 
+                         C 146 295, 143 320, 146 342 
+                         C 150 350, 160 350, 164 342 
+                         C 167 320, 164 295, 167 275 
+                         C 172 250, 176 220, 170 195 Z"
+                      fill="url(#ratBellyGrad)" />
+
+                <path d="M 137 215 Q 147 222 153 218 M 136 228 Q 147 236 153 231 M 138 241 Q 147 248 152 244"
+                      fill="none" stroke="#4d443c" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M 173 215 Q 163 222 157 218 M 174 228 Q 163 236 157 231 M 172 241 Q 163 248 158 244"
+                      fill="none" stroke="#4d443c" stroke-width="2.2" stroke-linecap="round" />
+
+                <path d="M 155 255 L 155 315" stroke="#594f46" stroke-width="1.5" stroke-dasharray="6,4" stroke-linecap="round" />
+
+                <!-- TAY TRÁI RIG -->
+                <g id="rat_rig_arm_L">
+                  <g id="rat_rig_upper_arm_L" transform="rotate(0 131 192)">
+                    <path d="M 131 192 L 99 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                    <path d="M 131 192 L 99 232" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" />
+                    <g id="rat_rig_forearm_L" transform="rotate(0 99 232)">
+                      <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                      <g id="rat_rig_hand_L" transform="rotate(0 105 286)">
+                        <path d="M 105 286 L 96 299 M 105 286 L 102 304 M 105 286 L 110 303 M 105 286 L 115 296"
+                              stroke="#9e6d77" stroke-width="2.8" stroke-linecap="round" />
+                      </g>
+                    </g>
+                    <circle cx="99" cy="232" r="4" fill="#453d37" stroke="#2b2622" stroke-width="2" />
+                  </g>
+                  <circle cx="131" cy="192" r="6.5" fill="#524942" stroke="#2b2622" stroke-width="2.5" />
+                </g>
+
+                <!-- TAY PHẢI RIG (CẦM ĐIẾU THUỐC CHÁY ĐỎ) -->
+                <g id="rat_rig_arm_R">
+                  <g id="rat_rig_upper_arm_R" transform="rotate(0 179 192)">
+                    <path d="M 179 192 L 211 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                    <path d="M 179 192 L 211 232" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" />
+                    <g id="rat_rig_forearm_R" transform="rotate(0 211 232)">
+                      <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                      <g id="rat_rig_hand_R" transform="rotate(0 205 286)">
+                        <path d="M 205 286 L 196 299 M 205 286 L 202 304 M 205 286 L 210 303 M 205 286 L 215 296"
+                              stroke="#b5838d" stroke-width="2.8" stroke-linecap="round" />
+
+                        <!-- Điếu thuốc cháy đỏ giữa tay phải -->
+                        <g id="rat_rig_cigarette" transform="translate(206, 297) rotate(-28)">
+                          <rect x="0" y="-2.6" width="12" height="5.2" rx="1.5" fill="url(#cigFilterGrad)" stroke="#2b2622" stroke-width="1.2" />
+                          <rect x="12" y="-2.6" width="24" height="5.2" rx="1" fill="url(#cigPaperGrad)" stroke="#2b2622" stroke-width="1.2" />
+                          <circle id="ratCigEmberLight" cx="37" cy="0" r="6" fill="url(#emberGlowGrad)" opacity="0.95" />
+                          <circle cx="36.5" cy="0" r="2.3" fill="#ff7b29" />
+                        </g>
+                      </g>
+                    </g>
+                    <circle cx="211" cy="232" r="4" fill="#4e463f" stroke="#2b2622" stroke-width="2" />
+                  </g>
+                  <circle cx="179" cy="192" r="6.5" fill="#5e544c" stroke="#2b2622" stroke-width="2.5" />
+                </g>
+
+                <!-- ĐẦU RIG -->
+                <g id="rat_rig_head" transform="translate(0, 8) rotate(0 155 170)">
+                  <g id="rat_rig_ear_L" transform="rotate(0 122 112)">
+                    <path d="M 122 108 C 92 85, 82 115, 98 135 L 103 130 L 106 138 C 114 142, 122 138, 126 130 Z"
+                          fill="#9e6d77" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M 118 114 C 98 98, 92 118, 104 131" fill="none" stroke="#7a5159" stroke-width="2" />
+                  </g>
+                  <g id="rat_rig_ear_R" transform="rotate(0 182 112)">
+                    <path d="M 182 108 C 212 85, 224 112, 210 132 L 204 128 L 202 136 C 194 142, 184 138, 178 130 Z"
+                          fill="#b5838d" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M 186 114 C 206 98, 212 118, 200 131" fill="none" stroke="#8c5d66" stroke-width="2" />
+                  </g>
+
+                  <path d="M 122 112 
+                           C 125 88, 180 88, 183 112 
+                           C 186 125, 192 134, 188 144 
+                           C 182 152, 176 154, 175 162 
+                           C 172 178, 162 188, 152 188 
+                           C 142 188, 132 178, 129 162 
+                           C 128 154, 122 152, 116 144 
+                           C 112 134, 118 125, 122 112 Z"
+                        fill="url(#ratFurBodyGrad)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+
+                  <!-- Lớp đỏ mặt giận dữ trên mặt Chuột ở Cảnh 5 -->
+                  <ellipse
+                    id="rat-anger-flush"
+                    cx="152"
+                    cy="134"
+                    rx="46"
+                    ry="52"
+                    fill="url(#ratAngerFlushGrad)"
+                    opacity="0"
+                    pointer-events="none"
+                  />
+                  <ellipse
+                    id="rat-red-rage-overlay"
+                    cx="152"
+                    cy="134"
+                    rx="38"
+                    ry="44"
+                    fill="url(#ratFullRedRageGrad)"
+                    opacity="0"
+                    pointer-events="none"
+                  />
+
+                  <path d="M 145 94 L 142 84 L 150 92 L 155 82 L 159 93" fill="#5e544c" stroke="#2b2622" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M 122 146 Q 134 152 134 166 Q 124 160 122 146 Z" fill="#362f2a" opacity="0.75" />
+                  <path d="M 182 146 Q 170 152 170 166 Q 180 160 182 146 Z" fill="#362f2a" opacity="0.75" />
+
+                  <path d="M 122 135 C 122 148, 145 148, 146 135" fill="none" stroke="#2b1d2e" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+                  <path d="M 124 140 C 127 149, 142 149, 144 140" fill="none" stroke="#4a2c40" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M 158 135 C 159 148, 182 148, 182 135" fill="none" stroke="#2b1d2e" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+                  <path d="M 160 140 C 162 149, 177 149, 180 140" fill="none" stroke="#4a2c40" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- MẮT TRÁI + MÍ MẮT TRÁI -->
+                  <g id="rat_rig_eye_L">
+                    <circle cx="134" cy="130" r="11.5" fill="url(#ratBloodshotEyeGrad)" stroke="#2b2622" stroke-width="2.5" />
+                    <g clip-path="url(#clipRatEyeL)">
+                      <path d="M 124 127 L 129 129 M 126 136 L 130 133 M 143 126 L 139 129 M 141 137 L 138 134"
+                            stroke="#d90429" stroke-width="1" stroke-linecap="round" />
+                      <g id="rat_rig_pupil_L" transform="translate(0, 0)">
+                        <circle cx="132" cy="129" r="2.2" fill="#0d0d0d" />
+                        <circle cx="131" cy="128" r="0.8" fill="#ffffff" />
+                      </g>
+                      <g id="rat_rig_eyelid_top_L" transform="translate(0, 0)">
+                        <path d="M 121 121 Q 134 117 147 121 L 147 116 L 121 116 Z" fill="#4e463f" stroke="#2b2622" stroke-width="1.8" />
+                      </g>
+                      <g id="rat_rig_eyelid_bot_L" transform="translate(0, 0)">
+                        <path d="M 121 140 Q 134 143 147 140 L 147 144 L 121 144 Z" fill="#4e463f" stroke="#2b2622" stroke-width="1.8" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- MẮT PHẢI + MÍ MẮT PHẢI -->
+                  <g id="rat_rig_eye_R">
+                    <circle cx="170" cy="131" r="10.5" fill="url(#ratBloodshotEyeGrad)" stroke="#2b2622" stroke-width="2.5" />
+                    <g clip-path="url(#clipRatEyeR)">
+                      <path d="M 161 133 L 165 132 M 178 134 L 174 132 M 166 139 L 168 135"
+                            stroke="#d90429" stroke-width="1" stroke-linecap="round" />
+                      <g id="rat_rig_pupil_R" transform="translate(0, 0)">
+                        <circle cx="173" cy="133" r="2.4" fill="#0d0d0d" />
+                      </g>
+                      <g id="rat_rig_eyelid_top_R" transform="translate(0, 0)">
+                        <path d="M 159 129 Q 170 133 181 128 C 180 119, 161 119, 159 129 Z" fill="#4e463f" stroke="#2b2622" stroke-width="2" />
+                      </g>
+                      <g id="rat_rig_eyelid_bot_R" transform="translate(0, 0)">
+                        <path d="M 159 140 Q 170 143 181 140 L 181 144 L 159 144 Z" fill="#4e463f" stroke="#2b2622" stroke-width="1.8" />
+                      </g>
+                    </g>
+                  </g>
+
+                  <g id="rat_rig_brow_L" transform="rotate(0 132 120)">
+                    <path d="M 121 118 L 143 123" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+                  <g id="rat_rig_brow_R" transform="rotate(0 172 118)">
+                    <path d="M 161 121 L 183 115" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round" />
+                  </g>
+
+                  <!-- MÕM, MIỆNG & RÂU RIG -->
+                  <g id="rat_rig_snout">
+                    <path d="M 145 142 Q 152 138 159 142 L 162 165 Q 152 172 142 165 Z" fill="#75695e" />
+
+                    <g id="rat_rig_nose" transform="translate(0, 0)">
+                      <ellipse cx="152" cy="162" rx="6.5" ry="4.5" fill="#c97b84" stroke="#2b2622" stroke-width="2" />
+                      <circle cx="149.5" cy="162.5" r="1.3" fill="#3d1e22" />
+                      <circle cx="154.5" cy="162.5" r="1.3" fill="#3d1e22" />
+                    </g>
+
+                    <g id="rat_rig_mouth" transform="translate(0, 0)">
+                      <path d="M 141 168 Q 152 162 163 168 Q 160 183 152 183 Q 144 183 141 168 Z" fill="#2b1216" stroke="#2b2622" stroke-width="2" />
+                      <g clip-path="url(#clipRatMouth)">
+                        <g id="rat_rig_teeth_upper" transform="translate(0, 0)">
+                          <path d="M 147 166 L 146 176 L 151 175 L 151 165 Z" fill="#e6cc6e" stroke="#2b2622" stroke-width="1.3" />
+                          <path d="M 153 165 L 153 177 L 158 175 L 157 166 Z" fill="#d4b44a" stroke="#2b2622" stroke-width="1.3" />
+                        </g>
+                        <g id="rat_rig_jaw_lower" transform="translate(0, 0)">
+                          <path d="M 150 182 L 150 178 L 154 178 L 154 182 Z" fill="#e6cc6e" stroke="#2b2622" stroke-width="1" />
+                        </g>
+                      </g>
+                    </g>
+
+                    <g id="rat_rig_whiskers_L" transform="rotate(0 141 164)" stroke="#1f1c1a" stroke-width="1.3" fill="none" stroke-linecap="round">
+                      <path d="M 141 160 Q 118 152 96 158" />
+                      <path d="M 140 164 L 118 167 L 104 162" />
+                      <path d="M 142 168 Q 120 175 102 184" />
+                    </g>
+                    <g id="rat_rig_whiskers_R" transform="rotate(0 163 164)" stroke="#1f1c1a" stroke-width="1.3" fill="none" stroke-linecap="round">
+                      <path d="M 163 160 Q 186 150 208 155" />
+                      <path d="M 164 164 L 185 162 L 198 170" />
+                      <path d="M 162 168 Q 184 176 204 182" />
+                    </g>
+                  </g>
+
+                  <!-- Vệt & cục bãi phân văng dính đầy mặt Chuột sau cú ném ở Cảnh 5 -->
+                  <g id="rat-poop-splatter" opacity="0" pointer-events="none">
+                    <path
+                      d="M 124 128 C 120 120, 131 116, 138 122 C 143 118, 150 123, 147 131 C 152 136, 145 146, 136 144 C 129 148, 121 140, 124 128 Z"
+                      fill="url(#poopPileGrad)"
+                      stroke="#1c0f06"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M 156 140 C 154 133, 165 131, 169 138 C 175 141, 173 151, 165 151 C 158 154, 152 148, 156 140 Z"
+                      fill="url(#poopPileGrad)"
+                      stroke="#1c0f06"
+                      stroke-width="1.4"
+                    />
+                    <circle cx="148" cy="115" r="5" fill="#4c2e10" stroke="#1c0f06" stroke-width="1.2" />
+                    <circle cx="176" cy="126" r="4.2" fill="#5a3916" stroke="#1c0f06" stroke-width="1.2" />
+                    <circle cx="131" cy="155" r="4" fill="#3c240c" stroke="#1c0f06" stroke-width="1.2" />
+                    <path d="M 134 143 Q 134 150 135 156" fill="none" stroke="#4a2c10" stroke-width="2.1" stroke-linecap="round" opacity="0.88" />
+                  </g>
+                </g>
+              </g>
+
+              <!-- LỚP HANDLES / BONES RIG (ẨN HOÀN TOÀN) -->
+              <g id="rat_controls_overlay" display="none"></g>
+            </g>
+          </g>
+
+          <!-- Bãi phân bay theo quỹ đạo từ bàn tay Ruồi sang trúng mặt Chuột -->
+          <g id="thrownPoopGroup" opacity="0" transform="translate(1055, 670)">
+            <g id="thrownPoopBody" transform="rotate(0)">
+              <path
+                d="M -18 5 C -21 -3, -15 -10, -8 -12 C -10 -19, -4 -25, 3 -25 C 1 -32, 7 -36, 12 -33 C 15 -29, 14 -24, 11 -21 C 18 -19, 21 -12, 17 -6 C 22 -3, 22 3, 17 5 Z"
+                fill="url(#poopPileGrad)"
+                stroke="#140c05"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g fill="#5a3916" stroke="#140c05" stroke-width="1.2">
+              <circle id="poopSpeck1" cx="-24" cy="-8" r="3.4" opacity="0.85" />
+              <circle id="poopSpeck2" cx="-36" cy="4" r="2.6" opacity="0.72" />
+              <circle id="poopSpeck3" cx="-16" cy="14" r="2.2" opacity="0.65" />
+            </g>
+          </g>
+
+          <!-- Cục cức bay nổi bật có vệt chuyển động và ánh sáng tương phản cao bay thẳng vào mặt Chuột -->
+          <g id="thrown-poop-projectile" opacity="0" pointer-events="none" transform="translate(1320, 675)">
+            <g id="poop-trail-streaks" stroke="#8f5d24" stroke-linecap="round" fill="none">
+              <path d="M -6 -2 C -26 -8, -44 -6, -62 -1" stroke-width="5.5" opacity="0.65" />
+              <path d="M -8 5 C -24 11, -38 14, -52 12" stroke-width="3.6" opacity="0.48" />
+              <path d="M -4 -9 C -18 -16, -32 -18, -44 -15" stroke-width="3.0" opacity="0.42" />
+            </g>
+            <g id="thrown-poop-clump" transform="scale(1.35) rotate(0)">
+              <ellipse cx="0" cy="0" rx="22" ry="20" fill="#ffcf87" opacity="0.24" />
+              <path
+                d="M -19 6 C -23 -3, -16 -11, -8 -13 C -11 -21, -4 -28, 3 -28 C 1 -36, 8 -41, 14 -37 C 18 -33, 16 -27, 13 -24 C 21 -22, 24 -14, 20 -7 C 26 -4, 26 4, 20 6 Z"
+                fill="url(#poopPileGrad)"
+                stroke="#f5dfb8"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M -19 6 C -23 -3, -16 -11, -8 -13 C -11 -21, -4 -28, 3 -28 C 1 -36, 8 -41, 14 -37 C 18 -33, 16 -27, 13 -24 C 21 -22, 24 -14, 20 -7 C 26 -4, 26 4, 20 6 Z"
+                fill="none"
+                stroke="#140c05"
+                stroke-width="2.1"
+                stroke-linejoin="round"
+              />
+              <path d="M -10 -5 Q 0 -8 10 -5 M -6 -16 Q 2 -19 9 -16" fill="none" stroke="#251407" stroke-width="1.5" stroke-linecap="round" opacity="0.78" />
+              <circle cx="8" cy="-31" r="2.2" fill="#b8874e" opacity="0.85" />
+            </g>
+          </g>
+
+          <!-- Tia giọt bãi cức bắn tung tóe khi va chạm vào mặt Chuột -->
+          <g id="poop-impact-burst" opacity="0" pointer-events="none" transform="translate(1528, 558)">
+            <g id="poop-burst-droplets" fill="url(#poopPileGrad)" stroke="#140c05" stroke-width="1.3">
+              <circle cx="-18" cy="-14" r="5.5" />
+              <circle cx="14" cy="-18" r="4.8" />
+              <circle cx="-24" cy="8" r="4.5" />
+              <circle cx="18" cy="10" r="5.2" />
+              <circle cx="-6" cy="-24" r="3.8" />
+              <circle cx="4" cy="20" r="4.0" />
+            </g>
+          </g>
+
+          <!-- Dải khói uốn lượn bay lên từ điếu thuốc -->
+          <g id="smokeWispsGroup" fill="none" stroke-linecap="round">
+            <path id="smokeWisp1" d="M 12 -184 C -8 -212, 24 -242, 2 -272 C -14 -296, 16 -320, 6 -346" stroke="url(#smokeWispGrad)" stroke-width="9" opacity="0.58" />
+            <path id="smokeWisp2" d="M 22 -188 C 44 -218, 14 -248, 34 -280 C 50 -304, 24 -328, 36 -352" stroke="url(#smokeWispGrad)" stroke-width="7.5" opacity="0.48" />
+            <path id="smokeWisp3" d="M 4 -180 C -26 -204, -32 -238, -14 -266 C 0 -288, -24 -312, -16 -336" stroke="url(#smokeWispGrad)" stroke-width="11" opacity="0.44" />
+            <circle id="smokePuffA" cx="10" cy="-232" r="14" fill="#e2e8e4" opacity="0.24" />
+            <circle id="smokePuffB" cx="26" cy="-270" r="18" fill="#d6ded9" opacity="0.2" />
+            <circle id="smokePuffC" cx="-8" cy="-300" r="22" fill="#cad3cd" opacity="0.16" />
+          </g>
+        </g>
+
+        <!-- ==================== 8. CẢNH 4 & 5: RUỒI CẦM BÃI CỨC & RƯỢT ĐUỔI TRÊN NỀN ĐẤT ==================== -->
+        <g id="flyScene4Group" opacity="0">
+          <!-- Rig Ruồi nguyên bản (chân tại y=486) đặt trực tiếp với scale đồng nhất -->
+          <g id="flyRigContainer" transform="translate(928.4 538.68) scale(0.62)">
+            <g id="fly-layer-shadow" data-rig-role="shadow">
+              <ellipse id="fly-rig-pivot-shadow" cx="180" cy="486" rx="85" ry="14" fill="#000000" opacity="0.45" />
+            </g>
+
+            <g id="fly-rig-root" data-rig-pivot="180,385">
+              <!-- 1.1 TRANSLUCENT FLY WINGS -->
+              <g id="fly-rig-wing-L" data-rig-pivot="146,184">
+                <path d="M 146 184 C 78 165, 52 245, 92 315 C 118 355, 145 275, 148 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 145 190 Q 95 215 85 280 M 145 196 Q 108 245 102 308 M 130 205 L 118 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7" />
+              </g>
+
+              <g id="fly-rig-wing-R" data-rig-pivot="214,184">
+                <path d="M 214 184 C 282 165, 308 245, 268 315 C 242 355, 215 275, 212 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round" />
+                <path d="M 215 190 Q 265 215 275 280 M 215 196 Q 252 245 258 308 M 230 205 L 242 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7" />
+              </g>
+
+              <!-- 1.2 STANDING LEGS -->
+              <g id="fly-rig-leg-L-hip" data-rig-pivot="163,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-leg-L-knee" data-rig-pivot="144,432">
+                  <g id="fly-rig-leg-L-ankle" data-rig-pivot="138,482">
+                    <path d="M 138 482 L 115 486 M 134 483 L 122 489" stroke="#0d1211" stroke-width="6.5" />
+                    <path d="M 138 482 L 115 486" stroke="#2d4740" stroke-width="3" />
+                  </g>
+                  <path d="M 144 432 L 138 482" stroke="#0d1211" stroke-width="6.5" />
+                  <path d="M 144 432 L 138 482" stroke="#2d4740" stroke-width="3" />
+                  <path d="M 142 448 L 134 452 M 140 464 L 132 468" stroke="#0d1211" stroke-width="1.5" />
+                </g>
+                <path d="M 163 382 L 144 432" stroke="#0d1211" stroke-width="6.5" />
+                <path d="M 163 382 L 144 432" stroke="#2d4740" stroke-width="3" />
+                <ellipse cx="163" cy="384" rx="6.5" ry="9.5" transform="rotate(20 163 384)" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <g id="fly-rig-leg-R-hip" data-rig-pivot="197,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-leg-R-knee" data-rig-pivot="216,432">
+                  <g id="fly-rig-leg-R-ankle" data-rig-pivot="222,482">
+                    <path d="M 222 482 L 245 486 M 226 483 L 238 489" stroke="#0d1211" stroke-width="6.5" />
+                    <path d="M 222 482 L 245 486" stroke="#2d4740" stroke-width="3" />
+                  </g>
+                  <path d="M 216 432 L 222 482" stroke="#0d1211" stroke-width="6.5" />
+                  <path d="M 216 432 L 222 482" stroke="#2d4740" stroke-width="3" />
+                  <path d="M 218 448 L 226 452 M 220 464 L 228 468" stroke="#0d1211" stroke-width="1.5" />
+                </g>
+                <path d="M 197 382 L 216 432" stroke="#0d1211" stroke-width="6.5" />
+                <path d="M 197 382 L 216 432" stroke="#2d4740" stroke-width="3" />
+                <ellipse cx="197" cy="384" rx="6.5" ry="9.5" transform="rotate(-20 197 384)" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <!-- 1.3 ABDOMEN -->
+              <g id="fly-rig-abdomen" data-rig-pivot="180,218">
+                <path d="M 148 214 C 122 258, 128 352, 180 404 C 232 352, 238 258, 212 214 Z" fill="url(#flyAbdomenGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+                <g id="fly-rig-abdomen-ribs" data-rig-pivot="180,300">
+                  <path d="M 140 245 Q 180 264 220 245" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                  <path d="M 135 280 Q 180 300 225 280" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                  <path d="M 140 315 Q 180 335 220 315" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                  <path d="M 152 350 Q 180 368 208 350" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                  <ellipse cx="180" cy="300" rx="18" ry="48" fill="#091210" opacity="0.32" />
+                </g>
+                <path d="M 134 265 L 126 262 M 133 295 L 125 294 M 226 265 L 234 262 M 227 295 L 235 294" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round" />
+              </g>
+
+              <!-- 1.4 THORAX -->
+              <g id="fly-rig-thorax" data-rig-pivot="180,192">
+                <path d="M 138 192 C 138 156, 222 156, 222 192 C 222 216, 198 224, 180 224 C 162 224, 138 216, 138 192 Z" fill="url(#flyThoraxGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 164 166 L 160 212 M 180 163 L 180 215 M 196 166 L 200 212" stroke="#0d1211" stroke-width="2.5" opacity="0.55" stroke-linecap="round" />
+                <path d="M 145 170 L 138 160 M 215 170 L 222 160" stroke="#0d1211" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- 1.5 MIDDLE ARMS -->
+              <g id="fly-rig-arm-mid-L-shoulder" data-rig-pivot="145,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-arm-mid-L-elbow" data-rig-pivot="110,264">
+                  <g id="fly-rig-arm-mid-L-claw" data-rig-pivot="152,302">
+                    <path d="M 152 302 L 163 298 M 152 302 L 164 304 M 152 302 L 159 310" stroke="#0d1211" stroke-width="2" />
+                  </g>
+                  <path d="M 110 264 L 152 302" stroke="#0d1211" stroke-width="5.5" />
+                  <path d="M 110 264 L 152 302" stroke="#2d4740" stroke-width="2.5" />
+                </g>
+                <path d="M 145 216 L 110 264" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 145 216 L 110 264" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="145" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <g id="fly-rig-arm-mid-R-shoulder" data-rig-pivot="215,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-arm-mid-R-elbow" data-rig-pivot="250,264">
+                  <g id="fly-rig-arm-mid-R-claw" data-rig-pivot="208,302">
+                    <path d="M 208 302 L 197 298 M 208 302 L 196 304 M 208 302 L 201 310" stroke="#0d1211" stroke-width="2" />
+                  </g>
+                  <path d="M 250 264 L 208 302" stroke="#0d1211" stroke-width="5.5" />
+                  <path d="M 250 264 L 208 302" stroke="#2d4740" stroke-width="2.5" />
+                </g>
+                <path d="M 215 216 L 250 264" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 215 216 L 250 264" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="215" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <!-- 1.6 UPPER ARMS + BÃI CỨC GẮN TRỰC TIẾP VÀO MÓNG TAY PHẢI TẠI (208, 213) -->
+              <g id="fly-rig-arm-up-L-shoulder" data-rig-pivot="144,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-arm-up-L-elbow" data-rig-pivot="102,196">
+                  <g id="fly-rig-arm-up-L-claw" data-rig-pivot="148,214">
+                    <path d="M 148 214 L 158 209 M 148 214 L 160 215 M 148 214 L 155 221" stroke="#0d1211" stroke-width="2" />
+                  </g>
+                  <path d="M 102 196 L 148 214" stroke="#0d1211" stroke-width="5.5" />
+                  <path d="M 102 196 L 148 214" stroke="#2d4740" stroke-width="2.5" />
+                </g>
+                <path d="M 144 186 L 102 196" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 144 186 L 102 196" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="144" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <g id="fly-rig-arm-up-R-shoulder" data-rig-pivot="216,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="fly-rig-arm-up-R-elbow" data-rig-pivot="258,196">
+                  <g id="fly-rig-arm-up-R-claw" data-rig-pivot="212,214">
+                    <!-- BÃI CỨC bốc khói đặt trực tiếp trên bàn tay/móng phải của Ruồi (208, 213) -->
+                    <g id="fly-poop-pile" transform="translate(208, 213) rotate(0 0 0)">
+                      <ellipse cx="0" cy="4" rx="19" ry="4.5" fill="#140c05" opacity="0.55" />
+                      <path
+                        d="M -21 4 C -24 -4, -17 -11, -9 -13 C -12 -21, -5 -28, 3 -28 C 1 -36, 8 -41, 14 -37 C 18 -33, 16 -27, 13 -24 C 21 -22, 24 -14, 20 -7 C 26 -4, 26 3, 20 5 Z"
+                        fill="url(#poopPileGrad)"
+                        stroke="#140c05"
+                        stroke-width="2.3"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M -11 -5 Q 0 -8 11 -5 M -7 -15 Q 2 -18 10 -15" fill="none" stroke="#251407" stroke-width="1.5" stroke-linecap="round" opacity="0.72" />
+                      <path d="M 8 -34 Q 12 -31 11 -27" fill="none" stroke="#a67c49" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+                      <path d="M -7 -43 Q -11 -51 -6 -58 M 7 -45 Q 12 -53 8 -60" fill="none" stroke="#8ba15e" stroke-width="1.8" stroke-linecap="round" opacity="0.72" />
+                    </g>
+                    <path d="M 212 214 L 202 209 M 212 214 L 200 215 M 212 214 L 205 221" stroke="#0d1211" stroke-width="2.2" />
+                  </g>
+                  <path d="M 258 196 L 212 214" stroke="#0d1211" stroke-width="5.5" />
+                  <path d="M 258 196 L 212 214" stroke="#2d4740" stroke-width="2.5" />
+                </g>
+                <path d="M 216 186 L 258 196" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 216 186 L 258 196" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="216" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+
+              <!-- ==================== LAYER 2: NECK & HEAD RIG ==================== -->
+              <g id="fly-rig-neck" data-rig-pivot="180,176">
+                <path d="M 164 166 L 164 180 Q 180 186 196 180 L 196 166 Z" fill="#111a18" stroke="#0d1211" stroke-width="2.5" />
+
+                <g id="fly-rig-head" data-rig-pivot="180,154">
+                  <g id="fly-rig-antenna-L-base" data-rig-pivot="173,115">
+                    <ellipse cx="171" cy="121" rx="2.5" ry="5" transform="rotate(15 171 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5" />
+                    <g id="fly-rig-antenna-L-tip" data-rig-pivot="169,125">
+                      <path d="M 169 125 Q 162 132 157 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <g id="fly-rig-antenna-R-base" data-rig-pivot="187,115">
+                    <ellipse cx="189" cy="121" rx="2.5" ry="5" transform="rotate(-15 189 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5" />
+                    <g id="fly-rig-antenna-R-tip" data-rig-pivot="191,125">
+                      <path d="M 191 125 Q 198 132 203 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <g id="fly-rig-skull">
+                    <path d="M 142 118 C 142 92, 218 92, 218 118 C 220 138, 206 148, 198 164 C 190 176, 170 176, 162 164 C 154 148, 140 138, 142 118 Z" fill="url(#flyHeadGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+                    <path id="fly-rig-cheek-L" d="M 152 142 Q 162 150 160 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                    <path id="fly-rig-cheek-R" d="M 208 142 Q 198 150 200 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- LEFT EYE RIG -->
+                  <g id="fly-rig-eye-L" data-rig-pivot="155,122">
+                    <ellipse cx="155" cy="126" rx="20" ry="23" fill="url(#flyEyeBagGrad)" />
+                    <g clip-path="url(#clipFlyEyeL)">
+                      <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#flyCompoundEyeRedGrad)" />
+                      <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#flyFacetPattern)" />
+                      <path d="M 140 116 L 147 119 M 142 132 L 148 128 M 168 110 L 163 115" stroke="#ffcccc" stroke-width="1" opacity="0.65" />
+                      <g id="fly-rig-pupil-L" data-rig-pivot="157,122">
+                        <circle cx="157" cy="122" r="6.5" fill="#1a0202" opacity="0.88" />
+                        <circle cx="154" cy="119" r="1.8" fill="#ffffff" opacity="0.85" />
+                      </g>
+                      <g id="fly-rig-eyelid-up-L" data-rig-pivot="155,100">
+                        <rect x="133" y="96" width="44" height="24" fill="#182622" />
+                        <path d="M 136 119 Q 155 122 174 118" stroke="#0d1211" stroke-width="1.8" fill="none" />
+                      </g>
+                      <g id="fly-rig-eyelid-low-L" data-rig-pivot="155,144">
+                        <rect x="133" y="138" width="44" height="12" fill="#1f302b" />
+                        <path d="M 136 139 Q 155 142 174 138" stroke="#0d1211" stroke-width="1.5" fill="none" />
+                      </g>
+                    </g>
+                    <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="none" stroke="#0d1211" stroke-width="2.5" />
+                    <path d="M 142 141 Q 155 148 168 141" stroke="#0d1211" stroke-width="1.8" fill="none" />
+                  </g>
+
+                  <!-- RIGHT EYE RIG -->
+                  <g id="fly-rig-eye-R" data-rig-pivot="205,123">
+                    <ellipse cx="205" cy="126" rx="19" ry="22" fill="url(#flyEyeBagGrad)" />
+                    <g clip-path="url(#clipFlyEyeR)">
+                      <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#flyCompoundEyeRedGrad)" />
+                      <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#flyFacetPattern)" />
+                      <path d="M 192 118 L 198 121 M 218 130 L 211 127 M 208 107 L 205 114" stroke="#ffcccc" stroke-width="1" opacity="0.65" />
+                      <g id="fly-rig-pupil-R" data-rig-pivot="202,125">
+                        <circle cx="202" cy="125" r="2.6" fill="#1a0202" opacity="0.9" />
+                      </g>
+                      <g id="fly-rig-eyelid-up-R" data-rig-pivot="205,121">
+                        <path d="M 186 120 Q 205 126 224 118 L 222 100 L 188 100 Z" fill="#182622" stroke="#0d1211" stroke-width="1.8" />
+                      </g>
+                      <g id="fly-rig-eyelid-low-R" data-rig-pivot="205,143">
+                        <rect x="186" y="137" width="38" height="12" fill="#1f302b" />
+                        <path d="M 188 138 Q 205 142 222 138" stroke="#0d1211" stroke-width="1.5" fill="none" />
+                      </g>
+                    </g>
+                    <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="none" stroke="#0d1211" stroke-width="2.5" />
+                    <path d="M 192 141 Q 205 147 218 141" stroke="#0d1211" stroke-width="1.8" fill="none" />
+                  </g>
+
+                  <!-- FURROWED EYEBROWS -->
+                  <g id="fly-rig-brow-L" data-rig-pivot="156,102">
+                    <path d="M 138 101 Q 156 109 172 99" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                  </g>
+                  <g id="fly-rig-brow-R" data-rig-pivot="204,104">
+                    <path d="M 188 101 Q 204 111 222 103" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- FLY MOUTH / PROBOSCIS & DROOL RIG -->
+                  <g id="fly-rig-mouth" data-rig-pivot="180,158">
+                    <g clip-path="url(#clipFlyMouth)">
+                      <rect x="165" y="146" width="30" height="22" fill="#240608" />
+                      <g id="fly-rig-proboscis" data-rig-pivot="180,156">
+                        <path d="M 175 150 L 173 162 C 173 166, 187 166, 187 162 L 185 150 Z" fill="#8f2d3b" stroke="#0d1211" stroke-width="1.5" />
+                        <path d="M 180 155 L 180 165" stroke="#3d0c13" stroke-width="1.2" />
+                      </g>
+                    </g>
+                    <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" fill="none" stroke="#0d1211" stroke-width="2" />
+                    <g id="fly-rig-jaw" data-rig-pivot="180,166">
+                      <path d="M 173 169 Q 180 172 187 169" stroke="#0d1211" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                    </g>
+
+                    <g id="fly-rig-drool-R" data-rig-pivot="187,163">
+                      <path d="M 188 162 C 190 172, 192 185, 190 196 C 189 200, 186 200, 186 195 C 186 185, 185 172, 184 164 Z" fill="#a8e6cf" opacity="0.88" />
+                      <circle cx="188" cy="206" r="2.5" fill="#a8e6cf" opacity="0.88" />
+                    </g>
+                    <g id="fly-rig-drool-L" data-rig-pivot="173,163">
+                      <path d="M 172 163 C 171 170, 170 178, 171 183 C 172 185, 174 184, 174 181 C 174 175, 174 168, 175 164 Z" fill="#a8e6cf" opacity="0.88" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- LAYER 3: COMIC FX -->
+              <g id="fly-rig-fx" data-rig-role="fx">
+                <g id="fly-rig-fx-twitch-L" data-rig-pivot="125,105">
+                  <path d="M 130 102 L 120 97 M 128 112 L 116 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <g id="fly-rig-fx-twitch-R" data-rig-pivot="235,105">
+                  <path d="M 230 102 L 240 97 M 232 112 L 244 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+                </g>
+                <g id="fly-rig-fx-rumble-L" data-rig-pivot="118,305">
+                  <path d="M 118 291 Q 112 298 118 305 Q 124 312 118 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75" />
+                </g>
+                <g id="fly-rig-fx-rumble-R" data-rig-pivot="242,305">
+                  <path d="M 242 291 Q 248 298 242 305 Q 236 312 242 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75" />
+                </g>
+              </g>
+            </g>
+
+            <!-- LAYER 4: SKELETAL RIG OVERLAY (Ẩn tuyệt đối) -->
+            <g id="fly-rig-overlay" display="none" pointer-events="none"></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ==================== LỚP 3: CẦU NỐI GIẾNG CỐNG KHI LAO XUỐNG ==================== -->
+      <g id="shaftPlungeLayer" opacity="0" pointer-events="none">
+        <rect x="0" y="0" width="1920" height="1080" fill="#040507" />
+        <g id="shaftRingsGroup" transform="translate(960 540)">
+          <circle cx="0" cy="0" r="780" fill="none" stroke="#222834" stroke-width="10" opacity="0.55" />
+          <circle cx="0" cy="0" r="560" fill="none" stroke="#2a313e" stroke-width="8" opacity="0.65" />
+          <circle cx="0" cy="0" r="380" fill="none" stroke="#1d222c" stroke-width="7" opacity="0.75" />
+          <circle cx="0" cy="0" r="220" fill="none" stroke="#141820" stroke-width="6" opacity="0.85" />
+          <circle cx="0" cy="0" r="95" fill="#020305" />
+        </g>
+      </g>
+
+      <!-- Lớp vignette điện ảnh cố định theo khung 16:9 -->
+      <rect
+        id="cinematicVignette"
+        x="0"
+        y="0"
+        width="1920"
+        height="1080"
+        fill="url(#cinematicVignetteGrad)"
+        opacity="0"
+        pointer-events="none"
+      />
+    </svg>
+  </div>
+
+  <!-- Dữ liệu kịch bản / voiceover ẩn bên trong trang (không hiển thị lên màn hình) -->
+  <script id="tts-script-data" type="application/json">
+    {
+      "format": "16:9-widescreen-seamless-svg",
+      "total_duration_sec": 55.0,
+      "scenes": [
+        {
+          "scene": 1,
+          "range_sec": [0.0, 10.2],
+          "description": "Đường phố trên cao, xe chạy qua lại, zoom sâu vào miệng cống tròn mở tại (640, 672)."
+        },
+        {
+          "scene": 2,
+          "range_sec": [10.2, 24.0],
+          "description": "Lao xuống trục cống vào hầm cống, pan và zoom vào chữ xịt sơn 'cấm đái bậy' với biên camera kẹp chặt không lộ vùng đen."
+        },
+        {
+          "scene": 3,
+          "range_sec": [16.0, 31.0],
+          "description": "Chuột ngồi trên lon bia cũ hút thuốc, đưa thuốc lên miệng rít và nhả khói uốn lượn tới 31.0s."
+        },
+        {
+          "scene": 4,
+          "range_sec": [31.0, 45.0],
+          "description": "Ruồi cầm bãi cức trên móng tay phải đi ngang qua Chuột, hỏi 'ê, ăn cức hông phen', Chuột văng điếu thuốc xuống nằm yên âm ỉ trên bệ bê tông tại (1442, 852) và hét 'tổ tiên tao từ xưa đến nay không ăn cức giống tụi bây, đem về nhà mà ăn'."
+        },
+        {
+          "scene": 5,
+          "range_sec": [43.5, 55.0],
+          "description": "Ruồi ném bãi cức dính mặt Chuột, Chuột đỏ rực nóng giận, Ruồi chạy trên nền bệ bê tông về vùng tối sâu xa, Chuột đuổi theo sát nút trong góc quay cận cảnh rồi cả hai mờ dần và biến mất hoàn toàn tại 55.0s."
+        }
+      ],
+      "dialogue_cues": [
+        {
+          "id": "fly_line_1",
+          "speaker": "Ruồi",
+          "start_sec": 34.2,
+          "end_sec": 37.8,
+          "text": "ê, ăn cức hông phen",
+          "syllables": [
+            { "token": "ê,", "start": 34.2, "end": 34.7, "open": 0.65 },
+            { "token": "ăn", "start": 34.85, "end": 35.35, "open": 0.78 },
+            { "token": "cức", "start": 35.45, "end": 36.15, "open": 0.85 },
+            { "token": "hông", "start": 36.25, "end": 36.95, "open": 0.72 },
+            { "token": "phen", "start": 37.05, "end": 37.8, "open": 0.68 }
+          ]
+        },
+        {
+          "id": "rat_line_1",
+          "speaker": "Chuột",
+          "start_sec": 38.6,
+          "end_sec": 43.4,
+          "text": "tổ tiên tao từ xưa đến nay không ăn cức giống tụi bây, đem về nhà mà ăn",
+          "syllables": [
+            { "token": "tổ", "start": 38.6, "end": 38.92, "open": 0.75 },
+            { "token": "tiên", "start": 38.95, "end": 39.26, "open": 0.68 },
+            { "token": "tao", "start": 39.29, "end": 39.6, "open": 0.92 },
+            { "token": "từ", "start": 39.63, "end": 39.88, "open": 0.62 },
+            { "token": "xưa", "start": 39.91, "end": 40.18, "open": 0.78 },
+            { "token": "đến", "start": 40.21, "end": 40.46, "open": 0.7 },
+            { "token": "nay", "start": 40.49, "end": 40.76, "open": 0.82 },
+            { "token": "không", "start": 40.8, "end": 41.08, "open": 0.76 },
+            { "token": "ăn", "start": 41.11, "end": 41.36, "open": 0.84 },
+            { "token": "cức", "start": 41.39, "end": 41.68, "open": 0.95 },
+            { "token": "giống", "start": 41.71, "end": 41.98, "open": 0.74 },
+            { "token": "tụi", "start": 42.01, "end": 42.24, "open": 0.66 },
+            { "token": "bây,", "start": 42.27, "end": 42.52, "open": 0.85 },
+            { "token": "đem", "start": 42.55, "end": 42.72, "open": 0.72 },
+            { "token": "về", "start": 42.75, "end": 42.9, "open": 0.65 },
+            { "token": "nhà", "start": 42.93, "end": 43.1, "open": 0.88 },
+            { "token": "mà", "start": 43.13, "end": 43.26, "open": 0.7 },
+            { "token": "ăn", "start": 43.29, "end": 43.4, "open": 0.9 }
+          ]
+        }
+      ],
+      "action_beats": [
+        {
+          "id": "poop_throw_splat",
+          "start_sec": 44.2,
+          "end_sec": 45.2,
+          "actor": "Ruồi -> Chuột",
+          "sfx": "whoosh_splat",
+          "description": "Ruồi vung tay ném bãi cức từ (208, 213) vào mặt Chuột, mặt Chuột dính bãi cức và đỏ rực nóng giận."
+        },
+        {
+          "id": "chase_on_concrete_ledge_to_dark_void",
+          "start_sec": 45.5,
+          "end_sec": 55.0,
+          "actor": "Ruồi & Chuột",
+          "sfx": "footsteps_chase_fade",
+          "description": "Ruồi chạy dọc theo nền bệ bê tông vững chắc (không bước xuống nước cống) về phía màn tối sâu xa, Chuột đuổi theo sát nút trong góc quay cận cảnh rồi cả hai mờ dần và biến mất hoàn toàn tại 55.0s."
+        }
+      ]
+    }
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Cấu hình thời lượng và tọa độ sân khấu 16:9
+      const TOTAL_DURATION = 55.0;
+      const MAX_DT_SEC = 0.05;
+      const STAGE_W = 1920;
+      const STAGE_H = 1080;
+      const SCREEN_CX = STAGE_W * 0.5;
+      const SCREEN_CY = STAGE_H * 0.5;
+      const ASPECT_16_9 = 16 / 9;
+
+      const MANHOLE_X = 640;
+      const MANHOLE_Y = 672;
+
+      const GRAFFITI_X = 275;
+      const GRAFFITI_Y = 425;
+
+      const TUNNEL_CENTER_X = 960;
+      const TUNNEL_CENTER_Y = 540;
+
+      const SCENE2_MIN_X = 0;
+      const SCENE2_MAX_X = STAGE_W;
+      const SCENE2_MIN_Y = 0;
+      const SCENE2_MAX_Y = STAGE_H;
+
+      // Chuột ngồi trên lon bia cũ tại (1520, 785)
+      const RAT_SEAT_X = 1520;
+      const RAT_SEAT_Y = 785;
+      const RAT_HEAD_FOCUS_X = RAT_SEAT_X + (-118 + 155 * 0.82);
+      const RAT_HEAD_FOCUS_Y = RAT_SEAT_Y + (-372 + 168 * 0.82);
+
+      // Các mốc thời gian Cảnh 4 & Cảnh 5
+      const FLY_SPEAK_START = 34.2;
+      const FLY_SPEAK_END = 37.8;
+      const CIG_FLICK_TIME = 38.2;
+      const RAT_SHOUT_START = 38.6;
+      const RAT_SHOUT_END = 43.4;
+
+      const POOP_THROW_START = 44.2;
+      const POOP_HIT_TIME = 45.0;
+      const RAT_RAGE_START = 44.8;
+      const CHASE_START = 47.2;
+      const FADE_OUT_START = 52.2;
+
+      // ==================== BỘ TRỢ TOÁN HỌC AN TOÀN (CHỐNG NaN / Infinity) ====================
+      function safeNum(val, fallback) {
+        return typeof val === "number" && Number.isFinite(val) ? val : fallback;
+      }
+
+      function clamp01(x) {
+        const sx = safeNum(x, 0);
+        return sx < 0 ? 0 : sx > 1 ? 1 : sx;
+      }
+
+      function clampRange(val, minVal, maxVal) {
+        const sVal = safeNum(val, 0);
+        const sMin = safeNum(minVal, 0);
+        const sMax = safeNum(maxVal, sMin);
+        if (sMin > sMax) {
+          return (sMin + sMax) * 0.5;
+        }
+        return sVal < sMin ? sMin : sVal > sMax ? sMax : sVal;
+      }
+
+      function quinticSmooth(x) {
+        const t = clamp01(safeNum(x, 0));
+        return t * t * t * (t * (t * 6 - 15) + 10);
+      }
+
+      function quarticSmooth(x) {
+        const t = clamp01(safeNum(x, 0));
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      function lerp(a, b, p) {
+        const sa = safeNum(a, 0);
+        const sb = safeNum(b, 0);
+        const sp = safeNum(p, 0);
+        return sa + (sb - sa) * sp;
+      }
+
+      // Tính cao độ bề mặt bệ bê tông bên phải (tránh dòng nước cống ở giữa và tường phải)
+      function getConcreteLedgeY(x) {
+        const sx = clampRange(safeNum(x, 1380), 1250, 1580);
+        const u = clamp01((sx - 1250) / (1580 - 1250));
+        return lerp(696, 868, u);
+      }
+
+      function getSafeRunBounds(depthScale) {
+        const sc = clampRange(safeNum(depthScale, 0.55), 0.34, 0.82);
+        const halfBodyW = 86 * sc;
+        const minGroundX = 1268 + halfBodyW * 0.65;
+        const maxGroundX = 1528 - halfBodyW * 0.45;
+        return {
+          minX: minGroundX,
+          maxX: Math.max(minGroundX + 20, maxGroundX),
+          scale: sc
+        };
+      }
+
+      function clampRunnerToConcreteLedge(rawX, rawScale) {
+        const bounds = getSafeRunBounds(rawScale);
+        const safeX = clampRange(safeNum(rawX, bounds.maxX), bounds.minX, bounds.maxX);
+        const ledgeX = clampRange(safeX, 1258, 1538);
+        const safeY = clampRange(getConcreteLedgeY(ledgeX), 700, 856);
+        return {
+          x: safeX,
+          y: safeY,
+          scale: bounds.scale
+        };
+      }
+
+      function getSyllableEnergy(t, syllables) {
+        const st = safeNum(t, 0);
+        if (!Array.isArray(syllables)) {
+          return { active: 0, env: 0, open: 0, index: -1 };
+        }
+        for (let i = 0; i < syllables.length; i++) {
+          const s = syllables[i];
+          if (st >= s.start && st <= s.end) {
+            const span = Math.max(0.02, safeNum(s.end - s.start, 0.05));
+            const u = clamp01((st - s.start) / span);
+            const env = Math.max(0, safeNum(Math.sin(u * Math.PI), 0));
+            return {
+              active: 1,
+              env: env,
+              open: safeNum(s.open * env, 0),
+              index: i
+            };
+          }
+        }
+        return { active: 0, env: 0, open: 0, index: -1 };
+      }
+
+      // ==================== BẢNG CACHE DOM MỘT LẦN KHI KHỞI TẠO ====================
+      const DOM_IDS = [
+        "stage16x9",
+        "scene1World",
+        "scene2World",
+        "shaftPlungeLayer",
+        "shaftRingsGroup",
+        "pitDepthRings",
+        "sprayFocusGlow",
+        "cinematicVignette",
+        "sewageRipplesAnim",
+        "sewageFoamAnim",
+        "sewageDebrisAnim",
+        "topLightAnim",
+        "ratSmokingSeatGroup",
+        "ratRigContainer",
+        "dentedOldBeerCan",
+        "rat_rig_cigarette",
+        "thrownCigaretteGroup",
+        "thrownCigShadow",
+        "thrownCigBody",
+        "thrownCigEmber",
+        "thrownCigTip",
+        "thrownCigSmoke",
+        "sparkDot1",
+        "sparkDot2",
+        "sparkDot3",
+        "smokeWisp1",
+        "smokeWisp2",
+        "smokeWisp3",
+        "smokePuffA",
+        "smokePuffB",
+        "smokePuffC",
+        "ratCigEmberLight",
+        "rat-anger-flush",
+        "rat-red-rage-overlay",
+        "rat-poop-splatter",
+        "flyScene4Group",
+        "flyRigContainer",
+        "fly-poop-pile",
+        "thrownPoopGroup",
+        "thrownPoopBody",
+        "poopSpeck1",
+        "poopSpeck2",
+        "poopSpeck3",
+        "thrown-poop-projectile",
+        "thrown-poop-clump",
+        "poop-impact-burst",
+        "poop-burst-droplets",
+        "rat_rig_root",
+        "rat_rig_torso",
+        "rat_rig_thigh_L",
+        "rat_rig_shin_L",
+        "rat_rig_foot_L",
+        "rat_rig_thigh_R",
+        "rat_rig_shin_R",
+        "rat_rig_foot_R",
+        "rat_rig_tail",
+        "rat_rig_upper_arm_L",
+        "rat_rig_forearm_L",
+        "rat_rig_hand_L",
+        "rat_rig_upper_arm_R",
+        "rat_rig_forearm_R",
+        "rat_rig_hand_R",
+        "rat_rig_head",
+        "rat_rig_ear_L",
+        "rat_rig_ear_R",
+        "rat_rig_brow_L",
+        "rat_rig_brow_R",
+        "rat_rig_eyelid_top_L",
+        "rat_rig_eyelid_top_R",
+        "rat_rig_eyelid_bot_L",
+        "rat_rig_eyelid_bot_R",
+        "rat_rig_pupil_L",
+        "rat_rig_pupil_R",
+        "rat_rig_mouth",
+        "rat_rig_jaw_lower",
+        "rat_rig_nose",
+        "rat_rig_whiskers_L",
+        "rat_rig_whiskers_R",
+        "fly-rig-root",
+        "fly-rig-wing-L",
+        "fly-rig-wing-R",
+        "fly-rig-leg-L-hip",
+        "fly-rig-leg-L-knee",
+        "fly-rig-leg-L-ankle",
+        "fly-rig-leg-R-hip",
+        "fly-rig-leg-R-knee",
+        "fly-rig-leg-R-ankle",
+        "fly-rig-abdomen",
+        "fly-rig-thorax",
+        "fly-rig-arm-mid-L-shoulder",
+        "fly-rig-arm-mid-R-shoulder",
+        "fly-rig-arm-up-R-shoulder",
+        "fly-rig-arm-up-R-elbow",
+        "fly-rig-arm-up-R-claw",
+        "fly-rig-arm-up-L-shoulder",
+        "fly-rig-arm-up-L-elbow",
+        "fly-rig-neck",
+        "fly-rig-head",
+        "fly-rig-antenna-L-base",
+        "fly-rig-antenna-L-tip",
+        "fly-rig-antenna-R-base",
+        "fly-rig-antenna-R-tip",
+        "fly-rig-eyelid-up-L",
+        "fly-rig-eyelid-up-R",
+        "fly-rig-pupil-L",
+        "fly-rig-pupil-R",
+        "fly-rig-brow-L",
+        "fly-rig-brow-R",
+        "fly-rig-mouth",
+        "fly-rig-proboscis",
+        "fly-rig-jaw",
+        "fly-rig-drool-R",
+        "fly-rig-drool-L",
+        "carBlue",
+        "truckWhite",
+        "carRed",
+        "carOrange",
+        "busTeal",
+        "carGrey"
+      ];
+
+      const domCache = Object.create(null);
+      for (let i = 0; i < DOM_IDS.length; i++) {
+        const id = DOM_IDS[i];
+        domCache[id] = document.getElementById(id) || null;
+      }
+
+      function getCachedEl(id) {
+        if (Object.prototype.hasOwnProperty.call(domCache, id) && domCache[id]) {
+          return domCache[id];
+        }
+        const found = document.getElementById(id) || null;
+        domCache[id] = found;
+        return found;
+      }
+
+      function setAttr(idOrEl, name, val) {
+        try {
+          const el = typeof idOrEl === "string" ? getCachedEl(idOrEl) : idOrEl;
+          if (!el || typeof el.setAttribute !== "function") return;
+          const safeVal = typeof val === "number" ? String(safeNum(val, 0)) : String(val);
+          if (safeVal.indexOf("NaN") !== -1 || safeVal.indexOf("Infinity") !== -1) return;
+          el.setAttribute(name, safeVal);
+        } catch (err) {
+          // Bảo vệ vòng lặp nếu thuộc tính DOM gặp lỗi cục bộ
+        }
+      }
+
+      const FLY_SYLLABLES = [
+        { start: 34.2, end: 34.7, open: 0.65 },
+        { start: 34.85, end: 35.35, open: 0.78 },
+        { start: 35.45, end: 36.15, open: 0.85 },
+        { start: 36.25, end: 36.95, open: 0.72 },
+        { start: 37.05, end: 37.8, open: 0.68 }
+      ];
+
+      const RAT_SYLLABLES = [
+        { start: 38.6, end: 38.92, open: 0.75 },
+        { start: 38.95, end: 39.26, open: 0.68 },
+        { start: 39.29, end: 39.6, open: 0.92 },
+        { start: 39.63, end: 39.88, open: 0.62 },
+        { start: 39.91, end: 40.18, open: 0.78 },
+        { start: 40.21, end: 40.46, open: 0.7 },
+        { start: 40.49, end: 40.76, open: 0.82 },
+        { start: 40.8, end: 41.08, open: 0.76 },
+        { start: 41.11, end: 41.36, open: 0.84 },
+        { start: 41.39, end: 41.68, open: 0.95 },
+        { start: 41.71, end: 41.98, open: 0.74 },
+        { start: 42.01, end: 42.24, open: 0.66 },
+        { start: 42.27, end: 42.52, open: 0.85 },
+        { start: 42.55, end: 42.72, open: 0.72 },
+        { start: 42.75, end: 42.9, open: 0.65 },
+        { start: 42.93, end: 43.1, open: 0.88 },
+        { start: 43.13, end: 43.26, open: 0.7 },
+        { start: 43.29, end: 43.4, open: 0.9 }
+      ];
+
+      const TRAFFIC_LANES = [
+        { id: "carBlue", startX: 260, y: 376, speed: 155, dir: 1 },
+        { id: "truckWhite", startX: 880, y: 466, speed: 120, dir: 1 },
+        { id: "carRed", startX: 1430, y: 378, speed: 175, dir: 1 },
+        { id: "carOrange", startX: 320, y: 566, speed: 160, dir: -1 },
+        { id: "busTeal", startX: 1060, y: 562, speed: 110, dir: -1 },
+        { id: "carGrey", startX: 1630, y: 568, speed: 145, dir: -1 }
+      ];
+
+      const vehicles = TRAFFIC_LANES.map((cfg) => ({
+        ...cfg,
+        el: getCachedEl(cfg.id),
+        prevX: null
+      }));
+
+      let lastNowMs = null;
+      let simTimeSec = 0;
+
+      function updateStage16x9() {
+        try {
+          const stageEl = getCachedEl("stage16x9");
+          if (!stageEl) return;
+
+          const vw = Math.max(1, safeNum(window.innerWidth, STAGE_W));
+          const vh = Math.max(1, safeNum(window.innerHeight, STAGE_H));
+
+          let w = vw;
+          let h = w / ASPECT_16_9;
+          if (h > vh) {
+            h = vh;
+            w = h * ASPECT_16_9;
+          }
+
+          stageEl.style.width = safeNum(w, STAGE_W).toFixed(2) + "px";
+          stageEl.style.height = safeNum(h, STAGE_H).toFixed(2) + "px";
+        } catch (err) {
+          // Bỏ qua lỗi tính toán kích thước
+        }
+      }
+
+      function clampScene2Camera(scale, focusX, focusY) {
+        const safeScale = Math.max(1.0, safeNum(scale, 1.0));
+        const safeFx = safeNum(focusX, TUNNEL_CENTER_X);
+        const safeFy = safeNum(focusY, TUNNEL_CENTER_Y);
+
+        const minTx = STAGE_W - safeScale * SCENE2_MAX_X;
+        const maxTx = -safeScale * SCENE2_MIN_X;
+        const minTy = STAGE_H - safeScale * SCENE2_MAX_Y;
+        const maxTy = -safeScale * SCENE2_MIN_Y;
+
+        const rawTx = SCREEN_CX - safeScale * safeFx;
+        const rawTy = SCREEN_CY - safeScale * safeFy;
+
+        const tx = clampRange(rawTx, minTx, maxTx);
+        const ty = clampRange(rawTy, minTy, maxTy);
+
+        return {
+          tx: tx,
+          ty: ty,
+          x: (SCREEN_CX - tx) / safeScale,
+          y: (SCREEN_CY - ty) / safeScale
+        };
+      }
+
+      function buildCameraFromTxTy(scale, tx, ty) {
+        const s = Math.max(0.1, safeNum(scale, 1.0));
+        const x = safeNum(tx, 0);
+        const y = safeNum(ty, 0);
+        return (
+          "translate(" +
+          x.toFixed(3) +
+          " " +
+          y.toFixed(3) +
+          ") scale(" +
+          s.toFixed(5) +
+          ")"
+        );
+      }
+
+      function buildCameraTransform(scale, focusX, focusY) {
+        const s = Math.max(0.1, safeNum(scale, 1.0));
+        const tx = SCREEN_CX - s * safeNum(focusX, SCREEN_CX);
+        const ty = SCREEN_CY - s * safeNum(focusY, SCREEN_CY);
+        return buildCameraFromTxTy(s, tx, ty);
+      }
+
+      function setRotate(id, deg, px, py) {
+        const r = safeNum(deg, 0);
+        const x = safeNum(px, 0);
+        const y = safeNum(py, 0);
+        setAttr(id, "transform", "rotate(" + r.toFixed(2) + " " + x + " " + y + ")");
+      }
+
+      function setTranslate(id, dx, dy) {
+        const x = safeNum(dx, 0);
+        const y = safeNum(dy, 0);
+        setAttr(id, "transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")");
+      }
+
+      function setHeadPose(dx, dy, deg) {
+        const x = safeNum(dx, 0);
+        const y = safeNum(dy, 0);
+        const r = safeNum(deg, 0);
+        setAttr(
+          "rat_rig_head",
+          "transform",
+          "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ") rotate(" + r.toFixed(2) + " 155 170)"
+        );
+      }
+
+      function setMouthPose(px, py, dx, dy, sx, sy) {
+        const spx = safeNum(px, 152);
+        const spy = safeNum(py, 173);
+        const sdx = safeNum(dx, 0);
+        const sdy = safeNum(dy, 0);
+        const ssx = clampRange(safeNum(sx, 1), 0.4, 2.5);
+        const ssy = clampRange(safeNum(sy, 1), 0.4, 2.5);
+        setAttr(
+          "rat_rig_mouth",
+          "transform",
+          "translate(" +
+            (spx + sdx).toFixed(2) +
+            " " +
+            (spy + sdy).toFixed(2) +
+            ") scale(" +
+            ssx.toFixed(3) +
+            " " +
+            ssy.toFixed(3) +
+            ") translate(" +
+            (-spx) +
+            " " +
+            (-spy) +
+            ")"
+        );
+      }
+
+      function setFlyMouthPose(px, py, dx, dy, sx, sy) {
+        const spx = safeNum(px, 180);
+        const spy = safeNum(py, 158);
+        const sdx = safeNum(dx, 0);
+        const sdy = safeNum(dy, 0);
+        const ssx = clampRange(safeNum(sx, 1), 0.4, 2.5);
+        const ssy = clampRange(safeNum(sy, 1), 0.4, 2.5);
+        setAttr(
+          "fly-rig-mouth",
+          "transform",
+          "translate(" +
+            (spx + sdx).toFixed(2) +
+            " " +
+            (spy + sdy).toFixed(2) +
+            ") scale(" +
+            ssx.toFixed(3) +
+            " " +
+            ssy.toFixed(3) +
+            ") translate(" +
+            (-spx) +
+            " " +
+            (-spy) +
+            ")"
+        );
+      }
+
+      function stepVehicles(t) {
+        try {
+          const st = Math.max(0, safeNum(t, 0));
+          const wrapSpan = STAGE_W + 320;
+          for (let i = 0; i < vehicles.length; i++) {
+            const v = vehicles[i];
+            if (!v || !v.el) continue;
+
+            const movedX = safeNum(v.startX, 0) + safeNum(v.dir, 1) * safeNum(v.speed, 120) * st;
+            const wrappedX = ((((movedX + 180) % wrapSpan) + wrapSpan) % wrapSpan) - 180;
+            const fixedX = safeNum(wrappedX, 0).toFixed(2);
+
+            if (fixedX !== v.prevX) {
+              setAttr(v.el, "transform", "translate(" + fixedX + ", " + safeNum(v.y, 0) + ")");
+              v.prevX = fixedX;
+            }
+          }
+        } catch (err) {
+          // Bảo vệ chuyển động xe cộ
+        }
+      }
+
+      function updateSewageAmbience(t) {
+        try {
+          const st = Math.max(0, safeNum(t, 0));
+          const phase = (st / TOTAL_DURATION) * Math.PI * 4;
+
+          const ry = safeNum(Math.sin(phase), 0) * 7.5;
+          setAttr("sewageRipplesAnim", "transform", "translate(0 " + ry.toFixed(2) + ")");
+
+          const fx = safeNum(Math.sin(phase), 0) * 4.5;
+          const fy = safeNum(Math.cos(phase), 0) * 5.5;
+          setAttr("sewageFoamAnim", "transform", "translate(" + fx.toFixed(2) + " " + fy.toFixed(2) + ")");
+
+          const dx = safeNum(Math.sin(phase), 0) * 6.5;
+          const dy = safeNum(Math.sin(phase * 2), 0) * 2.2;
+          const rot = safeNum(Math.sin(phase), 0) * 2.0;
+          setAttr(
+            "sewageDebrisAnim",
+            "transform",
+            "translate(" + dx.toFixed(2) + " " + dy.toFixed(2) + ") rotate(" + rot.toFixed(2) + " 940 905)"
+          );
+
+          const op = clampRange(0.88 + safeNum(Math.sin(phase * 0.7), 0) * 0.12, 0.5, 1.0);
+          setAttr("topLightAnim", "opacity", op.toFixed(3));
+        } catch (err) {
+          // Bảo vệ hiệu ứng dòng nước cống
+        }
+      }
+
+      // Quỹ đạo đường cong parabol cục cức bay từ móng tay Ruồi sang trúng mặt Chuột
+      function updateThrownPoopProjectile(t) {
+        try {
+          const st = Math.max(0, safeNum(t, 0));
+          const startX = 1122;
+          const startY = 672;
+          const ctrlX = 1326;
+          const ctrlY = 472;
+          const endX = 1528;
+          const endY = 558;
+
+          const throwDuration = Math.max(0.05, POOP_HIT_TIME - POOP_THROW_START);
+          const isFlying = st >= POOP_THROW_START && st <= POOP_HIT_TIME;
+
+          if (isFlying) {
+            const u = clamp01((st - POOP_THROW_START) / throwDuration);
+            const inv = 1 - u;
+            const px = inv * inv * startX + 2 * inv * u * ctrlX + u * u * endX;
+            const py = inv * inv * startY + 2 * inv * u * ctrlY + u * u * endY;
+            const spinDeg = u * 540;
+
+            setAttr("thrown-poop-projectile", "opacity", "1");
+            setAttr(
+              "thrown-poop-projectile",
+              "transform",
+              "translate(" + safeNum(px, endX).toFixed(2) + " " + safeNum(py, endY).toFixed(2) + ")"
+            );
+            setAttr(
+              "thrown-poop-clump",
+              "transform",
+              "scale(1.35) rotate(" + safeNum(spinDeg, 0).toFixed(1) + ")"
+            );
+
+            setAttr("thrownPoopGroup", "opacity", "0.95");
+            setAttr(
+              "thrownPoopGroup",
+              "transform",
+              "translate(" + safeNum(px - 10, endX).toFixed(2) + " " + safeNum(py + 6, endY).toFixed(2) + ")"
+            );
+            setAttr("thrownPoopBody", "transform", "rotate(" + safeNum(spinDeg * 0.85, 0).toFixed(1) + ")");
+            setAttr("poopSpeck1", "opacity", "0.85");
+            setAttr("poopSpeck2", "opacity", "0.72");
+            setAttr("poopSpeck3", "opacity", "0.65");
+          } else {
+            setAttr("thrown-poop-projectile", "opacity", "0");
+            setAttr("thrownPoopGroup", "opacity", "0");
+          }
+
+          const burstDur = 0.65;
+          if (st >= POOP_HIT_TIME && st <= POOP_HIT_TIME + burstDur) {
+            const bu = clamp01((st - POOP_HIT_TIME) / burstDur);
+            const burstOp = clamp01(1.0 - quinticSmooth(bu));
+            const burstScale = 0.75 + quinticSmooth(bu) * 1.15;
+
+            setAttr("poop-impact-burst", "opacity", burstOp.toFixed(3));
+            setAttr(
+              "poop-impact-burst",
+              "transform",
+              "translate(" + endX + " " + endY + ") scale(" + burstScale.toFixed(3) + ")"
+            );
+            setAttr(
+              "poop-burst-droplets",
+              "transform",
+              "scale(" + (1.0 + bu * 0.45).toFixed(3) + ")"
+            );
+          } else {
+            setAttr("poop-impact-burst", "opacity", "0");
+          }
+        } catch (err) {
+          // Bảo vệ hiệu ứng quỹ đạo bãi cức
+        }
+      }
+
+      // Chuột: hút thuốc (16.0s - 38.2s) giữ nguyên nét mặt gốc SVG -> văng điếu thuốc (38.2s) nằm lại mặt đất (1442, 852)
+      // -> hét (38.6s - 43.4s) -> mặt dính bãi cức & đỏ rực nóng giận (45.0s+) -> chạy đuổi theo Ruồi đúng nhịp & không xuyên tường (47.2s - 55.0s)
+      function updateRatCharacter(t) {
+        try {
+          const st = Math.max(0, safeNum(t, 0));
+          const hasFlicked = st >= CIG_FLICK_TIME;
+          const flickP = hasFlicked ? quinticSmooth(clamp01((st - CIG_FLICK_TIME) / 0.45)) : 0;
+          const shoutActive = st >= RAT_SHOUT_START && st <= RAT_SHOUT_END;
+
+          const splatActive = st >= POOP_HIT_TIME;
+          const splatPunch =
+            st >= POOP_HIT_TIME && st <= POOP_HIT_TIME + 0.5
+              ? Math.max(0, safeNum(Math.sin(((st - POOP_HIT_TIME) / 0.5) * Math.PI), 0))
+              : 0;
+          const rageP = quinticSmooth(clamp01((st - RAT_RAGE_START) / 0.85));
+          const chaseP = quinticSmooth(clamp01((st - CHASE_START) / 0.7));
+          const chaseRunT = Math.max(0, st - CHASE_START);
+
+          const fadeOutP = quinticSmooth(clamp01((st - FADE_OUT_START) / (TOTAL_DURATION - FADE_OUT_START)));
+          const charOp = clamp01(1.0 - fadeOutP);
+          const ratHoldEase = 1.0 - 0.65 * quinticSmooth(clamp01((st - 43.2) / 0.6)) * (1.0 - chaseP);
+
+          const flushOp = splatActive
+            ? clampRange(0.75 + rageP * 0.25 + splatPunch * 0.2, 0, 1.0)
+            : 0;
+          setAttr("rat-anger-flush", "opacity", flushOp.toFixed(3));
+
+          const redRageOp = splatActive
+            ? clampRange(0.72 + rageP * 0.28, 0, 1.0)
+            : 0;
+          setAttr("rat-red-rage-overlay", "opacity", redRageOp.toFixed(3));
+
+          const splatOp = splatActive
+            ? clamp01(0.35 + quinticSmooth(clamp01((st - POOP_HIT_TIME) / 0.2)) * 0.65)
+            : 0;
+          setAttr("rat-poop-splatter", "opacity", splatOp.toFixed(3));
+
+          setAttr("ratSmokingSeatGroup", "opacity", charOp.toFixed(3));
+
+          // Giai đoạn rượt đuổi trên nền bệ đất (t >= 47.2s)
+          if (st >= CHASE_START) {
+            setAttr("dentedOldBeerCan", "opacity", clamp01(1.0 - chaseP * 0.9).toFixed(3));
+
+            const runSpan = Math.max(0.1, TOTAL_DURATION - CHASE_START);
+            const runU = clamp01(chaseRunT / runSpan);
+            const runCycle = chaseRunT * 17.5;
+            const sinC = safeNum(Math.sin(runCycle), 0);
+            const cosC = safeNum(Math.cos(runCycle), 0);
+
+            const rawDepthScale = lerp(0.74, 0.36, quinticSmooth(runU));
+            const rawRatX = lerp(1495, 1345, quinticSmooth(runU));
+            const clampedPose = clampRunnerToConcreteLedge(rawRatX, rawDepthScale);
+            const depthScale = clampedPose.scale;
+
+            const strideBounce = Math.abs(sinC);
+            const runBobY = -strideBounce * 7.5;
+            const groundY = clampedPose.y + runBobY;
+
+            setAttr(
+              "ratSmokingSeatGroup",
+              "transform",
+              "translate(" +
+                safeNum(clampedPose.x, 1450).toFixed(2) +
+                " " +
+                safeNum(groundY, 810).toFixed(2) +
+                ")"
+            );
+
+            setAttr(
+              "ratRigContainer",
+              "transform",
+              "translate(" +
+                (-155 * depthScale).toFixed(2) +
+                " " +
+                (-496 * depthScale).toFixed(2) +
+                ") scale(" +
+                depthScale.toFixed(3) +
+                ")"
+            );
+
+            setAttr("rat_rig_cigarette", "opacity", "0");
+
+            const rootLean = clampRange(8.5 + sinC * 3.0, 2.0, 14.0);
+            const torsoLean = clampRange(10.0 + cosC * 2.5, 4.0, 15.0);
+            setTranslate("rat_rig_root", sinC * 2.2, 0);
+            setRotate("rat_rig_root", rootLean, 155, 355);
+            setRotate("rat_rig_torso", torsoLean, 155, 355);
+
+            const thighLAngle = clampRange(-34 + sinC * 28, -64, -4);
+            const shinLAngle = clampRange(56 + Math.max(0, -cosC) * 26, 32, 84);
+            const footLAngle = clampRange(-14 - sinC * 10, -28, 4);
+            setRotate("rat_rig_thigh_L", thighLAngle, 140, 348);
+            setRotate("rat_rig_shin_L", shinLAngle, 116, 408);
+            setRotate("rat_rig_foot_L", footLAngle, 132, 482);
+
+            const thighRAngle = clampRange(-34 - sinC * 28, -64, -4);
+            const shinRAngle = clampRange(56 + Math.max(0, cosC) * 26, 32, 84);
+            const footRAngle = clampRange(-14 + sinC * 10, -28, 4);
+            setRotate("rat_rig_thigh_R", thighRAngle, 170, 348);
+            setRotate("rat_rig_shin_R", shinRAngle, 194, 408);
+            setRotate("rat_rig_foot_R", footRAngle, 178, 482);
+
+            const tailAngle = clampRange(-18 + cosC * 10, -30, -6);
+            setRotate("rat_rig_tail", tailAngle, 162, 355);
+
+            const armLAngle = clampRange(-24 - sinC * 24, -50, 4);
+            const foreLAngle = clampRange(-42 - Math.max(0, -sinC) * 18, -62, -24);
+            setRotate("rat_rig_upper_arm_L", armLAngle, 131, 192);
+            setRotate("rat_rig_forearm_L", foreLAngle, 99, 232);
+            setRotate("rat_rig_hand_L", clampRange(8 + cosC * 8, -4, 18), 105, 286);
+
+            const armRAngle = clampRange(-24 + sinC * 24, -50, 4);
+            const foreRAngle = clampRange(-42 - Math.max(0, sinC) * 18, -62, -24);
+            setRotate("rat_rig_upper_arm_R", armRAngle, 179, 192);
+            setRotate("rat_rig_forearm_R", foreRAngle, 211, 232);
+            setRotate("rat_rig_hand_R", clampRange(8 - cosC * 8, -4, 18), 205, 286);
+
+            setHeadPose(2.5, 1.0, clampRange(-7.5 + sinC * 2.5, -12, -3));
+            setRotate("rat_rig_brow_L", -14, 132, 120);
+            setRotate("rat_rig_brow_R", 14, 172, 118);
+            setTranslate("rat_rig_eyelid_top_L", 0, 0);
+            setTranslate("rat_rig_eyelid_top_R", 0, 0);
+            setTranslate("rat_rig_eyelid_bot_L", 0, 0);
+            setTranslate("rat_rig_eyelid_bot_R", 0, 0);
+            setTranslate("rat_rig_pupil_L", -1.5, 0);
+            setTranslate("rat_rig_pupil_R", -1.5, 0);
+            setMouthPose(152, 173, 0, 1.5, 1.15, 1.15);
+            return;
+          }
+
+          // Đặt lại vị trí ngồi trên lon bia cũ trước khi rượt đuổi
+          setAttr(
+            "ratSmokingSeatGroup",
+            "transform",
+            "translate(" + RAT_SEAT_X + ", " + RAT_SEAT_Y + ")"
+          );
+          setAttr("ratRigContainer", "transform", "translate(-118, -372) scale(0.82)");
+          setAttr("dentedOldBeerCan", "opacity", "1");
+          setAttr("rat_rig_cigarette", "opacity", hasFlicked ? "0" : "0.95");
+
+          // Điếu thuốc rơi xuống bệ bê tông quanh (1442, 852) và nằm lại âm ỉ trên mặt đất
+          if (st >= CIG_FLICK_TIME) {
+            const elapsed = Math.max(0, st - CIG_FLICK_TIME);
+            const fallDur = 0.68;
+            const bounceDur = 0.34;
+            const startX = 1545;
+            const startY = 625;
+            const groundX = 1442;
+            const groundY = 852;
+
+            let cigX = groundX;
+            let cigY = groundY;
+            let spinDeg = 166;
+            let shadowOp = 0.55;
+            let sparkFactor = 0;
+
+            if (elapsed <= fallDur) {
+              const u = clamp01(elapsed / fallDur);
+              const easeX = quinticSmooth(u);
+              cigX = lerp(startX, groundX - 8, easeX);
+              cigY = startY + u * u * (groundY - startY);
+              spinDeg = -20 + u * 195;
+              shadowOp = Math.max(0, (u - 0.55) / 0.45) * 0.48;
+              sparkFactor = 1.0 - u * 0.65;
+            } else if (elapsed <= fallDur + bounceDur) {
+              const b = clamp01((elapsed - fallDur) / bounceDur);
+              const bounceArc = Math.max(0, safeNum(Math.sin(b * Math.PI), 0));
+              cigX = lerp(groundX - 8, groundX, quinticSmooth(b));
+              cigY = groundY - bounceArc * 11.0;
+              spinDeg = lerp(175, 166, quinticSmooth(b));
+              shadowOp = 0.48 + 0.07 * (1.0 - bounceArc);
+              sparkFactor = 0.35 * (1.0 - b);
+            }
+
+            setAttr("thrownCigaretteGroup", "opacity", "1");
+            setAttr(
+              "thrownCigaretteGroup",
+              "transform",
+              "translate(" + safeNum(cigX, groundX).toFixed(2) + " " + safeNum(cigY, groundY).toFixed(2) + ")"
+            );
+            setAttr("thrownCigBody", "transform", "rotate(" + safeNum(spinDeg, 166).toFixed(1) + ")");
+            setAttr("thrownCigShadow", "opacity", clamp01(shadowOp).toFixed(2));
+
+            const postLand = Math.max(0, elapsed - fallDur);
+            const smolderPulse = 0.55 + 0.25 * safeNum(Math.sin(elapsed * 5.0), 0);
+            const emberFade = Math.max(0.28, 1.0 - postLand * 0.08);
+            setAttr("thrownCigEmber", "opacity", clamp01(smolderPulse * emberFade).toFixed(2));
+            setAttr("thrownCigTip", "opacity", clamp01(Math.max(0.35, emberFade)).toFixed(2));
+
+            const smokeOp = elapsed > fallDur ? clamp01(Math.max(0.14, 0.48 - postLand * 0.04)) : 0;
+            const smokeSway = safeNum(Math.sin(elapsed * 2.4), 0) * 3.0;
+            setAttr("thrownCigSmoke", "opacity", smokeOp.toFixed(2));
+            setAttr(
+              "thrownCigSmoke",
+              "transform",
+              "translate(" + safeNum(-34 + smokeSway, -34).toFixed(2) + " 0)"
+            );
+
+            setAttr("sparkDot1", "opacity", clamp01(sparkFactor * 0.9).toFixed(2));
+            setAttr("sparkDot2", "opacity", clamp01(sparkFactor * 0.75).toFixed(2));
+            setAttr("sparkDot3", "opacity", clamp01(sparkFactor * 0.7).toFixed(2));
+          } else {
+            setAttr("thrownCigaretteGroup", "opacity", "0");
+          }
+
+          // Trước khi văng thuốc (16.0s - 38.2s): Chuột hút thuốc & nhả khói, giữ nguyên nét mặt gốc SVG
+          if (!hasFlicked) {
+            const activeP = quinticSmooth(clamp01((st - 16.0) / 1.4));
+            const localT = Math.max(0, st - 16.0);
+            const cycle = (localT % 3.5) / 3.5;
+
+            let dragLift = 0;
+            let inhalePull = 0;
+            let exhalePush = 0;
+
+            if (cycle < 0.34) {
+              const p = quinticSmooth(cycle / 0.34);
+              dragLift = p;
+              inhalePull = p * 0.65;
+            } else if (cycle < 0.52) {
+              const p = quinticSmooth((cycle - 0.34) / 0.18);
+              dragLift = 1.0 - p * 0.25;
+              inhalePull = 0.65 + p * 0.35;
+            } else if (cycle < 0.78) {
+              const p = quinticSmooth((cycle - 0.52) / 0.26);
+              dragLift = 0.75 * (1.0 - p);
+              inhalePull = 1.0 - p * 0.75;
+              exhalePush = p;
+            } else {
+              const p = quinticSmooth((cycle - 0.78) / 0.22);
+              dragLift = 0;
+              inhalePull = 0.25 * (1.0 - p);
+              exhalePush = 1.0 - p * 0.65;
+            }
+
+            dragLift *= activeP;
+            inhalePull *= activeP;
+            exhalePush *= activeP;
+
+            const sway = safeNum(Math.sin(localT * 2.1), 0) * activeP;
+            const smokeFlow = clamp01(0.22 + exhalePush * 0.78 + 0.14 * safeNum(Math.sin(localT * 3.4), 0)) * activeP;
+
+            setTranslate("rat_rig_root", exhalePush * 2.0, safeNum(Math.sin(localT * 2.0), 0) * 1.2 * activeP);
+            setRotate("rat_rig_root", sway * 1.8 - exhalePush * 1.4, 155, 355);
+            setRotate("rat_rig_torso", -2.5 + inhalePull * 4.5 - exhalePush * 3.5 + sway * 1.8, 155, 355);
+
+            setRotate("rat_rig_thigh_L", -36 + sway * 1.2, 140, 348);
+            setRotate("rat_rig_shin_L", 58, 116, 408);
+            setRotate("rat_rig_foot_L", -18, 132, 482);
+
+            setRotate("rat_rig_thigh_R", -32 - sway * 1.2, 170, 348);
+            setRotate("rat_rig_shin_R", 54, 194, 408);
+            setRotate("rat_rig_foot_R", -16, 178, 482);
+
+            setRotate("rat_rig_tail", -14 + sway * 5.0 + exhalePush * 3.0, 162, 355);
+
+            setRotate("rat_rig_upper_arm_L", -14 - inhalePull * 4.0, 131, 192);
+            setRotate("rat_rig_forearm_L", -28, 99, 232);
+            setRotate("rat_rig_hand_L", 12, 105, 286);
+
+            setRotate("rat_rig_upper_arm_R", -12 - dragLift * 66, 179, 192);
+            setRotate("rat_rig_forearm_R", -18 - dragLift * 74, 211, 232);
+            setRotate("rat_rig_hand_R", 8 + dragLift * 22, 205, 286);
+
+            const emberOp = clamp01(0.62 + inhalePull * 0.38);
+            const emberScale = safeNum(0.88 + inhalePull * 0.55, 1.0);
+            setAttr("ratCigEmberLight", "opacity", emberOp.toFixed(3));
+            setAttr(
+              "ratCigEmberLight",
+              "transform",
+              "translate(37 0) scale(" + emberScale.toFixed(2) + ") translate(-37 0)"
+            );
+
+            const headTilt = (-2.0 + inhalePull * 4.5 + exhalePush * 4.0 + sway * 3.5) * activeP;
+            const headDy = 8.0 - inhalePull * 2.0 + exhalePush * 1.5;
+            setHeadPose(sway * 1.4 + exhalePush * 1.0, headDy, headTilt);
+
+            setRotate("rat_rig_ear_L", sway * 2.5, 122, 112);
+            setRotate("rat_rig_ear_R", sway * 2.5, 182, 112);
+
+            setRotate("rat_rig_brow_L", 0, 132, 120);
+            setRotate("rat_rig_brow_R", 0, 172, 118);
+
+            setTranslate("rat_rig_eyelid_top_L", 0, 0);
+            setTranslate("rat_rig_eyelid_top_R", 0, 0);
+            setTranslate("rat_rig_eyelid_bot_L", 0, 0);
+            setTranslate("rat_rig_eyelid_bot_R", 0, 0);
+
+            setTranslate("rat_rig_pupil_L", 0, 0);
+            setTranslate("rat_rig_pupil_R", 0, 0);
+
+            const mouthSx = 1.0 + exhalePush * 0.22;
+            const mouthSy = 1.0 + exhalePush * 0.34;
+            setMouthPose(152, 173, 0, exhalePush * 1.2, mouthSx, mouthSy);
+            setTranslate("rat_rig_jaw_lower", 0, exhalePush * 1.8);
+            setTranslate("rat_rig_nose", 0, -inhalePull * 1.0);
+
+            setRotate("rat_rig_whiskers_L", sway * 2.0, 141, 164);
+            setRotate("rat_rig_whiskers_R", -sway * 2.0, 163, 164);
+
+            const wPhase = localT * 2.7;
+            const d1x = safeNum(Math.sin(wPhase), 0) * 10 * smokeFlow;
+            const d1y = -Math.abs(safeNum(Math.cos(wPhase * 0.7), 0)) * 14 * smokeFlow;
+            setAttr("smokeWisp1", "transform", "translate(" + d1x.toFixed(2) + " " + d1y.toFixed(2) + ")");
+            setAttr("smokeWisp1", "opacity", clamp01(0.24 + 0.52 * smokeFlow).toFixed(3));
+
+            const d2x = safeNum(Math.cos(wPhase * 1.15), 0) * 11 * smokeFlow;
+            const d2y = -Math.abs(safeNum(Math.sin(wPhase * 0.8), 0)) * 16 * smokeFlow;
+            setAttr("smokeWisp2", "transform", "translate(" + d2x.toFixed(2) + " " + d2y.toFixed(2) + ")");
+            setAttr("smokeWisp2", "opacity", clamp01(0.2 + 0.46 * smokeFlow).toFixed(3));
+
+            const d3x = safeNum(Math.sin(wPhase * 0.9 + 1.2), 0) * 12 * smokeFlow;
+            setAttr("smokeWisp3", "transform", "translate(" + d3x.toFixed(2) + " 0)");
+            setAttr("smokeWisp3", "opacity", clamp01(0.18 + 0.42 * smokeFlow).toFixed(3));
+
+            setAttr(
+              "smokePuffA",
+              "transform",
+              "translate(" + (safeNum(Math.sin(wPhase), 0) * 9).toFixed(2) + " " + (-12 * smokeFlow).toFixed(2) + ")"
+            );
+            setAttr("smokePuffA", "opacity", clamp01(0.12 + 0.28 * smokeFlow).toFixed(3));
+
+            setAttr(
+              "smokePuffB",
+              "transform",
+              "translate(" + (safeNum(Math.cos(wPhase * 0.85), 0) * 12).toFixed(2) + " " + (-18 * smokeFlow).toFixed(2) + ")"
+            );
+            setAttr("smokePuffB", "opacity", clamp01(0.1 + 0.24 * smokeFlow).toFixed(3));
+
+            setAttr(
+              "smokePuffC",
+              "transform",
+              "translate(" + (safeNum(Math.sin(wPhase * 0.7), 0) * 14).toFixed(2) + " " + (-24 * smokeFlow).toFixed(2) + ")"
+            );
+            setAttr("smokePuffC", "opacity", clamp01(0.08 + 0.2 * smokeFlow).toFixed(3));
+            return;
+          }
+
+          // Sau 38.2s: Chuột văng điếu thuốc, hét, rồi dính bãi cức & đỏ rực nóng giận (45.0s+)
+          const syl = getSyllableEnergy(st, RAT_SYLLABLES);
+          const rageEnv = shoutActive
+            ? (0.42 + 0.58 * syl.env) * ratHoldEase
+            : splatActive
+              ? clampRange(0.55 + rageP * 0.45 + splatPunch * 0.3, 0, 1.0)
+              : 0.15 * ratHoldEase;
+          const shoutBeat = safeNum(Math.sin((st - RAT_SHOUT_START) * 16.0), 0) * rageEnv;
+
+          setTranslate(
+            "rat_rig_root",
+            (6.0 * flickP + shoutBeat * 4.5 + splatPunch * 6.5) * ratHoldEase,
+            (-3.0 * flickP + Math.abs(shoutBeat) * 2.5 - splatPunch * 3.0) * ratHoldEase
+          );
+          setRotate("rat_rig_root", (-4.5 * flickP + shoutBeat * 3.0 - splatPunch * 5.0) * ratHoldEase, 155, 355);
+          setRotate("rat_rig_torso", (7.5 * flickP + shoutBeat * 5.0 + rageP * 5.5) * ratHoldEase, 155, 355);
+
+          setRotate("rat_rig_thigh_L", -36, 140, 348);
+          setRotate("rat_rig_shin_L", 58, 116, 408);
+          setRotate("rat_rig_foot_L", -18, 132, 482);
+
+          setRotate("rat_rig_thigh_R", -32, 170, 348);
+          setRotate("rat_rig_shin_R", 54, 194, 408);
+          setRotate("rat_rig_foot_R", -16, 178, 482);
+
+          setRotate("rat_rig_tail", (-18 + shoutBeat * 14 + rageP * 11) * ratHoldEase, 162, 355);
+
+          setRotate("rat_rig_upper_arm_L", (-32 - shoutBeat * 22 - rageP * 16) * ratHoldEase, 131, 192);
+          setRotate("rat_rig_forearm_L", (-38 - shoutBeat * 18 - rageP * 14) * ratHoldEase, 99, 232);
+          setRotate("rat_rig_hand_L", (16 + shoutBeat * 14) * ratHoldEase, 105, 286);
+
+          const flickSwing = flickP < 0.5 ? flickP * 2.0 : 1.0 - (flickP - 0.5) * 1.4;
+          setRotate("rat_rig_upper_arm_R", (-25 + flickSwing * 48 - shoutBeat * 24 - rageP * 18) * ratHoldEase, 179, 192);
+          setRotate("rat_rig_forearm_R", (-24 + flickSwing * 52 - shoutBeat * 20 - rageP * 16) * ratHoldEase, 211, 232);
+          setRotate("rat_rig_hand_R", (12 + flickSwing * 30 + shoutBeat * 12) * ratHoldEase, 205, 286);
+
+          const headPitch = (-10.0 * flickP + shoutBeat * 9.5 - splatPunch * 9.5 + rageP * 4.5) * ratHoldEase;
+          setHeadPose(
+            (8.5 * flickP + shoutBeat * 4.0 + splatPunch * 5.5) * ratHoldEase,
+            (4.5 - syl.open * 3.5 + splatPunch * 2.5) * ratHoldEase,
+            headPitch
+          );
+
+          setRotate("rat_rig_ear_L", (-8 - rageEnv * 11) * ratHoldEase, 122, 112);
+          setRotate("rat_rig_ear_R", (8 + rageEnv * 11) * ratHoldEase, 182, 112);
+
+          setRotate("rat_rig_brow_L", (-15 - rageEnv * 13) * ratHoldEase, 132, 120);
+          setRotate("rat_rig_brow_R", (15 + rageEnv * 13) * ratHoldEase, 172, 118);
+
+          setTranslate("rat_rig_eyelid_top_L", 0, 0);
+          setTranslate("rat_rig_eyelid_top_R", 0, 0);
+          setTranslate("rat_rig_eyelid_bot_L", 0, 0);
+          setTranslate("rat_rig_eyelid_bot_R", 0, 0);
+
+          setTranslate("rat_rig_pupil_L", (1.6 * flickP + shoutBeat * 1.2).toFixed(2), 0);
+          setTranslate("rat_rig_pupil_R", (1.6 * flickP + shoutBeat * 1.2).toFixed(2), 0);
+
+          const jawOpen = shoutActive ? (0.28 + syl.open * 1.05) * ratHoldEase : (0.22 + rageP * 0.5) * ratHoldEase;
+          const mouthSx = 0.95 + jawOpen * 0.42;
+          const mouthSy = 0.78 + jawOpen * 0.92;
+          setMouthPose(152, 173, 2.5 * flickP, 1.5 + jawOpen * 2.5, mouthSx, mouthSy);
+          setTranslate("rat_rig_jaw_lower", 0, (1.5 + jawOpen * 5.2).toFixed(2));
+          setTranslate("rat_rig_nose", 0, (-2.2 * jawOpen).toFixed(2));
+
+          setRotate("rat_rig_whiskers_L", (-10 - shoutBeat * 12 - rageP * 9) * ratHoldEase, 141, 164);
+          setRotate("rat_rig_whiskers_R", (10 + shoutBeat * 12 + rageP * 9) * ratHoldEase, 163, 164);
+
+          const fadeSmoke = clamp01(1.0 - (st - CIG_FLICK_TIME) / 1.4);
+          setAttr("smokeWisp1", "opacity", (0.3 * fadeSmoke).toFixed(3));
+          setAttr("smokeWisp2", "opacity", (0.25 * fadeSmoke).toFixed(3));
+          setAttr("smokeWisp3", "opacity", (0.2 * fadeSmoke).toFixed(3));
+          setAttr("smokePuffA", "opacity", (0.12 * fadeSmoke).toFixed(3));
+          setAttr("smokePuffB", "opacity", (0.1 * fadeSmoke).toFixed(3));
+          setAttr("smokePuffC", "opacity", (0.08 * fadeSmoke).toFixed(3));
+        } catch (err) {
+          // Bảo vệ cập nhật nhân vật Chuột
+        }
+      }
+
+      // Ruồi: cầm bãi cức trên móng tay phải (#fly-rig-arm-up-R-claw tại 208, 213) đi ngang qua Chuột,
+      // nói "ê, ăn cức hông phen", ném bãi cức vào mặt Chuột (44.2s - 45.0s),
+      // rồi chạy dọc nền bệ đất đúng nhịp & kẹp biên chống xuyên tường / xuống nước cống tới 55.0s
+      function updateFlyCharacter(t) {
+        try {
+          const st = Math.max(0, safeNum(t, 0));
+          if (st < 31.0) {
+            setAttr("flyScene4Group", "opacity", "0");
+            return;
+          }
+
+          const fadeOutP = quinticSmooth(clamp01((st - FADE_OUT_START) / (TOTAL_DURATION - FADE_OUT_START)));
+          const charOp = clamp01(1.0 - fadeOutP);
+          setAttr("flyScene4Group", "opacity", charOp.toFixed(3));
+
+          const localT = Math.max(0, st - 31.0);
+          const walkP = quinticSmooth(clamp01(localT / 3.2));
+          const flyHoldEase = 1.0 - 0.65 * quinticSmooth(clamp01((st - 43.2) / 0.6));
+
+          const throwWindup =
+            st >= POOP_THROW_START - 0.35 && st <= POOP_HIT_TIME
+              ? quinticSmooth(clamp01((st - (POOP_THROW_START - 0.35)) / 0.5))
+              : 0;
+          const poopThrownAway = st >= POOP_THROW_START + 0.08;
+
+          setAttr("fly-poop-pile", "opacity", poopThrownAway ? "0" : "1");
+
+          const isChasing = st >= CHASE_START;
+          let footX = lerp(1040, 1320, walkP);
+          let footY = lerp(832, 840, walkP);
+          let flyScale = 0.62;
+          let runCycle = 0;
+          let sinR = 0;
+          let cosR = 1;
+
+          if (isChasing) {
+            const chaseRunT = Math.max(0, st - CHASE_START);
+            const runSpan = Math.max(0.1, TOTAL_DURATION - CHASE_START);
+            const runU = clamp01(chaseRunT / runSpan);
+            runCycle = chaseRunT * 19.0;
+            sinR = safeNum(Math.sin(runCycle), 0);
+            cosR = safeNum(Math.cos(runCycle), 0);
+
+            const rawFlyScale = lerp(0.62, 0.35, quinticSmooth(runU));
+            const rawFlyX = lerp(1340, 1272, quinticSmooth(runU));
+            const clampedFly = clampRunnerToConcreteLedge(rawFlyX, rawFlyScale);
+
+            footX = clampedFly.x;
+            flyScale = clampedFly.scale;
+            const strideLift = Math.abs(sinR) * 6.5;
+            footY = clampRange(clampedFly.y - strideLift, 696, 856);
+          }
+
+          const isWalking = walkP < 0.995 || isChasing;
+          const stepPhase = isChasing ? runCycle : localT * 11.5;
+          const walkBobY = isChasing
+            ? 0
+            : isWalking
+              ? -Math.abs(safeNum(Math.sin(stepPhase), 0)) * 4.5
+              : safeNum(Math.sin(localT * 4.5), 0) * 1.2 * flyHoldEase;
+
+          const ratShoutImpact =
+            !isChasing && st >= 37.8 && st <= RAT_SHOUT_END + 0.3
+              ? (safeNum(Math.sin((st - 37.8) * 15.0), 0) * 0.45 + 0.55) *
+                quinticSmooth(clamp01((st - 37.8) / 0.35))
+              : 0;
+          const flinchX = -ratShoutImpact * 20.0 * flyHoldEase;
+          const flinchY = -ratShoutImpact * 3.0 * flyHoldEase;
+          const flinchRot = -ratShoutImpact * 6.5 * flyHoldEase;
+
+          const tx = safeNum(footX + flinchX - 180 * flyScale, 1320 - 180 * flyScale);
+          const ty = safeNum(footY + walkBobY + flinchY - 486 * flyScale, 840 - 486 * flyScale);
+
+          setAttr(
+            "flyRigContainer",
+            "transform",
+            "translate(" + tx.toFixed(2) + " " + ty.toFixed(2) + ") scale(" + flyScale.toFixed(3) + ")"
+          );
+
+          const syl = getSyllableEnergy(st, FLY_SYLLABLES);
+          const speaking = st >= FLY_SPEAK_START && st <= FLY_SPEAK_END;
+          const leanForward = isChasing
+            ? clampRange(10.0 + sinR * 3.5, 4.0, 15.0)
+            : speaking
+              ? 5.5 + syl.open * 4.0
+              : isWalking
+                ? safeNum(Math.sin(stepPhase), 0) * 3.2
+                : 2.0 * flyHoldEase;
+
+          setRotate("fly-rig-root", leanForward + flinchRot - throwWindup * 6.0, 180, 385);
+
+          const wingFlutter = sinR * (isChasing ? 9.5 : isWalking ? 16 : 7.5) * flyHoldEase;
+          setRotate("fly-rig-wing-L", clampRange(6 + wingFlutter, -14, 24), 146, 184);
+          setRotate("fly-rig-wing-R", clampRange(-6 - wingFlutter, -24, 14), 214, 184);
+
+          const legSwingL = isWalking ? safeNum(Math.sin(stepPhase), 0) * (isChasing ? 28 : 24) : 0;
+          const legSwingR = isWalking ? -safeNum(Math.sin(stepPhase), 0) * (isChasing ? 28 : 24) : 0;
+          setRotate("fly-rig-leg-L-hip", clampRange(legSwingL, -34, 34), 163, 382);
+          setRotate("fly-rig-leg-L-knee", clampRange(Math.max(0, -legSwingL * 0.75), 0, 26), 144, 432);
+          setRotate("fly-rig-leg-L-ankle", clampRange(-legSwingL * 0.35, -14, 14), 138, 482);
+
+          setRotate("fly-rig-leg-R-hip", clampRange(legSwingR, -34, 34), 197, 382);
+          setRotate("fly-rig-leg-R-knee", clampRange(Math.max(0, -legSwingR * 0.75), 0, 26), 216, 432);
+          setRotate("fly-rig-leg-R-ankle", clampRange(-legSwingR * 0.35, -14, 14), 222, 482);
+
+          const abPulse = clampRange(safeNum(Math.sin(localT * 6.5), 0) * 2.2 * flyHoldEase, -4, 4);
+          setRotate("fly-rig-abdomen", abPulse, 180, 218);
+          setRotate("fly-rig-thorax", -abPulse * 0.6, 180, 192);
+
+          const midArmSwing = isChasing ? cosR * 18 : safeNum(Math.sin(localT * 5.0), 0) * 3.0 * flyHoldEase;
+          setRotate("fly-rig-arm-mid-L-shoulder", clampRange(midArmSwing, -22, 22), 145, 216);
+          setRotate("fly-rig-arm-mid-R-shoulder", clampRange(-midArmSwing, -22, 22), 215, 216);
+
+          const offerLift = speaking
+            ? clamp01(0.62 + 0.38 * safeNum(Math.sin((st - FLY_SPEAK_START) * 5.2), 0))
+            : 0.25;
+          const throwArmSwing = throwWindup * 66;
+          const runArmR = isChasing ? -cosR * 22 : 0;
+          const runArmL = isChasing ? cosR * 22 : 0;
+
+          setRotate(
+            "fly-rig-arm-up-R-shoulder",
+            clampRange(-12 - offerLift * 28 - throwArmSwing + runArmR, -78, 22),
+            216,
+            186
+          );
+          setRotate(
+            "fly-rig-arm-up-R-elbow",
+            clampRange(-8 - offerLift * 20 - throwArmSwing * 0.5, -52, 16),
+            258,
+            196
+          );
+          setRotate("fly-rig-arm-up-R-claw", offerLift * 14 + throwArmSwing * 0.4, 212, 214);
+
+          setRotate(
+            "fly-rig-arm-up-L-shoulder",
+            clampRange(8 + syl.open * 12 + throwArmSwing * 0.5 + runArmL, -24, 42),
+            144,
+            186
+          );
+          setRotate(
+            "fly-rig-arm-up-L-elbow",
+            clampRange(isChasing ? -12 + sinR * 10 : safeNum(Math.sin(localT * 10.0), 0) * 6.0 * flyHoldEase, -24, 14),
+            102,
+            196
+          );
+
+          const poopTilt = safeNum(Math.sin(localT * 6.0) * 2.5 * flyHoldEase, 0);
+          setAttr(
+            "fly-poop-pile",
+            "transform",
+            "translate(208 213) rotate(" + poopTilt.toFixed(2) + " 0 0)"
+          );
+
+          setRotate("fly-rig-neck", speaking ? 3.5 : 1.5, 180, 176);
+          const headNod = isChasing
+            ? clampRange(-6.5 + sinR * 3.0, -11, -2)
+            : speaking
+              ? -5.0 + syl.open * 11.0
+              : -2.0 + safeNum(Math.sin(localT * 3.2), 0) * 2.2 * flyHoldEase;
+          setRotate("fly-rig-head", headNod, 180, 154);
+
+          const antTwitch = safeNum(Math.sin(localT * 18.0), 0) * 6.5 * flyHoldEase;
+          setRotate("fly-rig-antenna-L-base", antTwitch * 0.4, 173, 115);
+          setRotate("fly-rig-antenna-L-tip", antTwitch, 169, 125);
+          setRotate("fly-rig-antenna-R-base", -antTwitch * 0.4, 187, 115);
+          setRotate("fly-rig-antenna-R-tip", -antTwitch, 191, 125);
+
+          const blinkPulse = Math.pow(Math.max(0, safeNum(Math.sin(localT * 1.45), 0)), 16) * 5.0;
+          setTranslate("fly-rig-eyelid-up-L", 0, blinkPulse);
+          setTranslate("fly-rig-eyelid-up-R", 0, blinkPulse * 0.8 + ratShoutImpact * 2.2);
+          setTranslate("fly-rig-pupil-L", isChasing ? -2.2 : 2.5, syl.open * 1.5);
+          setTranslate("fly-rig-pupil-R", isChasing ? -2.2 : 2.5, syl.open * 1.5);
+          setRotate("fly-rig-brow-L", -syl.open * 6.0 + ratShoutImpact * 8.0 + (isChasing ? 7.0 : 0), 156, 102);
+          setRotate("fly-rig-brow-R", syl.open * 6.0 - ratShoutImpact * 8.0 - (isChasing ? 7.0 : 0), 204, 104);
+
+          const mouthOpen = speaking ? 0.2 + syl.open * 1.05 : isChasing ? 0.6 : 0.1;
+          setFlyMouthPose(180, 158, 0, mouthOpen * 2.0, 0.92 + mouthOpen * 0.35, 0.72 + mouthOpen * 0.95);
+          setRotate("fly-rig-proboscis", mouthOpen * 16.0, 180, 156);
+          setTranslate("fly-rig-jaw", 0, mouthOpen * 3.8);
+
+          const droolSway = safeNum(Math.sin(localT * 4.2), 0) * 3.5 * flyHoldEase;
+          setRotate("fly-rig-drool-R", droolSway, 187, 163);
+          setRotate("fly-rig-drool-L", -droolSway * 0.8, 173, 163);
+        } catch (err) {
+          // Bảo vệ cập nhật nhân vật Ruồi
+        }
+      }
+
+      // Cập nhật camera và chuyển cảnh độc lập từng giai đoạn
+      function updateCameraAndScenes(t) {
+        const clampedT = clampRange(t, 0, TOTAL_DURATION);
+
+        if (clampedT <= 10.2) {
+          try {
+            let scale1 = 1.0;
+            let focusX1 = SCREEN_CX;
+            let focusY1 = SCREEN_CY;
+            let depthOp = 0;
+            let vigOp = 0;
+
+            if (clampedT <= 7.6) {
+              const p = quinticSmooth(clampedT / 7.6);
+              scale1 = lerp(1.0, 16.5, p);
+              focusX1 = lerp(SCREEN_CX, MANHOLE_X, p);
+              focusY1 = lerp(SCREEN_CY, MANHOLE_Y, p);
+              depthOp = 0.06 * p;
+              vigOp = 0.14 * p;
+            } else if (clampedT <= 8.6) {
+              const localP = clamp01((clampedT - 7.6) / 1.0);
+              const beat = Math.max(0, safeNum(Math.sin(localP * Math.PI), 0));
+              scale1 = 16.5 + beat * 0.18;
+              focusX1 = MANHOLE_X;
+              focusY1 = MANHOLE_Y;
+              depthOp = lerp(0.18, 0.36, quinticSmooth(localP));
+              vigOp = 0.22 + 0.06 * beat;
+            } else {
+              const deepP = quarticSmooth((clampedT - 8.6) / 1.6);
+              scale1 = lerp(16.5, 44.0, deepP);
+              focusX1 = MANHOLE_X;
+              focusY1 = MANHOLE_Y;
+              depthOp = Math.min(1.0, 0.36 + deepP * 0.64);
+              vigOp = lerp(0.22, 0.88, deepP);
+            }
+
+            setAttr("scene1World", "opacity", "1");
+            setAttr("scene1World", "transform", buildCameraTransform(scale1, focusX1, focusY1));
+            setAttr("scene2World", "opacity", "0");
+            setAttr("shaftPlungeLayer", "opacity", "0");
+
+            setAttr("pitDepthRings", "opacity", clamp01(depthOp).toFixed(3));
+            setAttr("sprayFocusGlow", "opacity", "0");
+            setAttr("cinematicVignette", "opacity", clamp01(vigOp).toFixed(3));
+          } catch (err) {
+            // Bảo vệ Cảnh 1
+          }
+          return;
+        }
+
+        if (clampedT <= 13.8) {
+          try {
+            const plungeP = quinticSmooth((clampedT - 10.2) / 3.6);
+            const shaftPeak = Math.max(0, safeNum(Math.sin(plungeP * Math.PI), 0));
+
+            const scale1 = lerp(44.0, 86.0, plungeP);
+            const scene1Op = 1.0 - quinticSmooth(clamp01(plungeP / 0.65));
+            setAttr("scene1World", "opacity", clamp01(scene1Op).toFixed(3));
+            setAttr("scene1World", "transform", buildCameraTransform(scale1, MANHOLE_X, MANHOLE_Y));
+
+            const shaftOp = shaftPeak * 0.78;
+            setAttr("shaftPlungeLayer", "opacity", clamp01(shaftOp).toFixed(3));
+            const ringScale = lerp(0.45, 2.35, plungeP);
+            setAttr(
+              "shaftRingsGroup",
+              "transform",
+              "translate(960 540) scale(" + safeNum(ringScale, 1.0).toFixed(4) + ")"
+            );
+
+            const scene2Op = quinticSmooth(clamp01((plungeP - 0.25) / 0.75));
+            const scale2 = lerp(0.92, 1.06, plungeP);
+            const fx2 = lerp(TUNNEL_CENTER_X, 860, plungeP);
+            const fy2 = lerp(TUNNEL_CENTER_Y, 515, plungeP);
+            const cam2 = clampScene2Camera(scale2, fx2, fy2);
+
+            setAttr("scene2World", "opacity", clamp01(scene2Op).toFixed(3));
+            setAttr("scene2World", "transform", buildCameraFromTxTy(scale2, cam2.tx, cam2.ty));
+
+            const vigOp = lerp(0.88, 0.24, plungeP) + shaftPeak * 0.14;
+            setAttr("sprayFocusGlow", "opacity", "0");
+            setAttr("cinematicVignette", "opacity", clampRange(vigOp, 0, 0.95).toFixed(3));
+          } catch (err) {
+            // Bảo vệ chuyển tiếp giếng cống
+          }
+          return;
+        }
+
+        if (clampedT <= 24.0) {
+          try {
+            const graffitiP = quinticSmooth(clamp01((clampedT - 13.8) / 8.6));
+            const settleHold = quinticSmooth(clamp01((clampedT - 22.4) / 1.6));
+
+            const scale2 = lerp(1.06, 2.35, graffitiP);
+            const rawFx2 = lerp(860, GRAFFITI_X + 185, graffitiP);
+            const rawFy2 = lerp(515, GRAFFITI_Y + 65, graffitiP);
+            const cam2 = clampScene2Camera(scale2, rawFx2, rawFy2);
+
+            setAttr("scene1World", "opacity", "0");
+            setAttr("shaftPlungeLayer", "opacity", "0");
+            setAttr("scene2World", "opacity", "1");
+            setAttr("scene2World", "transform", buildCameraFromTxTy(scale2, cam2.tx, cam2.ty));
+
+            const glowOp =
+              quinticSmooth(clamp01((graffitiP - 0.35) / 0.65)) *
+              (0.85 + 0.15 * safeNum(Math.sin(clampedT * 2.2), 0));
+            setAttr("sprayFocusGlow", "opacity", clamp01(glowOp).toFixed(3));
+
+            const vigOp = lerp(0.24, 0.38, graffitiP) - settleHold * 0.04;
+            setAttr("cinematicVignette", "opacity", clampRange(vigOp, 0.15, 0.6).toFixed(3));
+          } catch (err) {
+            // Bảo vệ Cảnh 2
+          }
+          return;
+        }
+
+        if (clampedT <= 31.0) {
+          try {
+            const ratPanP = quinticSmooth(clamp01((clampedT - 24.0) / 3.8));
+            const ratHoldP = quinticSmooth(clamp01((clampedT - 29.8) / 1.2));
+            const subtleSwayX = safeNum(Math.sin((clampedT - 24.0) * 1.3), 0) * 4.0 * (1.0 - ratHoldP);
+            const subtleSwayY = safeNum(Math.cos((clampedT - 24.0) * 1.5), 0) * 2.5 * (1.0 - ratHoldP);
+
+            const startCam = clampScene2Camera(2.35, GRAFFITI_X + 185, GRAFFITI_Y + 65);
+            const scale3 = lerp(2.35, 3.35, ratPanP);
+            const rawFx3 = lerp(startCam.x, RAT_HEAD_FOCUS_X - 4, ratPanP) + subtleSwayX;
+            const rawFy3 = lerp(startCam.y, RAT_HEAD_FOCUS_Y + 12, ratPanP) + subtleSwayY;
+            const cam3 = clampScene2Camera(scale3, rawFx3, rawFy3);
+
+            setAttr("scene1World", "opacity", "0");
+            setAttr("shaftPlungeLayer", "opacity", "0");
+            setAttr("scene2World", "opacity", "1");
+            setAttr("scene2World", "transform", buildCameraFromTxTy(scale3, cam3.tx, cam3.ty));
+
+            setAttr("sprayFocusGlow", "opacity", clamp01(1.0 - ratPanP).toFixed(3));
+            setAttr("cinematicVignette", "opacity", clamp01(lerp(0.38, 0.46, ratPanP)).toFixed(3));
+          } catch (err) {
+            // Bảo vệ Cảnh 3
+          }
+          return;
+        }
+
+        if (clampedT <= 43.5) {
+          try {
+            const duoFrameP = quinticSmooth(clamp01((clampedT - 31.0) / 2.2));
+            const confrontP = quinticSmooth(clamp01((clampedT - 34.0) / 2.0));
+            const shoutZoomP = quinticSmooth(clamp01((clampedT - 38.2) / 1.1));
+            const endHoldP = quinticSmooth(clamp01((clampedT - 42.8) / 0.7));
+
+            const startScale = 3.35;
+            const midScale = lerp(startScale, 1.88, duoFrameP);
+            const finalScale = lerp(midScale, 2.04, shoutZoomP);
+
+            const midFx = lerp(RAT_HEAD_FOCUS_X - 4, 1412, duoFrameP);
+            const midFy = lerp(RAT_HEAD_FOCUS_Y + 12, 656, duoFrameP);
+            const targetFx = lerp(midFx, 1418, confrontP * 0.5 + shoutZoomP * 0.5);
+            const targetFy = lerp(midFy, 642, confrontP * 0.4 + shoutZoomP * 0.6);
+
+            const tremor =
+              clampedT >= RAT_SHOUT_START && clampedT <= RAT_SHOUT_END + 0.2
+                ? safeNum(Math.sin((clampedT - RAT_SHOUT_START) * 24.0), 0) * 3.0 * (1.0 - endHoldP)
+                : 0;
+
+            const cam4 = clampScene2Camera(finalScale, targetFx + tremor, targetFy + tremor * 0.5);
+
+            setAttr("scene1World", "opacity", "0");
+            setAttr("shaftPlungeLayer", "opacity", "0");
+            setAttr("scene2World", "opacity", "1");
+            setAttr("scene2World", "transform", buildCameraFromTxTy(finalScale, cam4.tx, cam4.ty));
+
+            setAttr("sprayFocusGlow", "opacity", "0");
+            setAttr("cinematicVignette", "opacity", "0.42");
+          } catch (err) {
+            // Bảo vệ Cảnh 4
+          }
+          return;
+        }
+
+        try {
+          const throwCamP = quinticSmooth(clamp01((clampedT - 43.5) / 1.1));
+          const impactHoldP = quinticSmooth(clamp01((clampedT - POOP_HIT_TIME) / 0.85));
+          const chaseCamP = quinticSmooth(clamp01((clampedT - CHASE_START) / 0.85));
+          const chaseRunU = clamp01(
+            Math.max(0, clampedT - CHASE_START) / Math.max(0.1, TOTAL_DURATION - CHASE_START)
+          );
+          const fadeOutP = quinticSmooth(clamp01((clampedT - FADE_OUT_START) / (TOTAL_DURATION - FADE_OUT_START)));
+
+          const preChaseScale = lerp(2.04, 2.32, throwCamP);
+          const chaseCloseScale = lerp(2.38, 2.05, quinticSmooth(chaseRunU));
+          const camScale = lerp(preChaseScale, chaseCloseScale, chaseCamP);
+
+          const preChaseFx = lerp(1418, 1468, throwCamP * 0.65 + impactHoldP * 0.35);
+          const preChaseFy = lerp(642, 596, throwCamP * 0.65 + impactHoldP * 0.35);
+
+          const chaseClamped = clampRunnerToConcreteLedge(
+            lerp(1340, 1272, quinticSmooth(chaseRunU)),
+            lerp(0.62, 0.35, quinticSmooth(chaseRunU))
+          );
+          const runnerX = chaseClamped.x;
+          const runnerY = chaseClamped.y - 74;
+
+          const rawFx5 = clampRange(lerp(preChaseFx, runnerX + 26, chaseCamP), 1240, 1520);
+          const rawFy5 = clampRange(lerp(preChaseFy, runnerY, chaseCamP), 535, 760);
+
+          const hitPunch =
+            clampedT >= POOP_HIT_TIME && clampedT <= POOP_HIT_TIME + 0.5
+              ? Math.max(0, safeNum(Math.sin(((clampedT - POOP_HIT_TIME) / 0.5) * Math.PI), 0))
+              : 0;
+          const shakeAmp = hitPunch * 4.5 + (chaseCamP > 0 ? 1.4 * (1.0 - fadeOutP) : 0);
+          const shakeX = safeNum(Math.sin(clampedT * 24.0), 0) * shakeAmp;
+          const shakeY = safeNum(Math.cos(clampedT * 20.0), 0) * shakeAmp * 0.6;
+
+          const cam5 = clampScene2Camera(camScale, rawFx5 + shakeX, rawFy5 + shakeY);
+
+          setAttr("scene1World", "opacity", "0");
+          setAttr("shaftPlungeLayer", "opacity", "0");
+          setAttr("scene2World", "opacity", clamp01(1.0 - fadeOutP).toFixed(3));
+          setAttr("scene2World", "transform", buildCameraFromTxTy(camScale, cam5.tx, cam5.ty));
+
+          setAttr("sprayFocusGlow", "opacity", "0");
+          setAttr("cinematicVignette", "opacity", clampRange(0.45 + throwCamP * 0.12 + fadeOutP * 0.5, 0, 0.98).toFixed(3));
+        } catch (err) {
+          // Bảo vệ Cảnh 5
+        }
+      }
+
+      // Tính toán toàn bộ trạng thái liền mạch từ t = 0.0s đến t = 55.0s
+      function renderAtTime(t) {
+        const clampedT = clampRange(t, 0, TOTAL_DURATION);
+        stepVehicles(clampedT);
+        updateSewageAmbience(clampedT);
+        updateRatCharacter(clampedT);
+        updateFlyCharacter(clampedT);
+        updateThrownPoopProjectile(clampedT);
+        updateCameraAndScenes(clampedT);
+      }
+
+      // Vòng lặp requestAnimationFrame dùng performance.now(), kẹp dt <= 0.05s và luôn lên lịch khung kế tiếp
+      function onFrame(nowMs) {
+        try {
+          if (lastNowMs === null) {
+            lastNowMs = safeNum(nowMs, performance.now());
+          }
+          const currentMs = safeNum(nowMs, lastNowMs);
+          const rawDtSec = (currentMs - lastNowMs) / 1000;
+          lastNowMs = currentMs;
+
+          const dt = Math.min(MAX_DT_SEC, Math.max(0, safeNum(rawDtSec, 0)));
+          simTimeSec = Math.min(TOTAL_DURATION, safeNum(simTimeSec, 0) + dt);
+
+          renderAtTime(simTimeSec);
+        } catch (err) {
+          // Bỏ qua lỗi cục bộ để vòng lặp luôn tiếp tục an toàn
+        }
+
+        requestAnimationFrame(onFrame);
+      }
+
+      try {
+        updateStage16x9();
+        window.addEventListener("resize", updateStage16x9, { passive: true });
+        if (typeof ResizeObserver !== "undefined") {
+          const stageEl = getCachedEl("stage16x9");
+          if (stageEl) {
+            const ro = new ResizeObserver(updateStage16x9);
+            ro.observe(stageEl);
+          }
+        }
+      } catch (err) {
+        // Bỏ qua lỗi khởi tạo observer
+      }
+
+      try {
+        renderAtTime(0);
+      } catch (err) {
+        // Bỏ qua lỗi khung đầu tiên
+      }
+
+      requestAnimationFrame(onFrame);
+    })();
+  </script>
+</body>
+</html>
