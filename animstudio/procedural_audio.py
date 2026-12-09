@@ -115,6 +115,106 @@ def generate_procedural_audio(
                     left += thud
                     right += thud
 
+                # Scene 1 continues below the sewer: smoking, cigarette flick,
+                # fly wings, poop throw/impact and the final quick chase (16s-55s).
+                # Keep these cues aligned with canh-001.html's authored action times.
+
+                # Low sewer-room tone with occasional distant water movement.
+                sewer_hum = 0.0045 * _tone(t, 42.0) + 0.0025 * _tone(t, 58.0, 0.4)
+                left += sewer_hum
+                right += sewer_hum * 0.94
+
+                # Rat takes repeated drags from the cigarette and exhales softly.
+                for inhale_at in (17.2, 20.7, 24.2, 27.7, 31.2, 34.7):
+                    inhale_t = t - inhale_at
+                    if 0 <= inhale_t <= 0.42:
+                        env = math.sin(math.pi * inhale_t / 0.42) ** 1.4
+                        draw = (sfx_rng.random() * 2 - 1) * 0.026 * env
+                        ember = 0.018 * _tone(t, 1450 + 180 * math.sin(inhale_t * 8)) * env
+                        left += draw + ember
+                        right += draw * 0.82 + ember * 0.75
+                    exhale_t = t - (inhale_at + 0.48)
+                    if 0 <= exhale_t <= 0.72:
+                        env = math.sin(math.pi * exhale_t / 0.72) ** 1.5
+                        breath = (sfx_rng.random() * 2 - 1) * 0.018 * env
+                        breath += 0.012 * _tone(t, 175 - 42 * exhale_t) * env
+                        left += breath * 0.92
+                        right += breath
+
+                # Fly's wings flutter lightly as it approaches and speaks.
+                fly_buzz_t = t - 33.8
+                if 0 <= fly_buzz_t <= 4.0:
+                    buzz_env = min(1.0, fly_buzz_t / 0.35, (4.0 - fly_buzz_t) / 0.45)
+                    buzz_pulse = 0.5 + 0.5 * math.sin(2 * math.pi * 31 * t)
+                    buzz = 0.032 * buzz_env * buzz_pulse * (
+                        _tone(t, 690) + 0.38 * _tone(t, 1040)
+                    )
+                    left += buzz * 0.82
+                    right += buzz
+
+                # Cigarette flick at 38.2s, then a light bounce on the concrete.
+                flick_t = t - 38.2
+                if 0 <= flick_t <= 0.22:
+                    swish_env = math.exp(-18 * flick_t)
+                    swish = (sfx_rng.random() * 2 - 1) * 0.052 * swish_env
+                    swish += 0.025 * _tone(flick_t, 260 - 120 * flick_t) * swish_env
+                    left += swish
+                    right += swish * 0.9
+                cig_land_t = t - 38.88
+                if 0 <= cig_land_t <= 0.38:
+                    tap = 0.075 * math.exp(-20 * cig_land_t) * _tone(cig_land_t, 310)
+                    grit = (sfx_rng.random() * 2 - 1) * 0.025 * math.exp(-14 * cig_land_t)
+                    left += tap + grit * 0.85
+                    right += tap * 0.9 + grit
+
+                # Ruồi throws the projectile at 44.2s: short air-swish followed
+                # by a deliberately wet splat and a soft body impact at 45.0s.
+                throw_t = t - 44.2
+                if 0 <= throw_t <= 0.8:
+                    u = throw_t / 0.8
+                    throw_env = math.sin(math.pi * u) ** 1.2
+                    air = (sfx_rng.random() * 2 - 1) * 0.065 * throw_env
+                    air += 0.028 * _tone(t, 190 + 250 * u) * throw_env
+                    left += air * 0.92
+                    right += air
+                splat_t = t - 45.0
+                if 0 <= splat_t <= 0.62:
+                    splat_env = math.exp(-7.5 * splat_t)
+                    wet = (sfx_rng.random() * 2 - 1) * 0.15 * splat_env
+                    wet += 0.045 * _tone(splat_t, 125 - 70 * splat_t) * splat_env
+                    left += wet
+                    right += wet * 0.94
+                body_hit_t = t - 45.025
+                if 0 <= body_hit_t <= 0.28:
+                    body_hit = 0.12 * math.exp(-19 * body_hit_t) * _tone(body_hit_t, 54)
+                    left += body_hit
+                    right += body_hit * 0.92
+
+                # Quick scrambling steps as the final chase begins at 47.2s.
+                for step_index in range(24):
+                    step_at = 47.2 + step_index * 0.22
+                    step_t = t - step_at
+                    if 0 <= step_t <= 0.13:
+                        step_env = math.exp(-24 * step_t)
+                        foot = 0.062 * step_env * _tone(step_t, 78 + (step_index % 2) * 13)
+                        grit = (sfx_rng.random() * 2 - 1) * 0.026 * step_env
+                        if step_index % 2:
+                            left += foot * 0.72 + grit * 0.7
+                            right += foot + grit
+                        else:
+                            left += foot + grit
+                            right += foot * 0.72 + grit * 0.7
+
+                # A final pair of heavier scuffs as the runner slows into the fade.
+                for step_at in (52.15, 52.62):
+                    step_t = t - step_at
+                    if 0 <= step_t <= 0.2:
+                        step_env = math.exp(-15 * step_t)
+                        scuff = (sfx_rng.random() * 2 - 1) * 0.04 * step_env
+                        thud = 0.055 * step_env * _tone(step_t, 62)
+                        left += thud + scuff
+                        right += thud + scuff * 0.9
+
             elif scene_id == "canh-002":
                 # Empty sewer: close water movement, slow bubbles and isolated ceiling drips.
                 water = (sfx_rng.random() * 2 - 1) * 0.014
