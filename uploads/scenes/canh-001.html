@@ -1653,6 +1653,35 @@
         return { active: 0, env: 0, open: 0, index: -1 };
       }
 
+      // Lấy thời gian thoại thực tế từ WAV do renderer tổng hợp.
+      // Nếu xem HTML trực tiếp trong trình duyệt, tự động dùng mốc thoại gốc.
+      function getDialogueAudioTiming(speaker, authoredStart) {
+        const timings = window.__ANIMSTUDIO_AUDIO_TIMING__;
+        if (!Array.isArray(timings)) return null;
+        return timings.find((item) =>
+          item &&
+          item.speaker === speaker &&
+          Math.abs(safeNum(item.start, -1000) - authoredStart) < 0.05
+        ) || null;
+      }
+
+      function isDialogueAudioActive(t, speaker, fallbackStart, fallbackEnd) {
+        const timing = getDialogueAudioTiming(speaker, fallbackStart);
+        const st = safeNum(t, 0);
+        if (!timing) return st >= fallbackStart && st <= fallbackEnd;
+        return st >= safeNum(timing.start, fallbackStart) &&
+          st <= safeNum(timing.end, fallbackEnd);
+      }
+
+      function mapDialogueAudioTime(t, speaker, authoredStart, authoredEnd) {
+        const timing = getDialogueAudioTiming(speaker, authoredStart);
+        if (!timing) return safeNum(t, authoredStart);
+        const actualStart = safeNum(timing.start, authoredStart);
+        const actualEnd = Math.max(actualStart + 0.01, safeNum(timing.end, authoredEnd));
+        const actualU = clamp01((safeNum(t, actualStart) - actualStart) / (actualEnd - actualStart));
+        return authoredStart + actualU * (authoredEnd - authoredStart);
+      }
+
       // ==================== BẢNG CACHE DOM MỘT LẦN KHI KHỞI TẠO ====================
       const DOM_IDS = [
         "stage16x9",
@@ -2124,7 +2153,7 @@
           const st = Math.max(0, safeNum(t, 0));
           const hasFlicked = st >= CIG_FLICK_TIME;
           const flickP = hasFlicked ? quinticSmooth(clamp01((st - CIG_FLICK_TIME) / 0.45)) : 0;
-          const shoutActive = st >= RAT_SHOUT_START && st <= RAT_SHOUT_END;
+          const shoutActive = isDialogueAudioActive(st, "Chuột", RAT_SHOUT_START, RAT_SHOUT_END);
 
           const splatActive = st >= POOP_HIT_TIME;
           const splatPunch =
@@ -2456,7 +2485,8 @@
           }
 
           // Sau 38.2s: Chuột văng điếu thuốc, hét, rồi dính bãi cức & đỏ rực nóng giận (45.0s+)
-          const syl = getSyllableEnergy(st, RAT_SYLLABLES);
+          const ratDialogueTime = mapDialogueAudioTime(st, "Chuột", RAT_SHOUT_START, RAT_SHOUT_END);
+          const syl = getSyllableEnergy(ratDialogueTime, RAT_SYLLABLES);
           const rageEnv = shoutActive
             ? (0.42 + 0.58 * syl.env) * ratHoldEase
             : splatActive
@@ -2512,7 +2542,8 @@
           setTranslate("rat_rig_pupil_L", (1.6 * flickP + shoutBeat * 1.2).toFixed(2), 0);
           setTranslate("rat_rig_pupil_R", (1.6 * flickP + shoutBeat * 1.2).toFixed(2), 0);
 
-          const jawOpen = shoutActive ? (0.28 + syl.open * 1.05) * ratHoldEase : (0.22 + rageP * 0.5) * ratHoldEase;
+          // Hết WAV thoại thì khép miệng; nét giận dữ vẫn được giữ bằng mắt, mày, tai và tư thế.
+          const jawOpen = shoutActive ? (0.28 + syl.open * 1.05) * ratHoldEase : 0.06 * ratHoldEase;
           const mouthSx = 0.95 + jawOpen * 0.42;
           const mouthSy = 0.78 + jawOpen * 0.92;
           setMouthPose(152, 173, 2.5 * flickP, 1.5 + jawOpen * 2.5, mouthSx, mouthSy);
@@ -2613,8 +2644,9 @@
             "translate(" + tx.toFixed(2) + " " + ty.toFixed(2) + ") scale(" + flyScale.toFixed(3) + ")"
           );
 
-          const syl = getSyllableEnergy(st, FLY_SYLLABLES);
-          const speaking = st >= FLY_SPEAK_START && st <= FLY_SPEAK_END;
+          const flyDialogueTime = mapDialogueAudioTime(st, "Ruồi", FLY_SPEAK_START, FLY_SPEAK_END);
+          const syl = getSyllableEnergy(flyDialogueTime, FLY_SYLLABLES);
+          const speaking = isDialogueAudioActive(st, "Ruồi", FLY_SPEAK_START, FLY_SPEAK_END);
           const leanForward = isChasing
             ? clampRange(10.0 + sinR * 3.5, 4.0, 15.0)
             : speaking
@@ -2959,7 +2991,26 @@
         updateCameraAndScenes(clampedT);
       }
 
-      // Vòng lặp requestAnimationFrame dùng performance.now(), kẹp dt <= 0.05s và luôn lên lịch khung kế tiếp
+      // Kết nối kịch bản thoại với renderer VieNeu; chỉ truyền speaker/text/mốc bắt đầu-kết thúc.
+      // Syllable schedule vẫn được giữ trong HTML để co giãn theo WAV thực tế.
+      try {
+        const scriptDataEl = document.getElementById("tts-script-data");
+        const scriptData = scriptDataEl ? JSON.parse(scriptDataEl.textContent || "{}") : {};
+        const cues = Array.isArray(scriptData.dialogue_cues) ? scriptData.dialogue_cues : [];
+        window.__ANIMSTUDIO_DIALOGUE__ = cues.map((cue) => ({
+          speaker: String(cue.speaker || "").trim(),
+          text: String(cue.text || "").trim(),
+          start: safeNum(cue.start_sec, 0),
+          end: safeNum(cue.end_sec, 0)
+        })).filter((cue) => cue.speaker && cue.text && cue.end > cue.start);
+        window.__ANIMSTUDIO_DURATION__ = TOTAL_DURATION;
+        window.__animstudioRenderAt = renderAtTime;
+      } catch (err) {
+        window.__ANIMSTUDIO_DIALOGUE__ = [];
+        window.__ANIMSTUDIO_DURATION__ = TOTAL_DURATION;
+      }
+
+      // Vòng lặp requestAnimationFrame chỉ chạy ở preview; capture gọi renderAtTime(t) trực tiếp.
       function onFrame(nowMs) {
         try {
           if (lastNowMs === null) {
@@ -2977,7 +3028,7 @@
           // Bỏ qua lỗi cục bộ để vòng lặp luôn tiếp tục an toàn
         }
 
-        requestAnimationFrame(onFrame);
+        if (!window.__ANIMSTUDIO_CAPTURE__) requestAnimationFrame(onFrame);
       }
 
       try {
@@ -3000,7 +3051,7 @@
         // Bỏ qua lỗi khung đầu tiên
       }
 
-      requestAnimationFrame(onFrame);
+      if (!window.__ANIMSTUDIO_CAPTURE__) requestAnimationFrame(onFrame);
     })();
   </script>
 </body>
