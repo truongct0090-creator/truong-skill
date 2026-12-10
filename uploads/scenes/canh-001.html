@@ -2080,15 +2080,18 @@
       function updateThrownPoopProjectile(t) {
         try {
           const st = Math.max(0, safeNum(t, 0));
-          const startX = 1122;
-          const startY = 672;
-          const ctrlX = 1326;
-          const ctrlY = 472;
-          const endX = 1528;
-          const endY = 558;
+          // Điểm xuất phát khớp với cục phân trên tay Ruồi ở cuối động tác lấy đà.
+          // Đường cong vồng lên rõ ràng rồi hạ xuống đúng vùng mặt Chuột.
+          const startX = 1337;
+          const startY = 671;
+          const ctrlX = 1438;
+          const ctrlY = 420;
+          const endX = 1526;
+          const endY = 546;
 
           const throwDuration = Math.max(0.05, POOP_HIT_TIME - POOP_THROW_START);
-          const isFlying = st >= POOP_THROW_START && st <= POOP_HIT_TIME;
+          // Ẩn ở đúng thời điểm va chạm; không tắt sớm khi cục phân còn đang bay.
+          const isFlying = st >= POOP_THROW_START && st < POOP_HIT_TIME;
 
           if (isFlying) {
             const u = clamp01((st - POOP_THROW_START) / throwDuration);
@@ -2109,12 +2112,8 @@
               "scale(1.35) rotate(" + safeNum(spinDeg, 0).toFixed(1) + ")"
             );
 
-            setAttr("thrownPoopGroup", "opacity", "0.95");
-            setAttr(
-              "thrownPoopGroup",
-              "transform",
-              "translate(" + safeNum(px - 10, endX).toFixed(2) + " " + safeNum(py + 6, endY).toFixed(2) + ")"
-            );
+            // Nhóm cục phân cũ bị chồng hình với projectile mới; giữ ẩn để chỉ còn một cục phân bay.
+            setAttr("thrownPoopGroup", "opacity", "0");
             setAttr("thrownPoopBody", "transform", "rotate(" + safeNum(spinDeg * 0.85, 0).toFixed(1) + ")");
             setAttr("poopSpeck1", "opacity", "0.85");
             setAttr("poopSpeck2", "opacity", "0.72");
@@ -2193,12 +2192,13 @@
 
             const runSpan = Math.max(0.1, TOTAL_DURATION - CHASE_START);
             const runU = clamp01(chaseRunT / runSpan);
-            const runCycle = chaseRunT * 17.5;
+            const runCycle = chaseRunT * 13.8;
             const sinC = safeNum(Math.sin(runCycle), 0);
             const cosC = safeNum(Math.cos(runCycle), 0);
 
-            const rawDepthScale = lerp(0.74, 0.36, quinticSmooth(runU));
-            const rawRatX = lerp(1495, 1345, quinticSmooth(runU));
+            // Giữ kích thước nhân vật ổn định hơn để tránh cảm giác Chuột co rút khi chạy.
+            const rawDepthScale = lerp(0.72, 0.56, quinticSmooth(runU));
+            const rawRatX = lerp(1495, 1390, quinticSmooth(runU));
             const clampedPose = clampRunnerToConcreteLedge(rawRatX, rawDepthScale);
             const depthScale = clampedPose.scale;
 
@@ -2607,12 +2607,13 @@
             const chaseRunT = Math.max(0, st - CHASE_START);
             const runSpan = Math.max(0.1, TOTAL_DURATION - CHASE_START);
             const runU = clamp01(chaseRunT / runSpan);
-            runCycle = chaseRunT * 19.0;
+            runCycle = chaseRunT * 13.8 + Math.PI;
             sinR = safeNum(Math.sin(runCycle), 0);
             cosR = safeNum(Math.cos(runCycle), 0);
 
-            const rawFlyScale = lerp(0.62, 0.35, quinticSmooth(runU));
-            const rawFlyX = lerp(1340, 1272, quinticSmooth(runU));
+            // Ruồi chạy thoát về phía trước, giữ khoảng cách rõ ràng với Chuột.
+            const rawFlyScale = lerp(0.60, 0.50, quinticSmooth(runU));
+            const rawFlyX = lerp(1340, 1300, quinticSmooth(runU));
             const clampedFly = clampRunnerToConcreteLedge(rawFlyX, rawFlyScale);
 
             footX = clampedFly.x;
@@ -2952,8 +2953,8 @@
           const preChaseFy = lerp(642, 596, throwCamP * 0.65 + impactHoldP * 0.35);
 
           const chaseClamped = clampRunnerToConcreteLedge(
-            lerp(1340, 1272, quinticSmooth(chaseRunU)),
-            lerp(0.62, 0.35, quinticSmooth(chaseRunU))
+            lerp(1340, 1300, quinticSmooth(chaseRunU)),
+            lerp(0.60, 0.50, quinticSmooth(chaseRunU))
           );
           const runnerX = chaseClamped.x;
           const runnerY = chaseClamped.y - 74;
