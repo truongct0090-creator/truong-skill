@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="100%" height="100%" role="img" aria-label="Con ruồi đứng bằng 2 chân gồm mặt trước và mặt sau">
+  <defs>
+    <!-- Nền tối ẩm thấp có chiều sâu -->
+    <radialGradient id="bg3D" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#292e27" />
+      <stop offset="65%" stop-color="#141714" />
+      <stop offset="100%" stop-color="#080908" />
+    </radialGradient>
+
+    <!-- Ánh sáng ấm nhá nhem dưới mẩu vụn -->
+    <radialGradient id="crumbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e39b4b" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#8c541c" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Thân / bụng đứng 3D -->
+    <radialGradient id="torso3D" cx="35%" cy="25%" r="72%" fx="28%" fy="20%">
+      <stop offset="0%" stop-color="#6b7a6b" />
+      <stop offset="35%" stop-color="#2c362d" />
+      <stop offset="78%" stop-color="#121713" />
+      <stop offset="100%" stop-color="#060807" />
+    </radialGradient>
+
+    <!-- Mặt lưng / bụng 3D nhìn từ phía sau -->
+    <radialGradient id="backTorso3D" cx="55%" cy="24%" r="74%" fx="50%" fy="18%">
+      <stop offset="0%" stop-color="#5d6c5e" />
+      <stop offset="40%" stop-color="#242d25" />
+      <stop offset="80%" stop-color="#0f1410" />
+      <stop offset="100%" stop-color="#050706" />
+    </radialGradient>
+
+    <!-- Đầu 3D -->
+    <radialGradient id="head3D" cx="38%" cy="26%" r="68%" fx="30%" fy="20%">
+      <stop offset="0%" stop-color="#627067" />
+      <stop offset="38%" stop-color="#29322c" />
+      <stop offset="80%" stop-color="#111512" />
+      <stop offset="100%" stop-color="#070807" />
+    </radialGradient>
+
+    <!-- Viền sáng 3D -->
+    <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4dec9" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#76947d" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Cánh 3D bán trong suốt -->
+    <linearGradient id="wing3D" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#bfd4cf" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.25" />
+    </linearGradient>
+
+    <!-- Mắt kép đỏ đặc trưng của ruồi (không con ngươi) -->
+    <radialGradient id="flyRedEye3D" cx="34%" cy="28%" r="68%" fx="27%" fy="22%">
+      <stop offset="0%" stop-color="#ff7e6e" />
+      <stop offset="36%" stop-color="#bd1c1c" />
+      <stop offset="78%" stop-color="#470606" />
+      <stop offset="100%" stop-color="#190202" />
+    </radialGradient>
+
+    <!-- Mí mắt 3D sụp lờ đờ -->
+    <linearGradient id="eyelid3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c4740" />
+      <stop offset="70%" stop-color="#1b211d" />
+      <stop offset="100%" stop-color="#0d100e" />
+    </linearGradient>
+
+    <!-- Quầng thâm quanh mắt -->
+    <radialGradient id="eyeBruise" cx="50%" cy="50%" r="50%">
+      <stop offset="28%" stop-color="#070709" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#38192c" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#141714" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Chân & râu 3D màu tối -->
+    <linearGradient id="limb3D" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a665e" />
+      <stop offset="65%" stop-color="#1e2420" />
+      <stop offset="100%" stop-color="#090b0a" />
+    </linearGradient>
+
+    <!-- ClipPath khớp chính xác từng quả mắt -->
+    <clipPath id="clipLeftEye">
+      <ellipse cx="276" cy="194" rx="18.5" ry="17" />
+    </clipPath>
+    <clipPath id="clipRightEye">
+      <ellipse cx="324" cy="194" rx="18.5" ry="17" />
+    </clipPath>
+
+    <filter id="dropShadow3D" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Nền chung -->
+  <rect width="600" height="520" fill="url(#bg3D)" />
+
+  <!-- =========================================================
+       GÓC RENDER: mặt trước (id="mat-truoc")
+       ========================================================= -->
+  <g id="mat-truoc" data-view="mat-truoc" aria-label="mặt trước">
+    <ellipse cx="300" cy="458" rx="170" ry="28" fill="#030403" opacity="0.88" />
+    <ellipse cx="445" cy="454" rx="70" ry="15" fill="url(#crumbGlow)" />
+
+    <g transform="translate(445, 450)">
+      <path d="M-22,4 C-20,-5 -9,-8 2,-6 C13,-4 20,2 18,8 C14,13 -15,13 -22,4 Z" fill="#9c5a24" />
+      <path d="M-16,1 C-12,-4 -4,-4 5,-2" stroke="#d99754" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7" />
+      <circle cx="-5" cy="3" r="1.8" fill="#5c2f0e" />
+      <circle cx="7" cy="5" r="1.5" fill="#5c2f0e" />
+    </g>
+
+    <g id="fly-standing-two-legs-front" filter="url(#dropShadow3D)">
+      <g fill="none" stroke="url(#limb3D)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M276,346 L254,398 L264,452 L244,456" stroke-width="10.5" />
+        <path d="M324,346 L346,400 L336,452 L358,456" stroke-width="10.5" />
+      </g>
+
+      <g id="wings-standing-front">
+        <path d="M262,248 C184,202 92,216 74,262 C58,300 138,312 254,276 Z"
+              fill="url(#wing3D)" stroke="#a3b8b3" stroke-width="2" />
+        <path d="M254,254 C186,226 126,232 92,258" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.45" />
+
+        <path d="M338,248 C416,202 508,216 526,262 C542,300 462,312 346,276 Z"
+              fill="url(#wing3D)" stroke="#a3b8b3" stroke-width="2" />
+        <path d="M346,254 C414,226 474,232 508,258" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.45" />
+      </g>
+
+      <g id="body-standing-front">
+        <ellipse cx="300" cy="296" rx="56" ry="66" fill="url(#torso3D)" stroke="#070908" stroke-width="2.5" />
+        <path d="M250,278 C280,288 320,288 350,278" fill="none" stroke="#080a09" stroke-width="4" opacity="0.72" />
+        <path d="M247,304 C280,314 320,314 353,304" fill="none" stroke="#080a09" stroke-width="4" opacity="0.72" />
+        <path d="M252,328 C282,337 318,337 348,328" fill="none" stroke="#080a09" stroke-width="4" opacity="0.72" />
+        <ellipse cx="272" cy="284" rx="14" ry="42" transform="rotate(-10 272 284)" fill="url(#rimLight)" />
+      </g>
+
+      <g fill="none" stroke="url(#limb3D)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M256,252 L212,282 L226,326 L244,332" stroke-width="8" />
+        <path d="M344,252 L392,276 L416,322 L436,330" stroke-width="8" />
+      </g>
+
+      <g id="head-standing-front" transform="rotate(5 300 196)">
+        <g fill="none" stroke="#47524b" stroke-width="2.6" stroke-linecap="round">
+          <path d="M282,164 C271,144 258,142 248,154" />
+          <path d="M318,164 C329,144 342,142 352,154" />
+        </g>
+
+        <ellipse cx="300" cy="196" rx="48" ry="39" fill="url(#head3D)" stroke="#070908" stroke-width="2.5" />
+
+        <ellipse cx="276" cy="194" rx="25" ry="23" fill="url(#eyeBruise)" />
+        <ellipse cx="324" cy="194" rx="25" ry="23" fill="url(#eyeBruise)" />
+
+        <g clip-path="url(#clipLeftEye)">
+          <ellipse cx="276" cy="194" rx="18.5" ry="17" fill="url(#flyRedEye3D)" />
+          <path d="M261,191 L269,193 M263,200 L270,197 M290,191 L283,193"
+                stroke="#ff9e94" stroke-width="1.1" stroke-linecap="round" opacity="0.75" />
+          <ellipse cx="270" cy="197" rx="5.5" ry="3" transform="rotate(-18 270 197)" fill="#ffffff" opacity="0.65" />
+          <path d="M256,176 L296,176 L296,193 C286,190 266,190 256,193 Z" fill="url(#eyelid3D)" />
+          <path d="M256,193 C266,190 286,190 296,193" fill="none" stroke="#090b0a" stroke-width="1.8" />
+        </g>
+        <ellipse cx="276" cy="194" rx="18.5" ry="17" fill="none" stroke="#140303" stroke-width="2" />
+
+        <g clip-path="url(#clipRightEye)">
+          <ellipse cx="324" cy="194" rx="18.5" ry="17" fill="url(#flyRedEye3D)" />
+          <path d="M309,192 L317,194 M311,201 L318,198 M338,192 L331,194"
+                stroke="#ff9e94" stroke-width="1.1" stroke-linecap="round" opacity="0.75" />
+          <ellipse cx="318" cy="198" rx="5.5" ry="3" transform="rotate(-18 318 198)" fill="#ffffff" opacity="0.65" />
+          <path d="M304,176 L344,176 L344,195 C334,192 314,192 304,195 Z" fill="url(#eyelid3D)" />
+          <path d="M304,195 C314,192 334,192 344,195" fill="none" stroke="#090b0a" stroke-width="1.8" />
+        </g>
+        <ellipse cx="324" cy="194" rx="18.5" ry="17" fill="none" stroke="#140303" stroke-width="2" />
+
+        <path d="M295,224 C293,246 303,264 319,272 C327,276 335,272 333,265 C330,258 317,256 309,242 C305,234 305,226 305,222 Z"
+              fill="#2b181b" stroke="#0c0708" stroke-width="2" />
+        <ellipse cx="325" cy="268" rx="9" ry="5.5" transform="rotate(24 325 268)" fill="#59262e" stroke="#14080a" stroke-width="1.5" />
+      </g>
+    </g>
+  </g>
+
+  <!-- =========================================================
+       GÓC RENDER: mặt sau (id="mat-sau")
+       ========================================================= -->
+  <g id="mat-sau" data-view="mat-sau" aria-label="mặt sau" style="display: none;">
+    <ellipse cx="300" cy="458" rx="170" ry="28" fill="#030403" opacity="0.88" />
+    <ellipse cx="445" cy="454" rx="70" ry="15" fill="url(#crumbGlow)" />
+
+    <g transform="translate(445, 450)" opacity="0.72">
+      <path d="M-22,4 C-20,-5 -9,-8 2,-6 C13,-4 20,2 18,8 C14,13 -15,13 -22,4 Z" fill="#9c5a24" />
+      <path d="M-16,1 C-12,-4 -4,-4 5,-2" stroke="#d99754" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.7" />
+      <circle cx="-5" cy="3" r="1.8" fill="#5c2f0e" />
+      <circle cx="7" cy="5" r="1.5" fill="#5c2f0e" />
+    </g>
+
+    <g id="fly-standing-two-legs-back" filter="url(#dropShadow3D)">
+      <!-- Cánh phải nằm ở lớp mặt sau -->
+      <g id="wing-right-back">
+        <path d="M338,248 C416,202 508,216 526,262 C542,300 462,312 346,276 Z"
+              fill="url(#wing3D)" stroke="#a3b8b3" stroke-width="2" />
+        <path d="M346,254 C414,226 474,232 508,258" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.45" />
+        <path d="M350,265 C408,253 458,259 494,275" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.28" />
+      </g>
+
+      <g fill="none" stroke="url(#limb3D)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M276,346 L254,398 L264,452 L244,456" stroke-width="10.5" />
+        <path d="M324,346 L346,400 L336,452 L358,456" stroke-width="10.5" />
+      </g>
+
+      <g id="body-standing-back">
+        <ellipse cx="300" cy="296" rx="56" ry="66" fill="url(#backTorso3D)" stroke="#070908" stroke-width="2.5" />
+        <path d="M250,278 C280,288 320,288 350,278" fill="none" stroke="#070908" stroke-width="4.2" opacity="0.78" />
+        <path d="M247,304 C280,314 320,314 353,304" fill="none" stroke="#070908" stroke-width="4.2" opacity="0.78" />
+        <path d="M252,328 C282,337 318,337 348,328" fill="none" stroke="#070908" stroke-width="4.2" opacity="0.78" />
+        <path d="M300,236 L300,356" fill="none" stroke="#090c0a" stroke-width="3" opacity="0.45" />
+        <ellipse cx="322" cy="284" rx="13" ry="40" transform="rotate(10 322 284)" fill="url(#rimLight)" opacity="0.75" />
+      </g>
+
+      <g id="wing-left-back">
+        <path d="M262,248 C184,202 92,216 74,262 C58,300 138,312 254,276 Z"
+              fill="url(#wing3D)" stroke="#a3b8b3" stroke-width="2" />
+        <path d="M254,254 C186,226 126,232 92,258" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.45" />
+        <path d="M250,265 C192,253 142,259 106,275" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.28" />
+      </g>
+
+      <g id="head-standing-back" transform="rotate(-5 300 196)">
+        <g fill="none" stroke="#47524b" stroke-width="2.6" stroke-linecap="round">
+          <path d="M282,164 C271,144 258,142 248,154" />
+          <path d="M318,164 C329,144 342,142 352,154" />
+        </g>
+
+        <ellipse cx="262" cy="195" rx="11" ry="15" fill="url(#flyRedEye3D)" stroke="#140303" stroke-width="1.8" />
+        <ellipse cx="338" cy="195" rx="11" ry="15" fill="url(#flyRedEye3D)" stroke="#140303" stroke-width="1.8" />
+
+        <ellipse cx="300" cy="196" rx="46" ry="39" fill="url(#head3D)" stroke="#070908" stroke-width="2.5" />
+        <ellipse cx="316" cy="173" rx="20" ry="7.5" transform="rotate(8 316 173)" fill="url(#rimLight)" opacity="0.7" />
+      </g>
+    </g>
+  </g>
+</svg>
