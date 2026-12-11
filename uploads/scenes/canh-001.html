@@ -1823,6 +1823,17 @@
         return found;
       }
 
+      // Đưa cục phân và hiệu ứng va chạm lên trên các nhân vật để không bị che khuất.
+      try {
+        const worldLayer = getCachedEl("scene2World");
+        ["thrown-poop-projectile", "poop-impact-burst"].forEach((id) => {
+          const effect = getCachedEl(id);
+          if (worldLayer && effect && effect.parentNode === worldLayer) worldLayer.appendChild(effect);
+        });
+      } catch (err) {
+        // Bỏ qua nếu lớp hiệu ứng không tồn tại.
+      }
+
       function setAttr(idOrEl, name, val) {
         try {
           const el = typeof idOrEl === "string" ? getCachedEl(idOrEl) : idOrEl;
@@ -2084,8 +2095,8 @@
           // Đường cong vồng lên rõ ràng rồi hạ xuống đúng vùng mặt Chuột.
           const startX = 1337;
           const startY = 671;
-          const ctrlX = 1438;
-          const ctrlY = 420;
+          const ctrlX = 1428;
+          const ctrlY = 390;
           const endX = 1526;
           const endY = 546;
 
@@ -2101,6 +2112,7 @@
             const spinDeg = u * 540;
 
             setAttr("thrown-poop-projectile", "opacity", "1");
+            setAttr("thrown-poop-projectile", "visibility", "visible");
             setAttr(
               "thrown-poop-projectile",
               "transform",
@@ -2120,6 +2132,7 @@
             setAttr("poopSpeck3", "opacity", "0.65");
           } else {
             setAttr("thrown-poop-projectile", "opacity", "0");
+            setAttr("thrown-poop-projectile", "visibility", "hidden");
             setAttr("thrownPoopGroup", "opacity", "0");
           }
 
@@ -2197,8 +2210,8 @@
             const cosC = safeNum(Math.cos(runCycle), 0);
 
             // Giữ kích thước nhân vật ổn định hơn để tránh cảm giác Chuột co rút khi chạy.
-            const rawDepthScale = lerp(0.72, 0.56, quinticSmooth(runU));
-            const rawRatX = lerp(1495, 1390, quinticSmooth(runU));
+            const rawDepthScale = lerp(0.72, 0.60, quinticSmooth(runU));
+            const rawRatX = lerp(1495, 1308, quinticSmooth(runU));
             const clampedPose = clampRunnerToConcreteLedge(rawRatX, rawDepthScale);
             const depthScale = clampedPose.scale;
 
@@ -2236,16 +2249,17 @@
             setRotate("rat_rig_root", rootLean, 155, 355);
             setRotate("rat_rig_torso", torsoLean, 155, 355);
 
-            const thighLAngle = clampRange(-34 + sinC * 28, -64, -4);
-            const shinLAngle = clampRange(56 + Math.max(0, -cosC) * 26, 32, 84);
-            const footLAngle = clampRange(-14 - sinC * 10, -28, 4);
+            // Sải chân rõ hơn, gối co khi chân nhấc và hai chân luân phiên.
+            const thighLAngle = clampRange(-28 + sinC * 42, -72, 16);
+            const shinLAngle = clampRange(34 + Math.max(0, -cosC) * 48, 28, 88);
+            const footLAngle = clampRange(-8 - sinC * 18, -30, 18);
             setRotate("rat_rig_thigh_L", thighLAngle, 140, 348);
             setRotate("rat_rig_shin_L", shinLAngle, 116, 408);
             setRotate("rat_rig_foot_L", footLAngle, 132, 482);
 
-            const thighRAngle = clampRange(-34 - sinC * 28, -64, -4);
-            const shinRAngle = clampRange(56 + Math.max(0, cosC) * 26, 32, 84);
-            const footRAngle = clampRange(-14 + sinC * 10, -28, 4);
+            const thighRAngle = clampRange(-28 - sinC * 42, -72, 16);
+            const shinRAngle = clampRange(34 + Math.max(0, cosC) * 48, 28, 88);
+            const footRAngle = clampRange(-8 + sinC * 18, -30, 18);
             setRotate("rat_rig_thigh_R", thighRAngle, 170, 348);
             setRotate("rat_rig_shin_R", shinRAngle, 194, 408);
             setRotate("rat_rig_foot_R", footRAngle, 178, 482);
@@ -2408,9 +2422,10 @@
             setRotate("rat_rig_forearm_L", -28, 99, 232);
             setRotate("rat_rig_hand_L", 12, 105, 286);
 
-            setRotate("rat_rig_upper_arm_R", -12 - dragLift * 66, 179, 192);
-            setRotate("rat_rig_forearm_R", -18 - dragLift * 74, 211, 232);
-            setRotate("rat_rig_hand_R", 8 + dragLift * 22, 205, 286);
+            // Giữ tay phải ở tư thế cố định khi cầm thuốc, không còn nhấc/hạ theo chu kỳ.
+            setRotate("rat_rig_upper_arm_R", -48, 179, 192);
+            setRotate("rat_rig_forearm_R", -72, 211, 232);
+            setRotate("rat_rig_hand_R", 18, 205, 286);
 
             const emberOp = clamp01(0.62 + inhalePull * 0.38);
             const emberScale = safeNum(0.88 + inhalePull * 0.55, 1.0);
@@ -2612,8 +2627,8 @@
             cosR = safeNum(Math.cos(runCycle), 0);
 
             // Ruồi chạy thoát về phía trước, giữ khoảng cách rõ ràng với Chuột.
-            const rawFlyScale = lerp(0.60, 0.50, quinticSmooth(runU));
-            const rawFlyX = lerp(1340, 1300, quinticSmooth(runU));
+            const rawFlyScale = lerp(0.60, 0.52, quinticSmooth(runU));
+            const rawFlyX = lerp(1340, 1278, quinticSmooth(runU));
             const clampedFly = clampRunnerToConcreteLedge(rawFlyX, rawFlyScale);
 
             footX = clampedFly.x;
@@ -2953,8 +2968,8 @@
           const preChaseFy = lerp(642, 596, throwCamP * 0.65 + impactHoldP * 0.35);
 
           const chaseClamped = clampRunnerToConcreteLedge(
-            lerp(1340, 1300, quinticSmooth(chaseRunU)),
-            lerp(0.60, 0.50, quinticSmooth(chaseRunU))
+            lerp(1340, 1278, quinticSmooth(chaseRunU)),
+            lerp(0.60, 0.52, quinticSmooth(chaseRunU))
           );
           const runnerX = chaseClamped.x;
           const runnerY = chaseClamped.y - 74;
