@@ -1,0 +1,514 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 560" width="740" height="560">
+  <defs>
+    <!-- Metallic dark green/blue-black fly gradients matching the gritty comic style -->
+    <linearGradient id="flyThoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111a18"/>
+      <stop offset="50%" stop-color="#28423b"/>
+      <stop offset="100%" stop-color="#0d1412"/>
+    </linearGradient>
+    <linearGradient id="flyAbdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#142420"/>
+      <stop offset="30%" stop-color="#2b5448"/>
+      <stop offset="50%" stop-color="#3a7060"/>
+      <stop offset="70%" stop-color="#2b5448"/>
+      <stop offset="100%" stop-color="#142420"/>
+    </linearGradient>
+    <linearGradient id="flyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cce0db" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#6b807a" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="flyHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#16211e"/>
+      <stop offset="50%" stop-color="#2c423c"/>
+      <stop offset="100%" stop-color="#16211e"/>
+    </linearGradient>
+    <radialGradient id="flyEyeBag" cx="50%" cy="50%" r="50%">
+      <stop offset="35%" stop-color="#290838" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="compoundEyeRed" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="65%" stop-color="#a81414"/>
+      <stop offset="100%" stop-color="#4d0606"/>
+    </radialGradient>
+    <radialGradient id="compoundEyeBack" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#8a1010"/>
+      <stop offset="75%" stop-color="#4d0606"/>
+      <stop offset="100%" stop-color="#240202"/>
+    </radialGradient>
+
+    <!-- Compound eye hex/grid patterns -->
+    <pattern id="facetPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#2b0202" stroke-width="0.6" opacity="0.5"/>
+    </pattern>
+    <pattern id="facetPatternBack" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#220202" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+
+    <!-- ClipPaths for smooth eyelid & pupil masking (front view) -->
+    <clipPath id="clip-fly-eye-L">
+      <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)"/>
+    </clipPath>
+    <clipPath id="clip-fly-eye-R">
+      <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)"/>
+    </clipPath>
+    <clipPath id="clip-fly-mouth">
+      <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .rig-hidden { display: none; }
+    .rig-bone { stroke: #00e5ff; stroke-width: 1.5; fill: none; stroke-dasharray: 4 2; }
+    .rig-pivot { fill: #ff2a6d; stroke: #ffffff; stroke-width: 1.2; }
+    .rig-ctrl { fill: #ffd166; stroke: #111111; stroke-width: 1.3; }
+    .rig-label { font-family: monospace; font-size: 7px; fill: #ffffff; paint-order: stroke; stroke: #000000; stroke-width: 2.2px; pointer-events: none; }
+    .view-note { font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; fill: #16211e; letter-spacing: 0.5px; }
+  </style>
+
+  <!-- ==================== MAT TRUOC ==================== -->
+  <g id="mat-truoc" transform="translate(0, 0)">
+    <!-- LAYER 0: ENVIRONMENT / SHADOW -->
+    <g id="front-layer-shadow" data-rig-role="shadow">
+      <ellipse id="front-rig-pivot-shadow" cx="180" cy="486" rx="85" ry="14" fill="#000000" opacity="0.25"/>
+    </g>
+
+    <!-- LAYER 1: ROOT & BODY RIG -->
+    <g id="front-rig-root" data-rig-pivot="180,385">
+
+      <!-- 1.1 TRANSLUCENT FLY WINGS -->
+      <g id="front-rig-wing-L" data-rig-pivot="146,184">
+        <path d="M 146 184 C 78 165, 52 245, 92 315 C 118 355, 145 275, 148 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 145 190 Q 95 215 85 280 M 145 196 Q 108 245 102 308 M 130 205 L 118 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+      </g>
+
+      <g id="front-rig-wing-R" data-rig-pivot="214,184">
+        <path d="M 214 184 C 282 165, 308 245, 268 315 C 242 355, 215 275, 212 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 215 190 Q 265 215 275 280 M 215 196 Q 252 245 258 308 M 230 205 L 242 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+      </g>
+
+      <!-- 1.2 STANDING LEGS -->
+      <g id="front-rig-leg-L-hip" data-rig-pivot="163,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-leg-L-knee" data-rig-pivot="144,432">
+          <g id="front-rig-leg-L-ankle" data-rig-pivot="138,482">
+            <path d="M 138 482 L 115 486 M 134 483 L 122 489" stroke="#0d1211" stroke-width="6.5"/>
+            <path d="M 138 482 L 115 486" stroke="#2d4740" stroke-width="3"/>
+          </g>
+          <path d="M 144 432 L 138 482" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 144 432 L 138 482" stroke="#2d4740" stroke-width="3"/>
+          <path d="M 142 448 L 134 452 M 140 464 L 132 468" stroke="#0d1211" stroke-width="1.5"/>
+        </g>
+        <path d="M 163 382 L 144 432" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 163 382 L 144 432" stroke="#2d4740" stroke-width="3"/>
+        <ellipse cx="163" cy="384" rx="6.5" ry="9.5" transform="rotate(20 163 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="front-rig-leg-R-hip" data-rig-pivot="197,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-leg-R-knee" data-rig-pivot="216,432">
+          <g id="front-rig-leg-R-ankle" data-rig-pivot="222,482">
+            <path d="M 222 482 L 245 486 M 226 483 L 238 489" stroke="#0d1211" stroke-width="6.5"/>
+            <path d="M 222 482 L 245 486" stroke="#2d4740" stroke-width="3"/>
+          </g>
+          <path d="M 216 432 L 222 482" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 216 432 L 222 482" stroke="#2d4740" stroke-width="3"/>
+          <path d="M 218 448 L 226 452 M 220 464 L 228 468" stroke="#0d1211" stroke-width="1.5"/>
+        </g>
+        <path d="M 197 382 L 216 432" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 197 382 L 216 432" stroke="#2d4740" stroke-width="3"/>
+        <ellipse cx="197" cy="384" rx="6.5" ry="9.5" transform="rotate(-20 197 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- 1.3 ABDOMEN -->
+      <g id="front-rig-abdomen" data-rig-pivot="180,218">
+        <path d="M 148 214 C 122 258, 128 352, 180 404 C 232 352, 238 258, 212 214 Z" fill="url(#flyAbdomenGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+        <g id="front-rig-abdomen-ribs" data-rig-pivot="180,300">
+          <path d="M 140 245 Q 180 264 220 245" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+          <path d="M 135 280 Q 180 300 225 280" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+          <path d="M 140 315 Q 180 335 220 315" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+          <path d="M 152 350 Q 180 368 208 350" stroke="#0e1c18" stroke-width="2.5" fill="none"/>
+          <ellipse cx="180" cy="300" rx="18" ry="48" fill="#091210" opacity="0.32"/>
+        </g>
+        <path d="M 134 265 L 126 262 M 133 295 L 125 294 M 226 265 L 234 262 M 227 295 L 235 294" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+
+      <!-- 1.4 THORAX -->
+      <g id="front-rig-thorax" data-rig-pivot="180,192">
+        <path d="M 138 192 C 138 156, 222 156, 222 192 C 222 216, 198 224, 180 224 C 162 224, 138 216, 138 192 Z" fill="url(#flyThoraxGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 164 166 L 160 212 M 180 163 L 180 215 M 196 166 L 200 212" stroke="#0d1211" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+        <path d="M 145 170 L 138 160 M 215 170 L 222 160" stroke="#0d1211" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- 1.5 MIDDLE ARMS -->
+      <g id="front-rig-arm-mid-L-shoulder" data-rig-pivot="145,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-arm-mid-L-elbow" data-rig-pivot="110,264">
+          <g id="front-rig-arm-mid-L-claw" data-rig-pivot="152,302">
+            <path d="M 152 302 L 163 298 M 152 302 L 164 304 M 152 302 L 159 310" stroke="#0d1211" stroke-width="2"/>
+          </g>
+          <path d="M 110 264 L 152 302" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 110 264 L 152 302" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 145 216 L 110 264" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 145 216 L 110 264" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="145" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="front-rig-arm-mid-R-shoulder" data-rig-pivot="215,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-arm-mid-R-elbow" data-rig-pivot="250,264">
+          <g id="front-rig-arm-mid-R-claw" data-rig-pivot="208,302">
+            <path d="M 208 302 L 197 298 M 208 302 L 196 304 M 208 302 L 201 310" stroke="#0d1211" stroke-width="2"/>
+          </g>
+          <path d="M 250 264 L 208 302" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 250 264 L 208 302" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 215 216 L 250 264" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 215 216 L 250 264" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="215" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- 1.6 UPPER ARMS -->
+      <g id="front-rig-arm-up-L-shoulder" data-rig-pivot="144,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-arm-up-L-elbow" data-rig-pivot="102,196">
+          <g id="front-rig-arm-up-L-claw" data-rig-pivot="148,214">
+            <path d="M 148 214 L 158 209 M 148 214 L 160 215 M 148 214 L 155 221" stroke="#0d1211" stroke-width="2"/>
+          </g>
+          <path d="M 102 196 L 148 214" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 102 196 L 148 214" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 144 186 L 102 196" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 144 186 L 102 196" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="144" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="front-rig-arm-up-R-shoulder" data-rig-pivot="216,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="front-rig-arm-up-R-elbow" data-rig-pivot="258,196">
+          <g id="front-rig-arm-up-R-claw" data-rig-pivot="212,214">
+            <path d="M 212 214 L 202 209 M 212 214 L 200 215 M 212 214 L 205 221" stroke="#0d1211" stroke-width="2"/>
+          </g>
+          <path d="M 258 196 L 212 214" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 258 196 L 212 214" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 216 186 L 258 196" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 216 186 L 258 196" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="216" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- LAYER 2: NECK & HEAD RIG -->
+      <g id="front-rig-neck" data-rig-pivot="180,176">
+        <path d="M 164 166 L 164 180 Q 180 186 196 180 L 196 166 Z" fill="#111a18" stroke="#0d1211" stroke-width="2.5"/>
+
+        <g id="front-rig-head" data-rig-pivot="180,154">
+          <!-- 2.1 SHORT ARISTATE ANTENNAE -->
+          <g id="front-rig-antenna-L-base" data-rig-pivot="173,115">
+            <ellipse cx="171" cy="121" rx="2.5" ry="5" transform="rotate(15 171 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5"/>
+            <g id="front-rig-antenna-L-tip" data-rig-pivot="169,125">
+              <path d="M 169 125 Q 162 132 157 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <g id="front-rig-antenna-R-base" data-rig-pivot="187,115">
+            <ellipse cx="189" cy="121" rx="2.5" ry="5" transform="rotate(-15 189 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5"/>
+            <g id="front-rig-antenna-R-tip" data-rig-pivot="191,125">
+              <path d="M 191 125 Q 198 132 203 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- 2.2 SKULL & SUNKEN CHEEKS -->
+          <g id="front-rig-skull">
+            <path d="M 142 118 C 142 92, 218 92, 218 118 C 220 138, 206 148, 198 164 C 190 176, 170 176, 162 164 C 154 148, 140 138, 142 118 Z" fill="url(#flyHeadGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M 152 142 Q 162 150 160 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 208 142 Q 198 150 200 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- 2.3 HUGE COMPOUND EYES -->
+          <g id="front-rig-eye-L" data-rig-pivot="155,122">
+            <ellipse cx="155" cy="126" rx="20" ry="23" fill="url(#flyEyeBag)"/>
+            <g clip-path="url(#clip-fly-eye-L)">
+              <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#compoundEyeRed)"/>
+              <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#facetPattern)"/>
+              <path d="M 140 116 L 147 119 M 142 132 L 148 128 M 168 110 L 163 115" stroke="#ffcccc" stroke-width="1" opacity="0.65"/>
+              <g id="front-rig-pupil-L" data-rig-pivot="157,122">
+                <circle cx="157" cy="122" r="6.5" fill="#1a0202" opacity="0.88"/>
+                <circle cx="154" cy="119" r="1.8" fill="#ffffff" opacity="0.85"/>
+              </g>
+              <g id="front-rig-eyelid-up-L" data-rig-pivot="155,100">
+                <rect x="133" y="96" width="44" height="24" fill="#182622"/>
+                <path d="M 136 119 Q 155 122 174 118" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+              </g>
+              <g id="front-rig-eyelid-low-L" data-rig-pivot="155,144">
+                <rect x="133" y="138" width="44" height="12" fill="#1f302b"/>
+                <path d="M 136 139 Q 155 142 174 138" stroke="#0d1211" stroke-width="1.5" fill="none"/>
+              </g>
+            </g>
+            <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="none" stroke="#0d1211" stroke-width="2.5"/>
+            <path d="M 142 141 Q 155 148 168 141" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+          </g>
+
+          <g id="front-rig-eye-R" data-rig-pivot="205,123">
+            <ellipse cx="205" cy="126" rx="19" ry="22" fill="url(#flyEyeBag)"/>
+            <g clip-path="url(#clip-fly-eye-R)">
+              <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#compoundEyeRed)"/>
+              <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#facetPattern)"/>
+              <path d="M 192 118 L 198 121 M 218 130 L 211 127 M 208 107 L 205 114" stroke="#ffcccc" stroke-width="1" opacity="0.65"/>
+              <g id="front-rig-pupil-R" data-rig-pivot="202,125">
+                <circle cx="202" cy="125" r="2.6" fill="#1a0202" opacity="0.9"/>
+              </g>
+              <g id="front-rig-eyelid-up-R" data-rig-pivot="205,121">
+                <path d="M 186 120 Q 205 126 224 118 L 222 100 L 188 100 Z" fill="#182622" stroke="#0d1211" stroke-width="1.8"/>
+              </g>
+              <g id="front-rig-eyelid-low-R" data-rig-pivot="205,143">
+                <rect x="186" y="137" width="38" height="12" fill="#1f302b"/>
+                <path d="M 188 138 Q 205 142 222 138" stroke="#0d1211" stroke-width="1.5" fill="none"/>
+              </g>
+            </g>
+            <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="none" stroke="#0d1211" stroke-width="2.5"/>
+            <path d="M 192 141 Q 205 147 218 141" stroke="#0d1211" stroke-width="1.8" fill="none"/>
+          </g>
+
+          <!-- 2.4 FURROWED EYEBROWS -->
+          <g id="front-rig-brow-L" data-rig-pivot="156,102">
+            <path d="M 138 101 Q 156 109 172 99" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="front-rig-brow-R" data-rig-pivot="204,104">
+            <path d="M 188 101 Q 204 111 222 103" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <!-- 2.5 FLY MOUTH / PROBOSCIS & DROOL RIG -->
+          <g id="front-rig-mouth" data-rig-pivot="180,158">
+            <g clip-path="url(#clip-fly-mouth)">
+              <rect x="165" y="146" width="30" height="22" fill="#240608"/>
+              <g id="front-rig-proboscis" data-rig-pivot="180,156">
+                <path d="M 175 150 L 173 162 C 173 166, 187 166, 187 162 L 185 150 Z" fill="#8f2d3b" stroke="#0d1211" stroke-width="1.5"/>
+                <path d="M 180 155 L 180 165" stroke="#3d0c13" stroke-width="1.2"/>
+              </g>
+            </g>
+            <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" fill="none" stroke="#0d1211" stroke-width="2"/>
+            <g id="front-rig-jaw" data-rig-pivot="180,166">
+              <path d="M 173 169 Q 180 172 187 169" stroke="#0d1211" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <g id="front-rig-drool-R" data-rig-pivot="187,163">
+              <path d="M 188 162 C 190 172, 192 185, 190 196 C 189 200, 186 200, 186 195 C 186 185, 185 172, 184 164 Z" fill="#a8e6cf" opacity="0.88"/>
+              <circle cx="188" cy="206" r="2.5" fill="#a8e6cf" opacity="0.88"/>
+            </g>
+            <g id="front-rig-drool-L" data-rig-pivot="173,163">
+              <path d="M 172 163 C 171 170, 170 178, 171 183 C 172 185, 174 184, 174 181 C 174 175, 174 168, 175 164 Z" fill="#a8e6cf" opacity="0.88"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- LAYER 3: COMIC FX -->
+    <g id="front-rig-fx" data-rig-role="fx">
+      <g id="front-rig-fx-twitch-L" data-rig-pivot="125,105">
+        <path d="M 130 102 L 120 97 M 128 112 L 116 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="front-rig-fx-twitch-R" data-rig-pivot="235,105">
+        <path d="M 230 102 L 240 97 M 232 112 L 244 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="front-rig-fx-rumble-L" data-rig-pivot="118,305">
+        <path d="M 118 291 Q 112 298 118 305 Q 124 312 118 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+      </g>
+      <g id="front-rig-fx-rumble-R" data-rig-pivot="242,305">
+        <path d="M 242 291 Q 248 298 242 305 Q 236 312 242 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+      </g>
+    </g>
+
+    <!-- Ghi chu Mat truoc -->
+    <text x="180" y="532" text-anchor="middle" class="view-note">mat truoc</text>
+  </g>
+
+  <!-- ==================== MAT SAU ==================== -->
+  <g id="mat-sau" transform="translate(380, 0)">
+    <!-- LAYER 0: ENVIRONMENT / SHADOW -->
+    <g id="back-layer-shadow" data-rig-role="shadow">
+      <ellipse id="back-rig-pivot-shadow" cx="180" cy="486" rx="85" ry="14" fill="#000000" opacity="0.25"/>
+    </g>
+
+    <!-- LAYER 1: ROOT & BODY RIG (BACK VIEW) -->
+    <g id="back-rig-root" data-rig-pivot="180,385">
+
+      <!-- 1.1 STANDING LEGS -->
+      <g id="back-rig-leg-L-hip" data-rig-pivot="163,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-leg-L-knee" data-rig-pivot="144,432">
+          <g id="back-rig-leg-L-ankle" data-rig-pivot="138,482">
+            <path d="M 138 482 L 115 486 M 134 483 L 122 489" stroke="#0d1211" stroke-width="6.5"/>
+            <path d="M 138 482 L 115 486" stroke="#2d4740" stroke-width="3"/>
+          </g>
+          <path d="M 144 432 L 138 482" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 144 432 L 138 482" stroke="#2d4740" stroke-width="3"/>
+          <path d="M 142 448 L 134 452 M 140 464 L 132 468" stroke="#0d1211" stroke-width="1.5"/>
+        </g>
+        <path d="M 163 382 L 144 432" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 163 382 L 144 432" stroke="#2d4740" stroke-width="3"/>
+        <ellipse cx="163" cy="384" rx="6.5" ry="9.5" transform="rotate(20 163 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="back-rig-leg-R-hip" data-rig-pivot="197,382" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-leg-R-knee" data-rig-pivot="216,432">
+          <g id="back-rig-leg-R-ankle" data-rig-pivot="222,482">
+            <path d="M 222 482 L 245 486 M 226 483 L 238 489" stroke="#0d1211" stroke-width="6.5"/>
+            <path d="M 222 482 L 245 486" stroke="#2d4740" stroke-width="3"/>
+          </g>
+          <path d="M 216 432 L 222 482" stroke="#0d1211" stroke-width="6.5"/>
+          <path d="M 216 432 L 222 482" stroke="#2d4740" stroke-width="3"/>
+          <path d="M 218 448 L 226 452 M 220 464 L 228 468" stroke="#0d1211" stroke-width="1.5"/>
+        </g>
+        <path d="M 197 382 L 216 432" stroke="#0d1211" stroke-width="6.5"/>
+        <path d="M 197 382 L 216 432" stroke="#2d4740" stroke-width="3"/>
+        <ellipse cx="197" cy="384" rx="6.5" ry="9.5" transform="rotate(-20 197 384)" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- 1.2 MIDDLE ARMS -->
+      <g id="back-rig-arm-mid-L-shoulder" data-rig-pivot="145,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-arm-mid-L-elbow" data-rig-pivot="110,264">
+          <g id="back-rig-arm-mid-L-claw" data-rig-pivot="152,302">
+            <path d="M 146 297 L 154 295 M 147 301 L 155 301" stroke="#0d1211" stroke-width="1.8"/>
+          </g>
+          <path d="M 110 264 L 146 298" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 110 264 L 146 298" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 145 216 L 110 264" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 145 216 L 110 264" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="145" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="back-rig-arm-mid-R-shoulder" data-rig-pivot="215,216" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-arm-mid-R-elbow" data-rig-pivot="250,264">
+          <g id="back-rig-arm-mid-R-claw" data-rig-pivot="208,302">
+            <path d="M 214 297 L 206 295 M 213 301 L 205 301" stroke="#0d1211" stroke-width="1.8"/>
+          </g>
+          <path d="M 250 264 L 214 298" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 250 264 L 214 298" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 215 216 L 250 264" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 215 216 L 250 264" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="215" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- 1.3 UPPER ARMS -->
+      <g id="back-rig-arm-up-L-shoulder" data-rig-pivot="144,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-arm-up-L-elbow" data-rig-pivot="102,196">
+          <g id="back-rig-arm-up-L-claw" data-rig-pivot="148,214">
+            <path d="M 142 211 L 149 209 M 143 215 L 150 215" stroke="#0d1211" stroke-width="1.8"/>
+          </g>
+          <path d="M 102 196 L 142 212" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 102 196 L 142 212" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 144 186 L 102 196" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 144 186 L 102 196" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="144" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <g id="back-rig-arm-up-R-shoulder" data-rig-pivot="216,186" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <g id="back-rig-arm-up-R-elbow" data-rig-pivot="258,196">
+          <g id="back-rig-arm-up-R-claw" data-rig-pivot="212,214">
+            <path d="M 218 211 L 211 209 M 217 215 L 210 215" stroke="#0d1211" stroke-width="1.8"/>
+          </g>
+          <path d="M 258 196 L 218 212" stroke="#0d1211" stroke-width="5.5"/>
+          <path d="M 258 196 L 218 212" stroke="#2d4740" stroke-width="2.5"/>
+        </g>
+        <path d="M 216 186 L 258 196" stroke="#0d1211" stroke-width="5.5"/>
+        <path d="M 216 186 L 258 196" stroke="#2d4740" stroke-width="2.5"/>
+        <circle cx="216" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2"/>
+      </g>
+
+      <!-- 1.4 ABDOMEN (BACK) -->
+      <g id="back-rig-abdomen" data-rig-pivot="180,218">
+        <path d="M 148 214 C 122 258, 128 352, 180 404 C 232 352, 238 258, 212 214 Z" fill="url(#flyAbdomenGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+        <g id="back-rig-abdomen-ribs" data-rig-pivot="180,300">
+          <path d="M 141 246 Q 180 262 219 246" stroke="#0d1211" stroke-width="2.6" fill="none"/>
+          <path d="M 136 281 Q 180 298 224 281" stroke="#0d1211" stroke-width="2.6" fill="none"/>
+          <path d="M 141 316 Q 180 333 219 316" stroke="#0d1211" stroke-width="2.6" fill="none"/>
+          <path d="M 153 351 Q 180 366 207 351" stroke="#0d1211" stroke-width="2.6" fill="none"/>
+          <path d="M 180 222 L 180 392" stroke="#4f8f7c" stroke-width="1.5" opacity="0.35" stroke-linecap="round"/>
+          <ellipse cx="180" cy="302" rx="14" ry="44" fill="#091210" opacity="0.28"/>
+        </g>
+        <path d="M 134 265 L 126 262 M 133 295 L 125 294 M 226 265 L 234 262 M 227 295 L 235 294" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M 164 252 L 160 245 M 196 252 L 200 245 M 162 288 L 157 281 M 198 288 L 203 281" stroke="#0d1211" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- 1.5 THORAX (BACK) -->
+      <g id="back-rig-thorax" data-rig-pivot="180,192">
+        <path d="M 138 192 C 138 156, 222 156, 222 192 C 222 216, 198 224, 180 224 C 162 224, 138 216, 138 192 Z" fill="url(#flyThoraxGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M 144 190 Q 180 198 216 190" stroke="#0d1211" stroke-width="2" fill="none" opacity="0.7"/>
+        <path d="M 164 166 L 160 212 M 180 163 L 180 215 M 196 166 L 200 212" stroke="#0d1211" stroke-width="2.5" opacity="0.55" stroke-linecap="round"/>
+        <path d="M 145 170 L 138 160 M 215 170 L 222 160 M 168 176 L 164 167 M 192 176 L 196 167" stroke="#0d1211" stroke-width="2" stroke-linecap="round"/>
+      </g>
+
+      <!-- 1.6 TRANSLUCENT FLY WINGS -->
+      <g id="back-rig-wing-L" data-rig-pivot="146,184">
+        <path d="M 146 184 C 78 165, 52 245, 92 315 C 118 355, 145 275, 148 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 145 190 Q 95 215 85 280 M 145 196 Q 108 245 102 308 M 130 205 L 118 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+      </g>
+
+      <g id="back-rig-wing-R" data-rig-pivot="214,184">
+        <path d="M 214 184 C 282 165, 308 245, 268 315 C 242 355, 215 275, 212 205 Z" fill="url(#flyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 215 190 Q 265 215 275 280 M 215 196 Q 252 245 258 308 M 230 205 L 242 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7"/>
+      </g>
+
+      <!-- LAYER 2: NECK & HEAD RIG (BACK VIEW) -->
+      <g id="back-rig-neck" data-rig-pivot="180,176">
+        <path d="M 164 166 L 164 180 Q 180 186 196 180 L 196 166 Z" fill="#111a18" stroke="#0d1211" stroke-width="2.5"/>
+
+        <g id="back-rig-head" data-rig-pivot="180,154">
+          <g id="back-rig-skull">
+            <path d="M 142 118 C 142 92, 218 92, 218 118 C 220 138, 206 148, 198 164 C 190 176, 170 176, 162 164 C 154 148, 140 138, 142 118 Z" fill="url(#flyHeadGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="180" cy="108" r="2" fill="#0d1211" opacity="0.75"/>
+            <circle cx="176" cy="112" r="1.5" fill="#0d1211" opacity="0.75"/>
+            <circle cx="184" cy="112" r="1.5" fill="#0d1211" opacity="0.75"/>
+            <path d="M 156 104 L 150 96 M 204 104 L 210 96 M 172 100 L 169 92 M 188 100 L 191 92" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M 180 116 L 180 166" stroke="#0d1211" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+            <path d="M 158 148 Q 180 156 202 148" stroke="#0b1210" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M 165 162 Q 180 168 195 162" stroke="#0b1210" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+
+          <g id="back-rig-eye-L" data-rig-pivot="155,122">
+            <path d="M 144 105 C 136 112, 136 134, 145 141 C 149 135, 149 112, 144 105 Z" fill="url(#compoundEyeBack)" stroke="#0d1211" stroke-width="2.4"/>
+            <path d="M 144 105 C 136 112, 136 134, 145 141 C 149 135, 149 112, 144 105 Z" fill="url(#facetPatternBack)"/>
+          </g>
+
+          <g id="back-rig-eye-R" data-rig-pivot="205,123">
+            <path d="M 216 106 C 224 113, 224 134, 215 141 C 211 135, 211 113, 216 106 Z" fill="url(#compoundEyeBack)" stroke="#0d1211" stroke-width="2.4"/>
+            <path d="M 216 106 C 224 113, 224 134, 215 141 C 211 135, 211 113, 216 106 Z" fill="url(#facetPatternBack)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- LAYER 3: COMIC FX -->
+    <g id="back-rig-fx" data-rig-role="fx">
+      <g id="back-rig-fx-twitch-L" data-rig-pivot="125,105">
+        <path d="M 130 102 L 120 97 M 128 112 L 116 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="back-rig-fx-twitch-R" data-rig-pivot="235,105">
+        <path d="M 230 102 L 240 97 M 232 112 L 244 112" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+      </g>
+      <g id="back-rig-fx-rumble-L" data-rig-pivot="118,305">
+        <path d="M 118 291 Q 112 298 118 305 Q 124 312 118 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+      </g>
+      <g id="back-rig-fx-rumble-R" data-rig-pivot="242,305">
+        <path d="M 242 291 Q 248 298 242 305 Q 236 312 242 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75"/>
+      </g>
+    </g>
+
+    <!-- Ghi chu Mat sau -->
+    <text x="180" y="532" text-anchor="middle" class="view-note">mat sau</text>
+  </g>
+
+  <!-- ==================== LAYER 4: SKELETAL RIG OVERLAY ==================== -->
+  <g id="rig-overlay" class="rig-hidden" pointer-events="none">
+    <g transform="translate(0, 0)">
+      <line class="rig-bone" x1="180" y1="385" x2="180" y2="122"/>
+      <circle class="rig-pivot" cx="180" cy="385" r="4"/>
+      <circle class="rig-pivot" cx="180" cy="192" r="3.5"/>
+      <text class="rig-label" x="186" y="388">front.root</text>
+    </g>
+    <g transform="translate(380, 0)">
+      <line class="rig-bone" x1="180" y1="385" x2="180" y2="122"/>
+      <circle class="rig-pivot" cx="180" cy="385" r="4"/>
+      <circle class="rig-pivot" cx="180" cy="192" r="3.5"/>
+      <text class="rig-label" x="186" y="388">back.root</text>
+    </g>
+  </g>
+</svg>
