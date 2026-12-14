@@ -26,11 +26,6 @@
       <stop offset="35%" stop-color="#290838" stop-opacity="0.82"/>
       <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="mosqEyeBack" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#8a2633"/>
-      <stop offset="75%" stop-color="#47151c"/>
-      <stop offset="100%" stop-color="#1c080b"/>
-    </radialGradient>
 
     <!-- ClipPaths for smooth eyelid & pupil masking (front view) -->
     <clipPath id="clip-mosq-eye-L">
@@ -83,7 +78,6 @@
           </g>
           <path d="M 143 434 L 139 482" stroke="#110f12" stroke-width="5.2"/>
           <path d="M 143 434 L 139 482" stroke="#453c47" stroke-width="2.2"/>
-          <path d="M 141 456 L 140 462" stroke="#b8b0ba" stroke-width="2.5"/>
         </g>
         <path d="M 165 384 L 143 434" stroke="#110f12" stroke-width="5.2"/>
         <path d="M 165 384 L 143 434" stroke="#453c47" stroke-width="2.2"/>
@@ -98,7 +92,6 @@
           </g>
           <path d="M 217 434 L 221 482" stroke="#110f12" stroke-width="5.2"/>
           <path d="M 217 434 L 221 482" stroke="#453c47" stroke-width="2.2"/>
-          <path d="M 219 456 L 220 462" stroke="#b8b0ba" stroke-width="2.5"/>
         </g>
         <path d="M 195 384 L 217 434" stroke="#110f12" stroke-width="5.2"/>
         <path d="M 195 384 L 217 434" stroke="#453c47" stroke-width="2.2"/>
@@ -329,7 +322,6 @@
           </g>
           <path d="M 143 434 L 139 482" stroke="#110f12" stroke-width="5.2"/>
           <path d="M 143 434 L 139 482" stroke="#453c47" stroke-width="2.2"/>
-          <path d="M 141 456 L 140 462" stroke="#b8b0ba" stroke-width="2.5"/>
         </g>
         <path d="M 165 384 L 143 434" stroke="#110f12" stroke-width="5.2"/>
         <path d="M 165 384 L 143 434" stroke="#453c47" stroke-width="2.2"/>
@@ -344,7 +336,6 @@
           </g>
           <path d="M 217 434 L 221 482" stroke="#110f12" stroke-width="5.2"/>
           <path d="M 217 434 L 221 482" stroke="#453c47" stroke-width="2.2"/>
-          <path d="M 219 456 L 220 462" stroke="#b8b0ba" stroke-width="2.5"/>
         </g>
         <path d="M 195 384 L 217 434" stroke="#110f12" stroke-width="5.2"/>
         <path d="M 195 384 L 217 434" stroke="#453c47" stroke-width="2.2"/>
@@ -470,11 +461,12 @@
             <path d="M 164 158 Q 180 165 196 158" stroke="#120f14" stroke-width="2" fill="none" stroke-linecap="round"/>
           </g>
 
+          <!-- OUTER EDGE OF COMPOUND EYES FROM BEHIND (WHITE) -->
           <g id="back-rig-eye-L" data-rig-pivot="158,120">
-            <path d="M 147 109 C 141 114, 141 126, 148 131 C 151 126, 151 114, 147 109 Z" fill="url(#mosqEyeBack)" stroke="#110f12" stroke-width="2"/>
+            <path d="M 147 109 C 141 114, 141 126, 148 131 C 151 126, 151 114, 147 109 Z" fill="#ffffff" stroke="#110f12" stroke-width="2"/>
           </g>
           <g id="back-rig-eye-R" data-rig-pivot="202,121">
-            <path d="M 213 110 C 219 115, 219 127, 212 132 C 209 127, 209 115, 213 110 Z" fill="url(#mosqEyeBack)" stroke="#110f12" stroke-width="2"/>
+            <path d="M 213 110 C 219 115, 219 127, 212 132 C 209 127, 209 115, 213 110 Z" fill="#ffffff" stroke="#110f12" stroke-width="2"/>
           </g>
         </g>
       </g>
