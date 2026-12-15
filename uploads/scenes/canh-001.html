@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phố Đêm 90° → Đường Cống Ngầm Màu Lục Chi Tiết</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #030806;
+      color: #ecfdf5;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+    .viewport-shell {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #000000;
+      border: 1px solid #16362b;
+      box-shadow: 0 28px 76px rgba(0, 0, 0, 0.92), 0 0 44px rgba(16, 185, 129, 0.1);
+      position: relative;
+    }
+    .hud-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #0b1915 0%, #07110e 100%);
+      border: 1px solid #183b30;
+    }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+    .hud-btn:active {
+      transform: scale(0.97);
+    }
+    .hud-btn-primary {
+      background-color: #10b981;
+      color: #03150e;
+    }
+    .hud-btn-primary:hover {
+      background-color: #34d399;
+    }
+    .hud-btn-secondary {
+      background-color: #122a23;
+      color: #d1fae5;
+      border-color: #214c3f;
+    }
+    .hud-btn-secondary:hover {
+      background-color: #1a3b31;
+    }
+    .hud-scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+      min-width: 210px;
+    }
+    .hud-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #a7f3d0;
+      white-space: nowrap;
+      min-width: 88px;
+    }
+    input[type="range"].hud-range {
+      width: 100%;
+      height: 6px;
+      accent-color: #10b981;
+      cursor: pointer;
+      background: #122a23;
+      border-radius: 999px;
+    }
+    .hud-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background-color: #0d221c;
+      border: 1px solid #1e473a;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .hud-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- 16:9 (1280x720) Vector Animation Canvas -->
+  <main class="viewport-shell">
+    <svg
+      id="rich-sewer-stage"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1280 720"
+      width="100%"
+      height="100%"
+      style="display:block;width:100%;height:100%;user-select:none;"
+    >
+      <defs>
+        <!-- ==================== PHASE 1: 90° NIGHT STREET DEFS ==================== -->
+        <linearGradient id="streetAsphaltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1e2636" />
+          <stop offset="50%" stop-color="#252f42" />
+          <stop offset="100%" stop-color="#19202e" />
+        </linearGradient>
+
+        <linearGradient id="streetSidewalkGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#374257" />
+          <stop offset="100%" stop-color="#293244" />
+        </linearGradient>
+
+        <linearGradient id="streetCurbGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="100%" stop-color="#334155" />
+        </linearGradient>
+
+        <linearGradient id="streetRoofA" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#273145" />
+          <stop offset="100%" stop-color="#171e2b" />
+        </linearGradient>
+
+        <linearGradient id="streetRoofB" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#212a3d" />
+          <stop offset="100%" stop-color="#141b27" />
+        </linearGradient>
+
+        <linearGradient id="streetRoofC" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c374d" />
+          <stop offset="100%" stop-color="#1a2232" />
+        </linearGradient>
+
+        <radialGradient id="lampHaloWarm" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fde047" stop-opacity="0.38" />
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="lampHaloCool" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.32" />
+          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="headlightConeRight" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72" />
+          <stop offset="55%" stop-color="#fde047" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+
+        <linearGradient id="headlightConeLeft" x1="100%" y1="50%" x2="0%" y2="50%">
+          <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.72" />
+          <stop offset="55%" stop-color="#fde047" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+
+        <radialGradient id="drainRimGrad" cx="42%" cy="38%" r="62%">
+          <stop offset="0%" stop-color="#64748b" />
+          <stop offset="68%" stop-color="#3d495e" />
+          <stop offset="90%" stop-color="#222b3a" />
+          <stop offset="100%" stop-color="#0f1520" />
+        </radialGradient>
+
+        <radialGradient id="manholeCoverGrad" cx="38%" cy="34%" r="66%">
+          <stop offset="0%" stop-color="#a5b4c8" />
+          <stop offset="52%" stop-color="#60708b" />
+          <stop offset="88%" stop-color="#384459" />
+          <stop offset="100%" stop-color="#1e293b" />
+        </radialGradient>
+
+        <pattern id="asphaltGrainPat" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="4" cy="5" r="0.9" fill="#475569" opacity="0.34" />
+          <circle cx="15" cy="12" r="0.8" fill="#0f172a" opacity="0.36" />
+          <circle cx="10" cy="19" r="0.9" fill="#64748b" opacity="0.22" />
+          <circle cx="20" cy="6" r="0.7" fill="#0f172a" opacity="0.3" />
+        </pattern>
+
+        <pattern id="sidewalkPaverPat" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="none" stroke="#1e293b" stroke-width="1.2" opacity="0.55" />
+          <line x1="0" y1="20" x2="40" y2="20" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          <line x1="20" y1="0" x2="20" y2="20" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          <line x1="10" y1="20" x2="10" y2="40" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+          <line x1="30" y1="20" x2="30" y2="40" stroke="#1e293b" stroke-width="1" opacity="0.4" />
+        </pattern>
+
+        <pattern id="roofSolarPat" width="13" height="17" patternUnits="userSpaceOnUse">
+          <rect width="13" height="17" fill="none" stroke="#60a5fa" stroke-width="0.7" opacity="0.55" />
+        </pattern>
+
+        <!-- ==================== PHASE 3: RICH EMERALD SEWER DEFS ==================== -->
+        <radialGradient id="emeraldVaultShellGrad" cx="50%" cy="34%" r="68%">
+          <stop offset="0%" stop-color="#020c09" />
+          <stop offset="26%" stop-color="#062118" />
+          <stop offset="54%" stop-color="#0c3c2d" />
+          <stop offset="80%" stop-color="#165440" />
+          <stop offset="100%" stop-color="#081e17" />
+        </radialGradient>
+
+        <pattern id="emeraldBrickBond" width="60" height="28" patternUnits="userSpaceOnUse">
+          <rect width="60" height="28" fill="none" stroke="#051711" stroke-width="1.15" opacity="0.64" />
+          <line x1="30" y1="0" x2="30" y2="14" stroke="#051711" stroke-width="1.05" opacity="0.56" />
+          <line x1="15" y1="14" x2="15" y2="28" stroke="#051711" stroke-width="1.05" opacity="0.56" />
+          <line x1="45" y1="14" x2="45" y2="28" stroke="#051711" stroke-width="1.05" opacity="0.56" />
+          <rect x="3" y="3" width="22" height="8" rx="1" fill="#10b981" opacity="0.045" />
+          <rect x="33" y="17" width="22" height="8" rx="1" fill="#04120d" opacity="0.22" />
+        </pattern>
+
+        <linearGradient id="sewerConcreteLedgeGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#374a42" />
+          <stop offset="36%" stop-color="#253730" />
+          <stop offset="70%" stop-color="#13231d" />
+          <stop offset="100%" stop-color="#020b08" />
+        </linearGradient>
+
+        <linearGradient id="sewerStreamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+          <stop offset="0%" stop-color="#093427" />
+          <stop offset="28%" stop-color="#125843" />
+          <stop offset="58%" stop-color="#0b3c2e" />
+          <stop offset="84%" stop-color="#051d16" />
+          <stop offset="100%" stop-color="#010906" />
+        </linearGradient>
+
+        <radialGradient id="shaftCeilingGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ecfdf5" stop-opacity="0.98" />
+          <stop offset="38%" stop-color="#a7f3d0" stop-opacity="0.78" />
+          <stop offset="74%" stop-color="#34d399" stop-opacity="0.38" />
+          <stop offset="100%" stop-color="#064e3b" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="shaftLightBeamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.58" />
+          <stop offset="32%" stop-color="#6ee7b7" stop-opacity="0.30" />
+          <stop offset="68%" stop-color="#10b981" stop-opacity="0.13" />
+          <stop offset="100%" stop-color="#064e3b" stop-opacity="0" />
+        </linearGradient>
+
+        <radialGradient id="floorLightPoolGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.56" />
+          <stop offset="44%" stop-color="#34d399" stop-opacity="0.27" />
+          <stop offset="78%" stop-color="#059669" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#022c22" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="emeraldMossGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#15803d" stop-opacity="0.62" />
+          <stop offset="65%" stop-color="#065f46" stop-opacity="0.36" />
+          <stop offset="100%" stop-color="#022c22" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="vanishingPointHaze" cx="50%" cy="41%" r="55%">
+          <stop offset="0%" stop-color="#010906" stop-opacity="0.98" />
+          <stop offset="22%" stop-color="#041913" stop-opacity="0.76" />
+          <stop offset="54%" stop-color="#07271d" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#07271d" stop-opacity="0" />
+        </radialGradient>
+
+        <filter id="beamBlurFilter" x="-22%" y="-22%" width="144%" height="144%">
+          <feGaussianBlur stdDeviation="8.5" />
+        </filter>
+        <filter id="poolBlurFilter" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="5.5" />
+        </filter>
+        <filter id="dropletGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="1.6" />
+        </filter>
+      </defs>
+
+      <!-- =========================================================================
+           PHASE 1: 90° TOP-DOWN NIGHT CITY STREET (0.0s -> 6.2s)
+           Zooms straight into the frameless pitch-black drain opening at (632, 464)
+           ========================================================================= -->
+      <g id="phase-1-street">
+        <g id="street-road-layer">
+          <rect x="0" y="0" width="1280" height="720" fill="url(#streetAsphaltGrad)" />
+          <rect x="0" y="0" width="1280" height="720" fill="url(#asphaltGrainPat)" />
+
+          <rect x="0" y="314" width="1280" height="14" fill="#131926" opacity="0.48" />
+          <rect x="0" y="354" width="1280" height="14" fill="#131926" opacity="0.48" />
+          <rect x="0" y="424" width="1280" height="14" fill="#131926" opacity="0.48" />
+          <rect x="0" y="464" width="1280" height="14" fill="#131926" opacity="0.48" />
+
+          <polygon points="340,312 396,310 400,334 336,336" fill="#1a2130" stroke="#334155" stroke-width="1" opacity="0.72" />
+          <polygon points="815,346 878,344 882,368 812,370" fill="#1a2130" stroke="#334155" stroke-width="1" opacity="0.68" />
+          <polygon points="945,442 1008,440 1012,464 942,466" fill="#1a2130" stroke="#334155" stroke-width="1" opacity="0.72" />
+
+          <polyline points="160,304 188,312 206,308 232,318" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+          <polyline points="515,378 542,372 568,382 595,376" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+          <polyline points="742,416 770,423 796,418 824,428" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round" opacity="0.75" />
+          <polyline points="1080,485 1108,478 1134,488 1162,482" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+
+          <line x1="0" y1="288" x2="1280" y2="288" stroke="#e2e8f0" stroke-width="3" opacity="0.72" />
+          <line x1="0" y1="504" x2="1280" y2="504" stroke="#e2e8f0" stroke-width="3" opacity="0.72" />
+          <line x1="0" y1="396" x2="1280" y2="396" stroke="#f5a623" stroke-width="6.5" stroke-dasharray="44 26" />
+
+          <rect x="0" y="168" width="1280" height="108" fill="url(#streetSidewalkGrad)" />
+          <rect x="0" y="168" width="1280" height="108" fill="url(#sidewalkPaverPat)" />
+          <rect x="0" y="250" width="1280" height="7" fill="#eab308" opacity="0.52" />
+          <line x1="0" y1="253.5" x2="1280" y2="253.5" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.55" />
+          <rect x="0" y="274" width="1280" height="9" fill="url(#streetCurbGrad)" stroke="#0f172a" stroke-width="1.3" />
+
+          <rect x="0" y="524" width="1280" height="196" fill="url(#streetSidewalkGrad)" />
+          <rect x="0" y="524" width="1280" height="196" fill="url(#sidewalkPaverPat)" />
+          <rect x="0" y="544" width="1280" height="7" fill="#eab308" opacity="0.52" />
+          <line x1="0" y1="547.5" x2="1280" y2="547.5" stroke="#fef08a" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.55" />
+          <rect x="0" y="516" width="1280" height="9" fill="url(#streetCurbGrad)" stroke="#0f172a" stroke-width="1.3" />
+        </g>
+
+        <g id="street-rooftops-layer">
+          <g>
+            <rect x="0" y="0" width="250" height="168" fill="url(#streetRoofA)" stroke="#0f172a" stroke-width="2" />
+            <rect x="8" y="8" width="234" height="152" fill="none" stroke="#475569" stroke-width="1.5" />
+            <rect x="18" y="18" width="96" height="52" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="44" cy="44" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="1.3" />
+            <circle cx="86" cy="44" r="15" fill="#1e293b" stroke="#0f172a" stroke-width="1.3" />
+            <line x1="31" y1="44" x2="57" y2="44" stroke="#94a3b8" stroke-width="1.4" />
+            <line x1="44" y1="31" x2="44" y2="57" stroke="#94a3b8" stroke-width="1.4" />
+            <line x1="73" y1="44" x2="99" y2="44" stroke="#94a3b8" stroke-width="1.4" />
+            <line x1="86" y1="31" x2="86" y2="57" stroke="#94a3b8" stroke-width="1.4" />
+            <circle cx="152" cy="38" r="16" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="194" cy="38" r="16" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <polyline points="152,54 152,76 222,76 222,146" fill="none" stroke="#94a3b8" stroke-width="3.2" />
+            <rect x="20" y="88" width="124" height="54" rx="2" fill="#fef08a" fill-opacity="0.3" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="61" y1="88" x2="61" y2="142" stroke="#1e293b" stroke-width="2" />
+            <line x1="102" y1="88" x2="102" y2="142" stroke="#1e293b" stroke-width="2" />
+            <line x1="20" y1="115" x2="144" y2="115" stroke="#1e293b" stroke-width="2" />
+          </g>
+
+          <g>
+            <rect x="250" y="0" width="270" height="168" fill="url(#streetRoofB)" stroke="#0f172a" stroke-width="2" />
+            <rect x="258" y="8" width="254" height="152" fill="none" stroke="#475569" stroke-width="1.5" />
+            <circle cx="342" cy="84" r="52" fill="#293548" stroke="#64748b" stroke-width="2" />
+            <circle cx="342" cy="84" r="42" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="10 6" />
+            <path d="M 328 68 L 328 100 M 356 68 L 356 100 M 328 84 L 356 84" stroke="#f8fafc" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="415" y="20" width="88" height="54" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="415" y="90" width="88" height="54" rx="2" fill="#fde047" fill-opacity="0.26" stroke="#0f172a" stroke-width="1.5" />
+          </g>
+
+          <g>
+            <rect x="520" y="0" width="270" height="168" fill="url(#streetRoofC)" stroke="#0f172a" stroke-width="2" />
+            <g fill="#1d4ed8" stroke="#0f172a" stroke-width="1.3">
+              <rect x="542" y="18" width="52" height="34" rx="2" />
+              <rect x="600" y="18" width="52" height="34" rx="2" />
+              <rect x="658" y="18" width="52" height="34" rx="2" />
+              <rect x="716" y="18" width="52" height="34" rx="2" />
+              <rect x="542" y="58" width="52" height="34" rx="2" />
+              <rect x="600" y="58" width="52" height="34" rx="2" />
+              <rect x="658" y="58" width="52" height="34" rx="2" />
+              <rect x="716" y="58" width="52" height="34" rx="2" />
+            </g>
+            <g fill="url(#roofSolarPat)" pointer-events="none">
+              <rect x="542" y="18" width="52" height="34" />
+              <rect x="600" y="18" width="52" height="34" />
+              <rect x="658" y="18" width="52" height="34" />
+              <rect x="716" y="18" width="52" height="34" />
+              <rect x="542" y="58" width="52" height="34" />
+              <rect x="600" y="58" width="52" height="34" />
+              <rect x="658" y="58" width="52" height="34" />
+              <rect x="716" y="58" width="52" height="34" />
+            </g>
+            <rect x="548" y="108" width="96" height="42" rx="2" fill="#bae6fd" fill-opacity="0.32" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="664" y="108" width="96" height="42" rx="2" fill="#fef08a" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.5" />
+          </g>
+
+          <g>
+            <rect x="790" y="0" width="245" height="168" fill="url(#streetRoofB)" stroke="#0f172a" stroke-width="2" />
+            <rect x="812" y="20" width="200" height="128" rx="3" fill="#273247" stroke="#475569" stroke-width="1.5" />
+            <rect x="832" y="36" width="160" height="36" rx="2" fill="#7dd3fc" fill-opacity="0.3" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="832" y="92" width="160" height="36" rx="2" fill="#fde68a" fill-opacity="0.3" stroke="#0f172a" stroke-width="1.4" />
+          </g>
+
+          <g>
+            <rect x="1035" y="0" width="245" height="168" fill="url(#streetRoofA)" stroke="#0f172a" stroke-width="2" />
+            <rect x="1056" y="18" width="94" height="52" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="1164" y="18" width="94" height="52" rx="2" fill="#fef08a" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="1104" cy="114" r="22" fill="#3b4963" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="1150" y="90" width="108" height="54" rx="2" fill="#2c374c" stroke="#0f172a" stroke-width="1.5" />
+          </g>
+
+          <g>
+            <rect x="0" y="632" width="320" height="88" fill="url(#streetRoofA)" stroke="#0f172a" stroke-width="2" />
+            <rect x="20" y="646" width="128" height="56" rx="2" fill="#fef08a" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="168" y="646" width="130" height="56" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+
+            <rect x="320" y="632" width="320" height="88" fill="url(#streetRoofB)" stroke="#0f172a" stroke-width="2" />
+            <circle cx="382" cy="676" r="20" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="434" cy="676" r="20" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="476" y="648" width="144" height="54" rx="2" fill="#bae6fd" fill-opacity="0.26" stroke="#0f172a" stroke-width="1.5" />
+
+            <rect x="640" y="632" width="320" height="88" fill="url(#streetRoofC)" stroke="#0f172a" stroke-width="2" />
+            <rect x="664" y="648" width="128" height="54" rx="2" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="664" y="648" width="128" height="54" fill="url(#roofSolarPat)" />
+            <rect x="810" y="648" width="130" height="54" rx="2" fill="#fef08a" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.4" />
+
+            <rect x="960" y="632" width="320" height="88" fill="url(#streetRoofB)" stroke="#0f172a" stroke-width="2" />
+            <rect x="984" y="648" width="128" height="54" rx="2" fill="#334155" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="1130" y="648" width="128" height="54" rx="2" fill="#7dd3fc" fill-opacity="0.28" stroke="#0f172a" stroke-width="1.5" />
+          </g>
+
+          <g>
+            <g transform="translate(115, 220)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+            <g transform="translate(465, 220)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+            <g transform="translate(880, 220)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+            <g transform="translate(1180, 220)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+            <g transform="translate(210, 580)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+            <g transform="translate(960, 580)">
+              <rect x="-16" y="-16" width="32" height="32" rx="4" fill="#453224" stroke="#0f172a" stroke-width="1.4" />
+              <circle cx="0" cy="0" r="24" fill="#163829" stroke="#0b1f17" stroke-width="1.5" />
+              <circle cx="-4" cy="-3" r="17" fill="#22543d" />
+            </g>
+
+            <g transform="translate(345, 194)">
+              <rect x="3" y="4" width="84" height="32" rx="4" fill="#0f172a" opacity="0.55" />
+              <rect x="0" y="0" width="84" height="32" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+              <rect x="4" y="4" width="76" height="24" rx="2" fill="#7dd3fc" opacity="0.34" />
+              <line x1="21" y1="0" x2="21" y2="32" stroke="#1e293b" stroke-width="1.5" />
+              <line x1="42" y1="0" x2="42" y2="32" stroke="#1e293b" stroke-width="1.5" />
+              <line x1="63" y1="0" x2="63" y2="32" stroke="#1e293b" stroke-width="1.5" />
+            </g>
+          </g>
+        </g>
+
+        <g id="street-lamps-layer">
+          <circle cx="275" cy="396" r="165" fill="url(#lampHaloWarm)" />
+          <circle cx="658" cy="396" r="185" fill="url(#lampHaloWarm)" />
+          <circle cx="1035" cy="396" r="165" fill="url(#lampHaloCool)" />
+          <circle cx="460" cy="430" r="160" fill="url(#lampHaloWarm)" />
+          <circle cx="845" cy="430" r="165" fill="url(#lampHaloWarm)" />
+
+          <g transform="translate(275, 260)">
+            <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#64748b" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="0" y1="0" x2="0" y2="54" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="-7" y="48" width="14" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+            <rect x="-4.5" y="52" width="9" height="16" rx="2" fill="#fef08a" />
+          </g>
+
+          <g transform="translate(658, 260)">
+            <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#64748b" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="0" y1="0" x2="0" y2="54" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="-7" y="48" width="14" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+            <rect x="-4.5" y="52" width="9" height="16" rx="2" fill="#fef08a" />
+          </g>
+
+          <g transform="translate(1035, 260)">
+            <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#64748b" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="0" y1="0" x2="0" y2="54" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="-7" y="48" width="14" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+            <rect x="-4.5" y="52" width="9" height="16" rx="2" fill="#e0f2fe" />
+          </g>
+
+          <g transform="translate(460, 534)">
+            <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#64748b" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="0" y1="0" x2="0" y2="-54" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="-7" y="-72" width="14" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+            <rect x="-4.5" y="-68" width="9" height="16" rx="2" fill="#fef08a" />
+          </g>
+
+          <g transform="translate(845, 534)">
+            <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="6" fill="#64748b" stroke="#0f172a" stroke-width="1.5" />
+            <line x1="0" y1="0" x2="0" y2="-54" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="-7" y="-72" width="14" height="24" rx="4" fill="#334155" stroke="#0f172a" stroke-width="1.6" />
+            <rect x="-4.5" y="-68" width="9" height="16" rx="2" fill="#fef08a" />
+          </g>
+        </g>
+
+        <g id="street-drain-layer">
+          <g id="drain-hole-632-464" transform="translate(632, 464)">
+            <circle cx="0" cy="0" r="23.5" fill="#121824" opacity="0.55" />
+            <circle cx="0" cy="0" r="20.4" fill="url(#drainRimGrad)" stroke="#0f1520" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="17.6" fill="#2c3749" stroke="#090d16" stroke-width="1.1" />
+            <circle cx="0" cy="0" r="16.2" fill="#000000" />
+          </g>
+
+          <g id="manhole-lid-684-464" transform="translate(684, 464)">
+            <circle cx="2" cy="3" r="21.5" fill="#0f172a" opacity="0.55" />
+            <circle cx="0" cy="0" r="21" fill="#475569" stroke="#0f172a" stroke-width="2" />
+            <circle cx="0" cy="0" r="18.2" fill="url(#manholeCoverGrad)" stroke="#0f172a" stroke-width="1.5" />
+            <path d="M -11 -9 A 14 14 0 0 1 8 -11" fill="none" stroke="#f8fafc" stroke-width="1.1" stroke-linecap="round" opacity="0.35" />
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#e2e8f0" stroke-width="1.2" opacity="0.72" />
+            <circle cx="0" cy="0" r="7.5" fill="none" stroke="#e2e8f0" stroke-width="1.1" opacity="0.62" />
+            <g stroke="#f1f5f9" stroke-width="1.4" stroke-linecap="round" opacity="0.88">
+              <line x1="0" y1="-16.5" x2="0" y2="-9" />
+              <line x1="0" y1="9" x2="0" y2="16.5" />
+              <line x1="-16.5" y1="0" x2="-9" y2="0" />
+              <line x1="9" y1="0" x2="16.5" y2="0" />
+              <line x1="-11.5" y1="-11.5" x2="-6.5" y2="-6.5" />
+              <line x1="6.5" y1="-6.5" x2="11.5" y2="-11.5" />
+              <line x1="-11.5" y1="11.5" x2="-6.5" y2="6.5" />
+              <line x1="6.5" y1="6.5" x2="11.5" y2="11.5" />
+            </g>
+            <circle cx="-5" cy="0" r="1.65" fill="#0f172a" stroke="#94a3b8" stroke-width="0.4" />
+            <circle cx="5" cy="0" r="1.65" fill="#0f172a" stroke="#94a3b8" stroke-width="0.4" />
+          </g>
+        </g>
+
+        <g id="street-traffic-layer">
+          <g id="car-up-1">
+            <polygon points="48,-13 195,-35 195,4 48,-7" fill="url(#headlightConeRight)" />
+            <polygon points="48,7 195,-4 195,35 48,13" fill="url(#headlightConeRight)" />
+            <rect x="-46" y="-18" width="96" height="44" rx="10" fill="#0f172a" opacity="0.5" />
+            <rect x="-48" y="-22" width="96" height="44" rx="10" fill="#38bdf8" stroke="#0f172a" stroke-width="2.2" />
+            <rect x="12" y="-26" width="6" height="4" rx="1" fill="#0284c7" stroke="#0f172a" stroke-width="1.1" />
+            <rect x="12" y="22" width="6" height="4" rx="1" fill="#0284c7" stroke="#0f172a" stroke-width="1.1" />
+            <polygon points="15,-17 30,-13 30,13 15,17" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="-31,-14 -20,-17 -20,17 -31,14" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="-20" y="-16" width="35" height="32" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="43" y="-17" width="5" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="43" y="9" width="5" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="-48" y="-16" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+            <rect x="-48" y="8" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+          </g>
+
+          <g id="car-up-2">
+            <polygon points="52,-14 205,-36 205,4 52,-7" fill="url(#headlightConeRight)" />
+            <polygon points="52,7 205,-4 205,36 52,14" fill="url(#headlightConeRight)" />
+            <rect x="-50" y="-20" width="104" height="46" rx="11" fill="#0f172a" opacity="0.5" />
+            <rect x="-52" y="-23" width="104" height="46" rx="11" fill="#facc15" stroke="#0f172a" stroke-width="2.2" />
+            <rect x="14" y="-27" width="6" height="4" rx="1" fill="#eab308" stroke="#0f172a" stroke-width="1.1" />
+            <rect x="14" y="23" width="6" height="4" rx="1" fill="#eab308" stroke="#0f172a" stroke-width="1.1" />
+            <polygon points="17,-18 33,-14 33,14 17,18" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="-35,-15 -24,-18 -24,18 -35,15" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="-24" y="-17" width="41" height="34" rx="4" fill="#fef08a" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="47" y="-18" width="5" height="8.5" rx="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+            <rect x="47" y="9.5" width="5" height="8.5" rx="1.5" fill="#ffffff" stroke="#0f172a" stroke-width="1" />
+            <rect x="-52" y="-16" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+            <rect x="-52" y="8" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+          </g>
+
+          <g id="moto-up-1">
+            <polygon points="18,0 112,-17 112,17" fill="url(#headlightConeRight)" />
+            <ellipse cx="0" cy="3" rx="19" ry="6.5" fill="#0f172a" opacity="0.48" />
+            <rect x="-17" y="-2.5" width="9" height="5" rx="1.5" fill="#0f172a" />
+            <rect x="8" y="-2.5" width="9" height="5" rx="1.5" fill="#0f172a" />
+            <rect x="-10" y="-4.5" width="21" height="9" rx="3" fill="#f43f5e" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="7" y1="-8.5" x2="7" y2="8.5" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="-1" cy="0" r="5.5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="18" cy="0" r="2.7" fill="#fef08a" stroke="#0f172a" stroke-width="0.9" />
+            <rect x="-17" y="-1.5" width="3" height="3" rx="0.8" fill="#ef4444" />
+          </g>
+
+          <g id="car-low-1">
+            <polygon points="-48,-13 -195,-35 -195,4 -48,-7" fill="url(#headlightConeLeft)" />
+            <polygon points="-48,7 -195,-4 -195,35 -48,13" fill="url(#headlightConeLeft)" />
+            <rect x="-46" y="-18" width="96" height="44" rx="10" fill="#0f172a" opacity="0.5" />
+            <rect x="-48" y="-22" width="96" height="44" rx="10" fill="#fb923c" stroke="#0f172a" stroke-width="2.2" />
+            <rect x="-18" y="-26" width="6" height="4" rx="1" fill="#ea580c" stroke="#0f172a" stroke-width="1.1" />
+            <rect x="-18" y="22" width="6" height="4" rx="1" fill="#ea580c" stroke="#0f172a" stroke-width="1.1" />
+            <polygon points="-15,-17 -30,-13 -30,13 -15,17" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="31,-14 20,-17 20,17 31,14" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="-15" y="-16" width="35" height="32" rx="4" fill="#fed7aa" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="-48" y="-17" width="5" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="-48" y="9" width="5" height="8" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="44" y="-16" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+            <rect x="44" y="8" width="4" height="8" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+          </g>
+
+          <g id="car-low-2">
+            <polygon points="-44,-12 -180,-31 -180,4 -44,-6" fill="url(#headlightConeLeft)" />
+            <polygon points="-44,6 -180,-4 -180,31 -44,12" fill="url(#headlightConeLeft)" />
+            <rect x="-42" y="-17" width="88" height="42" rx="10" fill="#0f172a" opacity="0.5" />
+            <rect x="-44" y="-21" width="88" height="42" rx="10" fill="#34d399" stroke="#0f172a" stroke-width="2.2" />
+            <polygon points="-14,-16 -28,-12 -28,12 -14,16" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <polygon points="30,-13 20,-16 20,16 30,13" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <rect x="-14" y="-15" width="34" height="30" rx="4" fill="#a7f3d0" stroke="#0f172a" stroke-width="1.5" />
+            <rect x="-44" y="-16" width="5" height="7.5" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="-44" y="8.5" width="5" height="7.5" rx="1.5" fill="#fef08a" stroke="#0f172a" stroke-width="1" />
+            <rect x="40" y="-15" width="4" height="7.5" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+            <rect x="40" y="7.5" width="4" height="7.5" rx="1" fill="#ef4444" stroke="#0f172a" stroke-width="0.8" />
+          </g>
+
+          <g id="moto-low-2">
+            <polygon points="-18,0 -112,-17 -112,17" fill="url(#headlightConeLeft)" />
+            <ellipse cx="0" cy="3" rx="19" ry="6.5" fill="#0f172a" opacity="0.48" />
+            <rect x="-17" y="-2.5" width="9" height="5" rx="1.5" fill="#0f172a" />
+            <rect x="8" y="-2.5" width="9" height="5" rx="1.5" fill="#0f172a" />
+            <rect x="-11" y="-4.5" width="21" height="9" rx="3" fill="#e879f9" stroke="#0f172a" stroke-width="1.4" />
+            <line x1="-7" y1="-8.5" x2="-7" y2="8.5" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round" />
+            <circle cx="1" cy="0" r="5.5" fill="#fef08a" stroke="#0f172a" stroke-width="1.5" />
+            <circle cx="-18" cy="0" r="2.7" fill="#fef08a" stroke="#0f172a" stroke-width="0.9" />
+            <rect x="14" y="-1.5" width="3" height="3" rx="0.8" fill="#ef4444" />
+          </g>
+        </g>
+      </g>
+
+      <!-- =========================================================================
+           PHASE 3: SYMMETRICAL EMERALD-GREEN SEWER TUNNEL (6.8s -> 15.0s)
+           One-point perspective receding toward vanishing point (640, 292)
+           ========================================================================= -->
+      <g id="phase-3-rich-sewer" opacity="0" visibility="hidden">
+        <rect x="0" y="0" width="1280" height="720" fill="#010906" />
+
+        <g id="rich-sewer-glide-group">
+          <!-- 1. Vaulted masonry/brick arch with segmented structural ribs -->
+          <ellipse cx="640" cy="306" rx="825" ry="520" fill="url(#emeraldVaultShellGrad)" />
+          <ellipse cx="640" cy="306" rx="825" ry="520" fill="url(#emeraldBrickBond)" opacity="0.86" />
+
+          <g fill="none">
+            <ellipse cx="640" cy="302" rx="705" ry="445" stroke="#04150f" stroke-width="21" />
+            <ellipse cx="640" cy="302" rx="694" ry="437" stroke="#226a52" stroke-width="3.3" opacity="0.84" />
+
+            <ellipse cx="640" cy="299" rx="545" ry="342" stroke="#03120d" stroke-width="16" />
+            <ellipse cx="640" cy="299" rx="537" ry="336" stroke="#1b5743" stroke-width="2.7" opacity="0.78" />
+
+            <ellipse cx="640" cy="297" rx="408" ry="255" stroke="#030f0b" stroke-width="12" />
+            <ellipse cx="640" cy="297" rx="402" ry="250" stroke="#154737" stroke-width="2.2" opacity="0.72" />
+
+            <ellipse cx="640" cy="295" rx="296" ry="184" stroke="#020c09" stroke-width="9.5" />
+            <ellipse cx="640" cy="295" rx="291" ry="180" stroke="#113a2d" stroke-width="1.8" opacity="0.66" />
+
+            <ellipse cx="640" cy="294" rx="205" ry="127" stroke="#020a07" stroke-width="7.5" />
+            <ellipse cx="640" cy="294" rx="201" ry="124" stroke="#0d2e23" stroke-width="1.4" opacity="0.6" />
+
+            <ellipse cx="640" cy="293" rx="134" ry="82" stroke="#010806" stroke-width="5.5" />
+            <ellipse cx="640" cy="292" rx="80" ry="48" stroke="#010504" stroke-width="4" />
+          </g>
+
+          <!-- Symmetrical radial stone joints & damp mineral stains -->
+          <g stroke="#051711" stroke-width="1.5" opacity="0.58">
+            <line x1="640" y1="0" x2="640" y2="244" />
+            <line x1="420" y1="0" x2="552" y2="254" />
+            <line x1="860" y1="0" x2="728" y2="254" />
+            <line x1="220" y1="24" x2="488" y2="270" />
+            <line x1="1060" y1="24" x2="792" y2="270" />
+            <line x1="65" y1="125" x2="458" y2="286" />
+            <line x1="1215" y1="125" x2="822" y2="286" />
+          </g>
+
+          <g fill="none" stroke-linecap="round" opacity="0.35">
+            <path d="M 168 115 Q 158 230 165 355" stroke="#10b981" stroke-width="5.5" />
+            <path d="M 1112 115 Q 1122 230 1115 355" stroke="#10b981" stroke-width="5.5" />
+            <path d="M 282 62 Q 275 175 280 298" stroke="#065f46" stroke-width="7.5" />
+            <path d="M 998 62 Q 1005 175 1000 298" stroke="#065f46" stroke-width="7.5" />
+          </g>
+
+          <!-- 2. Central flowing sewer water channel -->
+          <g id="sewer-water-flow-layer">
+            <polygon
+              points="464,720 816,720 672,334 608,334"
+              fill="url(#sewerStreamGrad)"
+            />
+
+            <polygon points="464,720 486,720 612,334 608,334" fill="#031a13" opacity="0.84" />
+            <polygon points="816,720 794,720 668,334 672,334" fill="#031a13" opacity="0.84" />
+
+            <ellipse
+              cx="640"
+              cy="524"
+              rx="108"
+              ry="48"
+              fill="url(#floorLightPoolGrad)"
+              filter="url(#poolBlurFilter)"
+            />
+
+            <g id="water-current-streaks" fill="none" stroke-linecap="round">
+              <path id="current-line-1" d="M 492 695 Q 566 689 640 695 T 788 695" stroke="#a7f3d0" stroke-width="2.1" opacity="0.42" />
+              <path id="current-line-2" d="M 512 645 Q 576 639 640 645 T 768 645" stroke="#6ee7b7" stroke-width="1.85" opacity="0.46" />
+              <path id="current-line-3" d="M 530 596 Q 585 591 640 596 T 750 596" stroke="#a7f3d0" stroke-width="1.65" opacity="0.40" />
+              <path id="current-line-4" d="M 548 548 Q 594 544 640 548 T 732 548" stroke="#6ee7b7" stroke-width="1.4" opacity="0.35" />
+              <path id="current-line-5" d="M 564 502 Q 602 498 640 502 T 716 502" stroke="#34d399" stroke-width="1.2" opacity="0.29" />
+              <path id="current-line-6" d="M 578 458 Q 609 455 640 458 T 702 458" stroke="#34d399" stroke-width="1.0" opacity="0.24" />
+              <path id="current-line-7" d="M 590 416 Q 615 413 640 416 T 690 416" stroke="#10b981" stroke-width="0.85" opacity="0.20" />
+              <path id="current-line-8" d="M 600 376 Q 620 374 640 376 T 680 376" stroke="#059669" stroke-width="0.7" opacity="0.16" />
+            </g>
+
+            <g id="water-floating-flecks" fill="#d1fae5">
+              <ellipse id="water-fleck-1" cx="622" cy="360" rx="2.0" ry="0.8" opacity="0.46" />
+              <ellipse id="water-fleck-2" cx="658" cy="360" rx="2.0" ry="0.8" opacity="0.46" />
+              <ellipse id="water-fleck-3" cx="614" cy="465" rx="3.0" ry="1.15" opacity="0.54" />
+              <ellipse id="water-fleck-4" cx="666" cy="465" rx="3.0" ry="1.15" opacity="0.54" />
+              <ellipse id="water-fleck-5" cx="604" cy="585" rx="4.2" ry="1.5" opacity="0.48" />
+              <ellipse id="water-fleck-6" cx="676" cy="585" rx="4.2" ry="1.5" opacity="0.48" />
+            </g>
+          </g>
+
+          <!-- 3. Balanced weathered concrete walkways/ledges on both sides -->
+          <g id="sewer-concrete-ledges">
+            <polygon
+              points="0,535 464,535 608,334 608,354 464,720 0,720"
+              fill="url(#sewerConcreteLedgeGrad)"
+              stroke="#051610"
+              stroke-width="2"
+            />
+            <polygon points="448,535 466,535 610,334 606,334" fill="#496358" opacity="0.86" />
+            <polygon points="448,535 444,720 464,720 466,535" fill="#162922" stroke="#071712" stroke-width="1.2" />
+            <line x1="456" y1="535" x2="608" y2="334" stroke="#6ee7b7" stroke-width="1.4" opacity="0.48" />
+
+            <g stroke="#081a14" stroke-width="1.7" opacity="0.78">
+              <line x1="25" y1="646" x2="452" y2="646" />
+              <line x1="150" y1="558" x2="470" y2="558" />
+              <line x1="295" y1="478" x2="526" y2="478" />
+              <line x1="415" y1="418" x2="568" y2="418" />
+              <line x1="505" y1="370" x2="594" y2="370" />
+            </g>
+            <line x1="222" y1="720" x2="584" y2="334" stroke="#0c221a" stroke-width="1.5" opacity="0.62" />
+            <g fill="none" stroke="#061510" stroke-linecap="round" opacity="0.8">
+              <polyline points="110,676 146,656 172,662 206,640" stroke-width="1.9" />
+              <polyline points="285,582 318,568 342,574 378,554" stroke-width="1.6" />
+              <polyline points="410,498 438,488 462,492" stroke-width="1.3" />
+            </g>
+            <ellipse cx="145" cy="602" rx="62" ry="18" fill="url(#emeraldMossGlow)" />
+            <ellipse cx="412" cy="528" rx="48" ry="14" fill="url(#emeraldMossGlow)" />
+            <ellipse cx="356" cy="542" rx="54" ry="13" fill="#134e3a" stroke="#34d399" stroke-width="0.85" stroke-opacity="0.38" opacity="0.7" />
+
+            <polygon
+              points="1280,535 816,535 672,334 672,354 816,720 1280,720"
+              fill="url(#sewerConcreteLedgeGrad)"
+              stroke="#051610"
+              stroke-width="2"
+            />
+            <polygon points="832,535 814,535 670,334 674,334" fill="#496358" opacity="0.86" />
+            <polygon points="832,535 836,720 816,720 814,535" fill="#162922" stroke="#071712" stroke-width="1.2" />
+            <line x1="824" y1="535" x2="672" y2="334" stroke="#6ee7b7" stroke-width="1.4" opacity="0.48" />
+
+            <g stroke="#081a14" stroke-width="1.7" opacity="0.78">
+              <line x1="1255" y1="646" x2="828" y2="646" />
+              <line x1="1130" y1="558" x2="810" y2="558" />
+              <line x1="985" y1="478" x2="754" y2="478" />
+              <line x1="865" y1="418" x2="712" y2="418" />
+              <line x1="775" y1="370" x2="686" y2="370" />
+            </g>
+            <line x1="1058" y1="720" x2="696" y2="334" stroke="#0c221a" stroke-width="1.5" opacity="0.62" />
+            <g fill="none" stroke="#061510" stroke-linecap="round" opacity="0.8">
+              <polyline points="1170,676 1134,656 1108,662 1074,640" stroke-width="1.9" />
+              <polyline points="995,582 962,568 938,574 902,554" stroke-width="1.6" />
+              <polyline points="870,498 842,488 818,492" stroke-width="1.3" />
+            </g>
+            <ellipse cx="1135" cy="602" rx="62" ry="18" fill="url(#emeraldMossGlow)" />
+            <ellipse cx="868" cy="528" rx="48" ry="14" fill="url(#emeraldMossGlow)" />
+            <ellipse cx="924" cy="542" rx="54" ry="13" fill="#134e3a" stroke="#34d399" stroke-width="0.85" stroke-opacity="0.38" opacity="0.7" />
+
+            <ellipse
+              cx="640"
+              cy="516"
+              rx="350"
+              ry="76"
+              fill="url(#floorLightPoolGrad)"
+              filter="url(#poolBlurFilter)"
+            />
+          </g>
+
+          <!-- 4. Symmetrical wall conduits, brackets & handrails -->
+          <g id="sewer-wall-hardware">
+            <line x1="72" y1="276" x2="584" y2="290" stroke="#1e3c31" stroke-width="9.5" stroke-linecap="round" />
+            <line x1="72" y1="273.5" x2="584" y2="287.5" stroke="#6ee7b7" stroke-width="1.6" opacity="0.5" />
+            <line x1="92" y1="316" x2="588" y2="298" stroke="#162e25" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="92" y1="314" x2="588" y2="296.5" stroke="#34d399" stroke-width="1.2" opacity="0.38" />
+            <g stroke="#061410" stroke-width="3.2">
+              <line x1="195" y1="270" x2="195" y2="322" />
+              <line x1="345" y1="276" x2="345" y2="310" />
+              <line x1="472" y1="282" x2="472" y2="303" />
+            </g>
+
+            <line x1="1208" y1="276" x2="696" y2="290" stroke="#1e3c31" stroke-width="9.5" stroke-linecap="round" />
+            <line x1="1208" y1="273.5" x2="696" y2="287.5" stroke="#6ee7b7" stroke-width="1.6" opacity="0.5" />
+            <line x1="1188" y1="316" x2="692" y2="298" stroke="#162e25" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="1188" y1="314" x2="692" y2="296.5" stroke="#34d399" stroke-width="1.2" opacity="0.38" />
+            <g stroke="#061410" stroke-width="3.2">
+              <line x1="1085" y1="270" x2="1085" y2="322" />
+              <line x1="935" y1="276" x2="935" y2="310" />
+              <line x1="808" y1="282" x2="808" y2="303" />
+            </g>
+          </g>
+
+          <!-- 5. Overhead ceiling seepage, falling droplets & impact ripples -->
+          <g id="overhead-seepage-and-drips">
+            <g fill="none" stroke="#6ee7b7" stroke-linecap="round" opacity="0.42">
+              <path d="M 602 86 Q 599 102 601 118" stroke-width="1.4" />
+              <path d="M 678 86 Q 681 102 679 118" stroke-width="1.4" />
+              <path d="M 345 278 Q 344 294 345 310" stroke-width="1.3" />
+              <path d="M 935 278 Q 936 294 935 310" stroke-width="1.3" />
+              <path d="M 472 283 Q 471 296 472 308" stroke-width="1.1" />
+              <path d="M 808 283 Q 809 296 808 308" stroke-width="1.1" />
+            </g>
+
+            <g id="falling-droplets-group" filter="url(#dropletGlowFilter)">
+              <g id="drip-1">
+                <line x1="0" y1="-16" x2="0" y2="-2" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+                <ellipse cx="0" cy="2" rx="2.1" ry="3.8" fill="#ecfdf5" />
+              </g>
+              <g id="drip-2">
+                <line x1="0" y1="-16" x2="0" y2="-2" stroke="#a7f3d0" stroke-width="1.4" stroke-linecap="round" opacity="0.55" />
+                <ellipse cx="0" cy="2" rx="2.1" ry="3.8" fill="#ecfdf5" />
+              </g>
+              <g id="drip-3">
+                <line x1="0" y1="-14" x2="0" y2="-2" stroke="#6ee7b7" stroke-width="1.25" stroke-linecap="round" opacity="0.5" />
+                <ellipse cx="0" cy="2" rx="1.9" ry="3.4" fill="#d1fae5" />
+              </g>
+              <g id="drip-4">
+                <line x1="0" y1="-14" x2="0" y2="-2" stroke="#6ee7b7" stroke-width="1.25" stroke-linecap="round" opacity="0.5" />
+                <ellipse cx="0" cy="2" rx="1.9" ry="3.4" fill="#d1fae5" />
+              </g>
+              <g id="drip-5">
+                <line x1="0" y1="-12" x2="0" y2="-2" stroke="#6ee7b7" stroke-width="1.15" stroke-linecap="round" opacity="0.45" />
+                <ellipse cx="0" cy="2" rx="1.7" ry="3.0" fill="#a7f3d0" />
+              </g>
+              <g id="drip-6">
+                <line x1="0" y1="-12" x2="0" y2="-2" stroke="#6ee7b7" stroke-width="1.15" stroke-linecap="round" opacity="0.45" />
+                <ellipse cx="0" cy="2" rx="1.7" ry="3.0" fill="#a7f3d0" />
+              </g>
+            </g>
+
+            <g id="impact-ripples-group" fill="none">
+              <ellipse id="ripple-1" cx="618" cy="545" rx="4" ry="1.5" stroke="#a7f3d0" stroke-width="1.35" opacity="0" />
+              <ellipse id="ripple-2" cx="662" cy="568" rx="4" ry="1.5" stroke="#a7f3d0" stroke-width="1.35" opacity="0" />
+              <ellipse id="ripple-3" cx="586" cy="492" rx="3.5" ry="1.3" stroke="#6ee7b7" stroke-width="1.2" opacity="0" />
+              <ellipse id="ripple-4" cx="694" cy="492" rx="3.5" ry="1.3" stroke="#6ee7b7" stroke-width="1.2" opacity="0" />
+              <ellipse id="ripple-5" cx="356" cy="542" rx="4.5" ry="1.6" stroke="#6ee7b7" stroke-width="1.15" opacity="0" />
+              <ellipse id="ripple-6" cx="924" cy="542" rx="4.5" ry="1.6" stroke="#6ee7b7" stroke-width="1.15" opacity="0" />
+            </g>
+          </g>
+
+          <!-- 6. Overhead manhole shaft & volumetric light beam -->
+          <g id="overhead-manhole-shaft-layer">
+            <ellipse cx="640" cy="80" rx="96" ry="32" fill="#061913" stroke="#1e4d3e" stroke-width="3.5" />
+            <ellipse cx="640" cy="84" rx="82" ry="26" fill="#0f382b" stroke="#34d399" stroke-width="1.7" stroke-opacity="0.72" />
+            <ellipse cx="640" cy="84" rx="74" ry="22" fill="url(#shaftCeilingGlow)" />
+
+            <polygon
+              points="566,84 714,84 955,585 325,585"
+              fill="url(#shaftLightBeamGrad)"
+              filter="url(#beamBlurFilter)"
+            />
+            <polygon
+              points="592,84 688,84 845,565 435,565"
+              fill="url(#shaftLightBeamGrad)"
+              opacity="0.64"
+            />
+          </g>
+
+          <!-- 7. Floating dust/mist motes inside the overhead manhole light beam -->
+          <g id="shaft-dust-motes-layer" fill="#d1fae5">
+            <circle id="shaft-mote-1" cx="612" cy="175" r="1.5" opacity="0.62" />
+            <circle id="shaft-mote-2" cx="668" cy="175" r="1.5" opacity="0.62" />
+            <circle id="shaft-mote-3" cx="582" cy="265" r="1.6" opacity="0.58" />
+            <circle id="shaft-mote-4" cx="698" cy="265" r="1.6" opacity="0.58" />
+            <circle id="shaft-mote-5" cx="548" cy="370" r="1.4" opacity="0.52" />
+            <circle id="shaft-mote-6" cx="732" cy="370" r="1.4" opacity="0.52" />
+            <circle id="shaft-mote-7" cx="616" cy="455" r="1.3" opacity="0.48" />
+            <circle id="shaft-mote-8" cx="664" cy="455" r="1.3" opacity="0.48" />
+          </g>
+
+          <!-- 8. Vanishing point haze centered at (640, 292) -->
+          <ellipse cx="640" cy="292" rx="455" ry="290" fill="url(#vanishingPointHaze)" />
+        </g>
+      </g>
+
+      <!-- Phase 2 pitch-black (#000000) crossover veil -->
+      <rect id="blackout-crossover-veil" x="0" y="0" width="1280" height="720" fill="#000000" opacity="0" pointer-events="none" />
+    </svg>
+  </main>
+
+  <!-- Clean Vietnamese Controls Below 16:9 Stage -->
+  <footer class="hud-bar">
+    <div class="hud-actions">
+      <button id="btn-toggle-play" type="button" class="hud-btn hud-btn-primary" aria-pressed="false">
+        Tạm dừng
+      </button>
+      <button id="btn-replay-15s" type="button" class="hud-btn hud-btn-secondary">
+        Chạy lại
+      </button>
+    </div>
+
+    <div class="hud-scrubber-wrap">
+      <span id="hud-time-label" class="hud-time">0.0s / 15.0s</span>
+      <input
+        id="hud-scrubber"
+        type="range"
+        min="0"
+        max="15000"
+        step="10"
+        value="0"
+        aria-label="Thanh trượt thời gian 0.0s - 15.0s"
+        class="hud-range"
+      />
+    </div>
+
+    <div class="hud-status" role="status" aria-live="polite">
+      <span id="hud-dot" class="hud-status-dot"></span>
+      <span id="hud-status-text">Phố đêm 90° · Zoom vào lỗ cống</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // One-way continuous 15.0s camera dive stopping cleanly at 15.0s
+      const DURATION_MS = 15000;
+      const PHASE1_END_MS = 6200;    // 0.0s -> 6.2s: Zoom straight into pitch-black drain at (632, 464)
+      const PHASE3_START_MS = 6800; // ~6.2s -> 6.8s: Darkness (#000000); 6.8s -> 15.0s: Emerald sewer tunnel
+      const STAGE_W = 1280;
+      const STAGE_H = 720;
+
+      const DRAIN_X = 632;
+      const DRAIN_Y = 464;
+      const DRAIN_W = 16;
+      const DRAIN_H = 9;
+
+      const SEWER_AXIS_X = 640;
+      const SEWER_VP_Y = 292;
+
+      // Two-way straight traffic with anti-collision spacing & zero drain/manhole avoidance steering
+      const TRAFFIC_SPECS = [
+        { id: "car-up-1", dir: 1, startX: 250, y: 324, speed: 132, halfLen: 48, halfWid: 22 },
+        { id: "moto-up-1", dir: 1, startX: 540, y: 370, speed: 162, halfLen: 18, halfWid: 7 },
+        { id: "car-up-2", dir: 1, startX: 860, y: 326, speed: 118, halfLen: 52, halfWid: 23 },
+        { id: "car-low-1", dir: -1, startX: 950, y: 464, speed: 138, halfLen: 48, halfWid: 22 },
+        { id: "car-low-2", dir: -1, startX: 430, y: 426, speed: 124, halfLen: 44, halfWid: 21 },
+        { id: "moto-low-2", dir: -1, startX: 770, y: 472, speed: 156, halfLen: 18, halfWid: 7 }
+      ];
+
+      let traffic = [];
+      let paused = false;
+      let currentMs = 0;
+      let sewerClockSec = 0;
+      let prevRafTs = null;
+      let scrubbing = false;
+
+      const phase1Street = document.getElementById("phase-1-street");
+      const phase3Sewer = document.getElementById("phase-3-rich-sewer");
+      const sewerGlideGroup = document.getElementById("rich-sewer-glide-group");
+      const blackoutVeil = document.getElementById("blackout-crossover-veil");
+
+      const currentLines = [
+        document.getElementById("current-line-1"),
+        document.getElementById("current-line-2"),
+        document.getElementById("current-line-3"),
+        document.getElementById("current-line-4"),
+        document.getElementById("current-line-5"),
+        document.getElementById("current-line-6"),
+        document.getElementById("current-line-7"),
+        document.getElementById("current-line-8")
+      ];
+
+      const waterFlecks = [
+        { el: document.getElementById("water-fleck-1"), sx: 626, sy: 344, ex: 482, ey: 712, offset: 0.06 },
+        { el: document.getElementById("water-fleck-2"), sx: 654, sy: 344, ex: 798, ey: 712, offset: 0.06 },
+        { el: document.getElementById("water-fleck-3"), sx: 620, sy: 344, ex: 515, ey: 712, offset: 0.42 },
+        { el: document.getElementById("water-fleck-4"), sx: 660, sy: 344, ex: 765, ey: 712, offset: 0.42 },
+        { el: document.getElementById("water-fleck-5"), sx: 614, sy: 344, ex: 472, ey: 712, offset: 0.78 },
+        { el: document.getElementById("water-fleck-6"), sx: 666, sy: 344, ex: 808, ey: 712, offset: 0.78 }
+      ];
+
+      const fallingDrips = [
+        { el: document.getElementById("drip-1"), x: 618, topY: 92, landY: 545, cycleSec: 1.55, phase: 0.0 },
+        { el: document.getElementById("drip-2"), x: 662, topY: 92, landY: 568, cycleSec: 1.70, phase: 0.38 },
+        { el: document.getElementById("drip-3"), x: 586, topY: 105, landY: 492, cycleSec: 1.85, phase: 0.62 },
+        { el: document.getElementById("drip-4"), x: 694, topY: 105, landY: 492, cycleSec: 1.85, phase: 0.62 },
+        { el: document.getElementById("drip-5"), x: 356, topY: 282, landY: 542, cycleSec: 2.05, phase: 0.24 },
+        { el: document.getElementById("drip-6"), x: 924, topY: 282, landY: 542, cycleSec: 2.05, phase: 0.74 }
+      ];
+
+      const impactRipples = [
+        { el: document.getElementById("ripple-1"), x: 618, y: 545, maxRx: 26, maxRy: 9.5, cycleSec: 1.55, phase: 0.0 },
+        { el: document.getElementById("ripple-2"), x: 662, y: 568, maxRx: 28, maxRy: 10.2, cycleSec: 1.70, phase: 0.38 },
+        { el: document.getElementById("ripple-3"), x: 586, y: 492, maxRx: 20, maxRy: 7.4, cycleSec: 1.85, phase: 0.62 },
+        { el: document.getElementById("ripple-4"), x: 694, y: 492, maxRx: 20, maxRy: 7.4, cycleSec: 1.85, phase: 0.62 },
+        { el: document.getElementById("ripple-5"), x: 356, y: 542, maxRx: 24, maxRy: 8.5, cycleSec: 2.05, phase: 0.24 },
+        { el: document.getElementById("ripple-6"), x: 924, y: 542, maxRx: 24, maxRy: 8.5, cycleSec: 2.05, phase: 0.74 }
+      ];
+
+      const shaftMotes = [
+        { el: document.getElementById("shaft-mote-1"), bx: 612, by: 175, sign: -1, p: 0.0 },
+        { el: document.getElementById("shaft-mote-2"), bx: 668, by: 175, sign: 1, p: 0.0 },
+        { el: document.getElementById("shaft-mote-3"), bx: 582, by: 265, sign: -1, p: 1.3 },
+        { el: document.getElementById("shaft-mote-4"), bx: 698, by: 265, sign: 1, p: 1.3 },
+        { el: document.getElementById("shaft-mote-5"), bx: 548, by: 370, sign: -1, p: 2.6 },
+        { el: document.getElementById("shaft-mote-6"), bx: 732, by: 370, sign: 1, p: 2.6 },
+        { el: document.getElementById("shaft-mote-7"), bx: 616, by: 455, sign: -1, p: 3.9 },
+        { el: document.getElementById("shaft-mote-8"), bx: 664, by: 455, sign: 1, p: 3.9 }
+      ];
+
+      const btnPlayPause = document.getElementById("btn-toggle-play");
+      const btnReplay = document.getElementById("btn-replay-15s");
+      const scrubberInput = document.getElementById("hud-scrubber");
+      const timeLabel = document.getElementById("hud-time-label");
+      const statusText = document.getElementById("hud-status-text");
+      const statusDot = document.getElementById("hud-dot");
+
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function smoothstep(t) {
+        const x = clamp(t, 0, 1);
+        return x * x * (3 - 2 * x);
+      }
+
+      function zoomDiveEase(t) {
+        const x = clamp(t, 0, 1);
+        return Math.pow(x, 1.5) * (2.25 - 1.25 * x);
+      }
+
+      function forwardGlideEase(t) {
+        const x = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - x, 2.2);
+      }
+
+      function initTraffic() {
+        traffic = TRAFFIC_SPECS.map((cfg) => ({
+          ...cfg,
+          x: cfg.startX,
+          currentSpeed: cfg.speed,
+          el: document.getElementById(cfg.id)
+        }));
+      }
+
+      function renderTraffic() {
+        for (let i = 0; i < traffic.length; i++) {
+          const item = traffic[i];
+          if (!item.el) continue;
+          item.el.setAttribute("transform", `translate(${item.x.toFixed(1)}, ${item.y.toFixed(1)})`);
+        }
+      }
+
+      function stepTraffic(dt) {
+        const clampedDt = Math.min(dt, 0.05);
+        if (clampedDt <= 0) return;
+
+        for (let i = 0; i < traffic.length; i++) {
+          const v = traffic[i];
+          let desiredSpeed = v.speed;
+
+          for (let j = 0; j < traffic.length; j++) {
+            if (i === j) continue;
+            const other = traffic[j];
+            if (other.dir !== v.dir) continue;
+
+            const gapAhead = (other.x - v.x) * v.dir;
+            const sameLaneBand = Math.abs(other.y - v.y) < v.halfWid + other.halfWid + 16;
+            const safeSpacing = v.halfLen + other.halfLen + 46;
+
+            if (gapAhead > 0 && gapAhead < safeSpacing + 95 && sameLaneBand) {
+              const factor = clamp((gapAhead - safeSpacing) / 95, 0.15, 1.0);
+              desiredSpeed = Math.min(desiredSpeed, other.currentSpeed * factor + 10);
+            }
+          }
+
+          v.currentSpeed += (desiredSpeed - v.currentSpeed) * Math.min(1, clampedDt * 9);
+          v.x += v.dir * v.currentSpeed * clampedDt;
+
+          if (v.dir === 1 && v.x > 1360) {
+            v.x = -80;
+          } else if (v.dir === -1 && v.x < -80) {
+            v.x = 1360;
+          }
+        }
+      }
+
+      function updateSewerEffects(sec) {
+        for (let i = 0; i < currentLines.length; i++) {
+          const lineEl = currentLines[i];
+          if (!lineEl) continue;
+          const dx = Math.sin(sec * 1.55 + i * 0.85) * (4.2 - i * 0.35);
+          const dy = Math.cos(sec * 1.15 + i * 1.05) * 1.1;
+          lineEl.setAttribute("transform", `translate(${dx.toFixed(2)}, ${dy.toFixed(2)})`);
+        }
+
+        for (let i = 0; i < waterFlecks.length; i++) {
+          const f = waterFlecks[i];
+          if (!f.el) continue;
+          const p = (sec * 0.14 + f.offset) % 1;
+          const persp = p * p;
+          const fx = f.sx + (f.ex - f.sx) * persp;
+          const fy = f.sy + (f.ey - f.sy) * persp;
+          const sc = 0.35 + 1.25 * persp;
+          f.el.setAttribute("cx", fx.toFixed(1));
+          f.el.setAttribute("cy", fy.toFixed(1));
+          f.el.setAttribute("rx", (2.8 * sc).toFixed(2));
+          f.el.setAttribute("ry", (1.1 * sc).toFixed(2));
+        }
+
+        for (let i = 0; i < fallingDrips.length; i++) {
+          const d = fallingDrips[i];
+          const r = impactRipples[i];
+          const rawCycle = (sec / d.cycleSec + d.phase) % 1;
+
+          if (d.el) {
+            if (rawCycle < 0.76) {
+              const fallT = rawCycle / 0.76;
+              const accel = fallT * fallT;
+              const dy = d.topY + (d.landY - d.topY) * accel;
+              const alpha = fallT < 0.12 ? fallT / 0.12 : 1.0;
+              d.el.setAttribute("visibility", "visible");
+              d.el.setAttribute("opacity", alpha.toFixed(2));
+              d.el.setAttribute("transform", `translate(${d.x.toFixed(1)}, ${dy.toFixed(1)})`);
+            } else {
+              d.el.setAttribute("visibility", "hidden");
+            }
+          }
+
+          if (r && r.el) {
+            if (rawCycle >= 0.68) {
+              const ripT = clamp((rawCycle - 0.68) / 0.32, 0, 1);
+              const rx = 3.5 + (r.maxRx - 3.5) * ripT;
+              const ry = 1.3 + (r.maxRy - 1.3) * ripT;
+              const ripAlpha = (1 - ripT) * 0.65;
+              r.el.setAttribute("rx", rx.toFixed(2));
+              r.el.setAttribute("ry", ry.toFixed(2));
+              r.el.setAttribute("opacity", ripAlpha.toFixed(2));
+            } else {
+              r.el.setAttribute("opacity", "0");
+            }
+          }
+        }
+
+        for (let i = 0; i < shaftMotes.length; i++) {
+          const m = shaftMotes[i];
+          if (!m.el) continue;
+          const dx = Math.sin(sec * 0.75 + m.p) * 4.5 * m.sign;
+          const dy = Math.cos(sec * 0.55 + m.p) * 3.8;
+          m.el.setAttribute("cx", (m.bx + dx).toFixed(2));
+          m.el.setAttribute("cy", (m.by + dy).toFixed(2));
+        }
+      }
+
+      function renderAtMs(ms) {
+        const tMs = clamp(ms, 0, DURATION_MS);
+        const tSec = tMs / 1000;
+
+        if (tMs <= PHASE1_END_MS) {
+          const u1 = clamp(tMs / PHASE1_END_MS, 0, 1);
+          const dive = clamp(zoomDiveEase(u1), 0, 1);
+
+          const viewW = STAGE_W * Math.pow(DRAIN_W / STAGE_W, dive);
+          const viewH = STAGE_H * Math.pow(DRAIN_H / STAGE_H, dive);
+
+          const startCx = STAGE_W * 0.5;
+          const startCy = STAGE_H * 0.5;
+          const centerEase = smoothstep(clamp(u1 / 0.7, 0, 1));
+          const cx = startCx + (DRAIN_X - startCx) * centerEase;
+          const cy = startCy + (DRAIN_Y - startCy) * centerEase;
+
+          const scale = STAGE_W / viewW;
+          const tx = -(cx - viewW * 0.5) * scale;
+          const ty = -(cy - viewH * 0.5) * scale;
+
+          if (phase1Street) {
+            phase1Street.setAttribute("visibility", "visible");
+            phase1Street.setAttribute(
+              "transform",
+              `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`
+            );
+          }
+          if (phase3Sewer) {
+            phase3Sewer.setAttribute("visibility", "hidden");
+            phase3Sewer.setAttribute("opacity", "0");
+          }
+          if (blackoutVeil) {
+            const veil = smoothstep(clamp((tSec - 5.55) / 0.65, 0, 1));
+            blackoutVeil.setAttribute("opacity", veil.toFixed(3));
+          }
+        } else if (tMs < PHASE3_START_MS) {
+          if (phase1Street) {
+            phase1Street.setAttribute("visibility", "hidden");
+          }
+          if (phase3Sewer) {
+            phase3Sewer.setAttribute("visibility", "visible");
+            phase3Sewer.setAttribute("opacity", "0");
+          }
+          if (blackoutVeil) {
+            blackoutVeil.setAttribute("opacity", "1");
+          }
+        } else {
+          if (phase1Street) {
+            phase1Street.setAttribute("visibility", "hidden");
+          }
+
+          const u3 = clamp((tMs - PHASE3_START_MS) / (DURATION_MS - PHASE3_START_MS), 0, 1);
+          const glide = forwardGlideEase(u3);
+
+          // One-way forward camera glide stopping cleanly at 15.0s
+          const dollyScale = 1.0 + 0.36 * glide;
+          const dollyTx = SEWER_AXIS_X * (1 - dollyScale);
+          const dollyTy = SEWER_VP_Y * (1 - dollyScale);
+
+          if (phase3Sewer) {
+            phase3Sewer.setAttribute("visibility", "visible");
+            phase3Sewer.setAttribute("opacity", "1");
+          }
+          if (sewerGlideGroup) {
+            sewerGlideGroup.setAttribute(
+              "transform",
+              `translate(${dollyTx.toFixed(2)}, ${dollyTy.toFixed(2)}) scale(${dollyScale.toFixed(4)})`
+            );
+          }
+          if (blackoutVeil) {
+            const fadeOut = 1 - smoothstep(clamp((tSec - 6.8) / 1.15, 0, 1));
+            blackoutVeil.setAttribute("opacity", fadeOut.toFixed(3));
+          }
+        }
+
+        if (timeLabel) {
+          timeLabel.textContent = `${tSec.toFixed(1)}s / ${(DURATION_MS / 1000).toFixed(1)}s`;
+        }
+        if (scrubberInput && !scrubbing) {
+          scrubberInput.value = String(Math.round(tMs));
+        }
+        if (statusText && statusDot) {
+          if (tMs < PHASE1_END_MS) {
+            statusText.textContent = "Phố đêm 90° · Zoom vào lỗ cống";
+            statusDot.style.backgroundColor = "#38bdf8";
+          } else if (tMs < PHASE3_START_MS) {
+            statusText.textContent = "Đi sâu qua miệng cống tối đen...";
+            statusDot.style.backgroundColor = "#f59e0b";
+          } else if (tMs < DURATION_MS) {
+            statusText.textContent = "Lòng cống màu lục · Nước chảy & nước rỉ";
+            statusDot.style.backgroundColor = "#10b981";
+          } else {
+            statusText.textContent = "Dừng gọn tại 15.0s";
+            statusDot.style.backgroundColor = "#34d399";
+          }
+        }
+      }
+
+      function frameLoop(timestamp) {
+        try {
+          if (prevRafTs === null) {
+            prevRafTs = timestamp;
+          }
+          const deltaMs = timestamp - prevRafTs;
+          prevRafTs = timestamp;
+
+          if (!paused) {
+            const dtSec = Math.min(deltaMs, 100) / 1000;
+            sewerClockSec += dtSec;
+
+            if (currentMs <= PHASE1_END_MS) {
+              stepTraffic(dtSec);
+              renderTraffic();
+            }
+
+            updateSewerEffects(sewerClockSec);
+
+            if (!scrubbing && currentMs < DURATION_MS) {
+              currentMs = Math.min(DURATION_MS, currentMs + Math.min(deltaMs, 100));
+            }
+            renderAtMs(currentMs);
+          }
+        } catch (e) {
+          // Keep animation loop resilient
+        }
+        requestAnimationFrame(frameLoop);
+      }
+
+      if (btnPlayPause) {
+        btnPlayPause.addEventListener("click", function () {
+          if (paused && currentMs >= DURATION_MS) {
+            currentMs = 0;
+            initTraffic();
+            renderTraffic();
+          }
+          paused = !paused;
+          btnPlayPause.setAttribute("aria-pressed", String(paused));
+          btnPlayPause.textContent = paused ? "Phát" : "Tạm dừng";
+          prevRafTs = null;
+        });
+      }
+
+      if (btnReplay) {
+        btnReplay.addEventListener("click", function () {
+          currentMs = 0;
+          prevRafTs = null;
+          paused = false;
+          if (btnPlayPause) {
+            btnPlayPause.setAttribute("aria-pressed", "false");
+            btnPlayPause.textContent = "Tạm dừng";
+          }
+          initTraffic();
+          renderTraffic();
+          renderAtMs(currentMs);
+        });
+      }
+
+      if (scrubberInput) {
+        scrubberInput.addEventListener("pointerdown", function () {
+          scrubbing = true;
+        });
+        scrubberInput.addEventListener("pointerup", function () {
+          scrubbing = false;
+          prevRafTs = null;
+        });
+        scrubberInput.addEventListener("input", function (e) {
+          const val = parseFloat(e.target.value);
+          if (!Number.isNaN(val)) {
+            currentMs = clamp(val, 0, DURATION_MS);
+            renderAtMs(currentMs);
+          }
+        });
+        scrubberInput.addEventListener("change", function () {
+          scrubbing = false;
+          prevRafTs = null;
+        });
+      }
+
+      // Render immediately on load at t = 0.0s
+      initTraffic();
+      renderTraffic();
+      updateSewerEffects(0);
+      renderAtMs(0);
+      requestAnimationFrame(frameLoop);
+    })();
+  </script>
+</body>
+</html>
