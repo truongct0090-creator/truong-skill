@@ -1678,6 +1678,20 @@
       let isScrubbing = false;
       let lastFrameTime = performance.now();
 
+      // Deterministic capture API used by scripts/render_uploaded_html.py.
+      // Keep the interactive preview unchanged; capture mode is driven frame-by-frame.
+      window.__ANIMSTUDIO_DURATION__ = DURATION;
+      window.__ANIMSTUDIO_DIALOGUE__ = [];
+      window.__animstudioRenderAt = (timestamp) => {
+        const captureTime = Math.max(0, Math.min(DURATION, Number(timestamp) || 0));
+        elapsed = captureTime;
+        paused = true;
+        applyTimeline(captureTime);
+      };
+      if (window.__ANIMSTUDIO_CAPTURE__) {
+        paused = true;
+      }
+
       function setPausedState(nextPaused) {
         paused = nextPaused;
         toggleBtn.textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
@@ -1687,7 +1701,7 @@
       function frame(now) {
         const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
         lastFrameTime = now;
-        if (!paused && !isScrubbing) {
+        if (!window.__ANIMSTUDIO_CAPTURE__ && !paused && !isScrubbing) {
           elapsed = Math.min(DURATION, elapsed + dt);
           applyTimeline(elapsed);
           if (elapsed >= DURATION) {
