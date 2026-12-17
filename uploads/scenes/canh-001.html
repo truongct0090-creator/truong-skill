@@ -1624,7 +1624,7 @@
       // Deterministic capture API used by scripts/render_uploaded_html.py.
       // Keep interactive preview playback unchanged; capture mode is frame-driven.
       window.__ANIMSTUDIO_DURATION__ = DURATION;
-      window.__ANIMSTUDIO_DIALOGUE__ = [];
+      window.__ANIMSTUDIO_DIALOGUE__ = DIALOGUE_SCRIPT.map(({ id, speaker, start, end, text }) => ({ id, speaker, start, end, text }));
       window.__animstudioRenderAt = (timestamp) => {
         elapsed = Math.max(0, Math.min(DURATION, Number(timestamp) || 0));
         lastFrameTime = performance.now();
