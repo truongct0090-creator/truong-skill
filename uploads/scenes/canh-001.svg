@@ -26,8 +26,8 @@
   @keyframes dust{from{opacity:.08;transform:translateY(8px)}to{opacity:.42;transform:translateY(-18px)}}
   .lampf{animation:flicker 3.4s ease-in-out infinite}
   @keyframes flicker{0%,100%{opacity:.9}45%{opacity:.62}60%{opacity:1}}
-  .camfade{animation:fade 9s linear infinite}
-  @keyframes fade{0%,5%{opacity:1}9%,17%{opacity:0}83%,94%{opacity:0}98%,100%{opacity:1}}
+  .camfade{animation:fade 18s linear infinite}
+  @keyframes fade{0%,3%{opacity:1}7%,29%{opacity:0}33%,36%{opacity:1}40%,64%{opacity:0}68%,71%{opacity:1}75%,96%{opacity:0}100%{opacity:1}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important}}
  </style>
 </defs>
