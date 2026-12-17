@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="sceneTitle sceneDesc">
+<title id="sceneTitle">Bụi đời ống cống — Cảnh 1: Bãi đất khô</title>
+<desc id="sceneDesc">Hoạt cảnh SVG 16:9. Bốn nhân vật Ruồi, Muỗi, Gián, Chuột đi bộ vào một góc khô dưới cống và bắt đầu tranh giành lãnh thổ. Nhân vật được tải từ bốn SVG riêng trong uploads/characters/.</desc>
+<defs>
+ <linearGradient id="bgWall" x2="0" y2="1"><stop stop-color="#46504a"/><stop offset=".38" stop-color="#29332f"/><stop offset="1" stop-color="#151d1a"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#626252"/><stop offset=".16" stop-color="#3b4035"/><stop offset="1" stop-color="#171e1a"/></linearGradient>
+ <linearGradient id="pipe" x2="0" y2="1"><stop stop-color="#9a9a82"/><stop offset=".16" stop-color="#555c53"/><stop offset=".48" stop-color="#303b36"/><stop offset=".8" stop-color="#202a26"/><stop offset="1" stop-color="#101815"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8b9b82" stop-opacity=".8"/><stop offset=".35" stop-color="#49655b" stop-opacity=".95"/><stop offset="1" stop-color="#172e2b"/></linearGradient>
+ <linearGradient id="rust" x2="0" y2="1"><stop stop-color="#bd7548"/><stop offset="1" stop-color="#512b20"/></linearGradient>
+ <radialGradient id="lampGlow"><stop stop-color="#ffd98a" stop-opacity=".52"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+ <pattern id="brick" width="210" height="112" patternUnits="userSpaceOnUse">
+  <path d="M0 2H210M0 56H210M0 110H210M105 2V56M35 56V110M175 56V110" fill="none" stroke="#a5a18a" stroke-opacity=".15" stroke-width="5"/>
+  <path d="M12 15l28 -4m90 28l22 -5m-87 42l31 -3m89 23l20 -5" stroke="#c3b69a" stroke-opacity=".08" stroke-width="3"/>
+ </pattern>
+ <pattern id="floorGrain" width="100" height="70" patternUnits="userSpaceOnUse">
+  <circle cx="12" cy="16" r="3" fill="#d0c4a4" opacity=".15"/><circle cx="75" cy="52" r="2" fill="#d0c4a4" opacity=".12"/>
+  <path d="M25 60l17 -4m20 -42l13 -3" stroke="#d0c4a4" opacity=".12" stroke-width="2"/>
+ </pattern>
+ <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="glowBlur"><feGaussianBlur stdDeviation="28"/></filter>
+ <style>
+  .actor{transform-box:fill-box;transform-origin:center bottom}
+  .walk-ruoi{animation:walkRuoi 8s ease-in-out infinite}
+  .walk-muoi{animation:walkMuoi 8s ease-in-out infinite}
+  .walk-gian{animation:walkGian 8s ease-in-out infinite}
+  .walk-chuot{animation:walkChuot 8s ease-in-out infinite}
+  @keyframes walkRuoi{0%,8%{transform:translate(0,0)}18%{transform:translate(75px,-8px)}28%,100%{transform:translate(92px,0)}}
+  @keyframes walkMuoi{0%,14%{transform:translate(0,0)}24%{transform:translate(-70px,-7px)}34%,100%{transform:translate(-82px,0)}}
+  @keyframes walkGian{0%,22%{transform:translate(0,0)}32%{transform:translate(80px,-5px)}42%,100%{transform:translate(100px,0)}}
+  @keyframes walkChuot{0%,28%{transform:translate(0,0)}38%{transform:translate(-78px,-9px)}48%,100%{transform:translate(-94px,0)}}
+  .idle{animation:idle 2.6s ease-in-out infinite}
+  @keyframes idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+  .lampFlicker{animation:flicker 3.5s ease-in-out infinite}
+  @keyframes flicker{0%,100%{opacity:.85}45%{opacity:.58}55%{opacity:.95}}
+  .waterLine{animation:ripple 5s linear infinite}
+  @keyframes ripple{from{transform:translateX(0)}to{transform:translateX(-180px)}}
+  .dust{animation:dust 7s ease-in-out infinite}
+  @keyframes dust{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:.35;transform:translateY(-18px)}}
+  .speech{font-family:Arial,sans-serif;font-weight:800;fill:#241d17}
+  .caption{font-family:Arial,sans-serif;font-weight:900;letter-spacing:5px;fill:#f1dfba}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+ </style>
+</defs>
+
+<!-- Không gian cống: vòm bê tông, tường gạch cũ và đường ống lớn -->
+<rect width="1920" height="1080" fill="#111916"/>
+<path d="M0 0H1920V730H0Z" fill="url(#bgWall)"/>
+<path d="M0 0H1920V730H0Z" fill="url(#brick)" opacity=".9"/>
+<path d="M0 0H1920V220Q960 60 0 220Z" fill="#101815" opacity=".62"/>
+<path d="M-70 190Q960 -190 1990 190L1990 340Q960 25 -70 340Z" fill="url(#pipe)" stroke="#111916" stroke-width="22"/>
+<path d="M-50 255Q960 -40 1970 255" fill="none" stroke="#a6a58e" stroke-opacity=".22" stroke-width="16"/>
+<path d="M-40 310Q960 45 1960 310" fill="none" stroke="#090f0d" stroke-opacity=".75" stroke-width="26"/>
+<path d="M0 0H1920V1080H0Z" fill="url(#floorGrain)" opacity=".35"/>
+
+<!-- Vệt ẩm, rêu, rạn nứt -->
+<g fill="#526b50" opacity=".45">
+ <path d="M90 345q38 -65 74 -18q28 35 2 88q-40 22 -76 -4Z"/>
+ <path d="M1750 380q-20 -62 36 -83q58 13 46 78q-20 38 -82 5Z"/>
+ <path d="M330 555q18 -48 58 -22q25 28 -5 61q-42 12 -53 -39Z"/>
+ <path d="M1450 540q33 -54 71 -13q15 40 -25 64q-47 -3 -46 -51Z"/>
+</g>
+<g fill="none" stroke="#101714" stroke-width="8" opacity=".65">
+ <path d="M230 355l-34 47 21 30 -28 39M1580 300l-24 40 29 30 -17 52M790 260l-15 40 20 27 -24 37"/>
+</g>
+<g stroke="#7b8a72" stroke-width="8" stroke-linecap="round" opacity=".22">
+ <path d="M75 480q22 -38 42 -4m-25 20q32 -35 49 -8M1770 475q20 -40 42 -7m-24 28q30 -30 47 -7"/>
+</g>
+
+<!-- Đèn vàng treo lệch trái -->
+<g>
+ <path d="M265 0v102" stroke="#111916" stroke-width="13"/>
+ <path d="M240 100h50l-8 42h-34Z" fill="#1b211d" stroke="#0c100e" stroke-width="7"/>
+ <ellipse cx="265" cy="150" rx="280" ry="230" fill="url(#lampGlow)" class="lampFlicker"/>
+ <circle cx="265" cy="133" r="16" fill="#ffdf9c" class="lampFlicker"/>
+</g>
+
+<!-- Miệng nhánh cống bên phải -->
+<g transform="translate(1510 275)">
+ <path d="M0 370V150Q0 -20 190 -20Q380 -20 380 150V370Z" fill="#101714" stroke="#758074" stroke-width="22"/>
+ <path d="M28 370V155Q28 8 190 8Q352 8 352 155V370" fill="none" stroke="#303b34" stroke-width="20"/>
+ <path d="M55 360V165Q55 38 190 38Q325 38 325 165V360" fill="#090e0c"/>
+ <path d="M45 365H340" stroke="#9b9b80" stroke-opacity=".3" stroke-width="9"/>
+ <path d="M82 90l20 -23m190 5l20 28" stroke="#596c59" stroke-width="12" opacity=".6"/>
+</g>
+
+<!-- Đường ống phụ và song sắt -->
+<g>
+ <path d="M0 505H500" stroke="#111916" stroke-width="54"/>
+ <path d="M0 485H500" stroke="#68756a" stroke-width="20"/>
+ <path d="M0 520H500" stroke="#0b110f" stroke-width="17"/>
+ <path d="M120 475v65m48 -65v65m48 -65v65m48 -65v65" stroke="#252f29" stroke-width="12"/>
+</g>
+
+<!-- Nền sàn cống -->
+<path d="M0 685Q420 650 800 690T1920 670V1080H0Z" fill="url(#ground)"/>
+<path d="M0 685Q420 650 800 690T1920 670V1080H0Z" fill="url(#floorGrain)" opacity=".9"/>
+<path d="M0 880Q460 815 850 870T1920 845V1080H0Z" fill="#17211d" opacity=".8"/>
+<path d="M0 932Q420 880 830 925T1920 905" fill="none" stroke="#9b9a7a" stroke-opacity=".13" stroke-width="7"/>
+
+<!-- Vũng nước bẩn ở tiền cảnh -->
+<path d="M0 945Q230 900 410 940T810 938Q1010 905 1200 948T1580 932Q1770 908 1920 945V1080H0Z" fill="url(#water)" opacity=".94"/>
+<path d="M0 945Q230 900 410 940T810 938Q1010 905 1200 948T1580 932Q1770 908 1920 945" fill="none" stroke="#a6b49a" stroke-opacity=".35" stroke-width="7"/>
+<g class="waterLine" fill="none" stroke="#c2c7a4" stroke-opacity=".28" stroke-width="5">
+ <path d="M80 986q100 -18 200 0t200 0t200 0t200 0t200 0t200 0t200 0t200 0"/>
+ <path d="M-20 1035q90 -15 180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0"/>
+</g>
+
+<!-- Rác và đạo cụ nền -->
+<g>
+ <g transform="translate(110 725) rotate(-12)">
+  <path d="M0 40l24 -46 86 8 18 51 -35 30 -78 -9Z" fill="#8b744d" stroke="#30291e" stroke-width="8"/>
+  <path d="M25 2l72 12m-80 20l88 8" stroke="#d0b77b" stroke-width="5" opacity=".5"/>
+  <path d="M17 -3l-10 -19 40 7" fill="#b89d68"/>
+ </g>
+ <g transform="translate(1660 765) rotate(14)">
+  <path d="M0 0h128l-12 138H14Z" fill="#59665c" stroke="#18211c" stroke-width="10"/>
+  <path d="M-8 0h145v22H-8Z" fill="#9b9b7b" stroke="#18211c" stroke-width="8"/>
+  <path d="M25 34h75m-70 23h64" stroke="#c4c2a1" stroke-opacity=".35" stroke-width="6"/>
+  <path d="M37 -12v-18h50v18" fill="none" stroke="#202a24" stroke-width="10"/>
+ </g>
+ <g transform="translate(1320 825) rotate(-18)">
+  <path d="M0 25q35 -30 76 0l-12 38H12Z" fill="#b2a27c" stroke="#4c4839" stroke-width="7"/>
+  <path d="M13 30l43 19" stroke="#f0d9a7" stroke-width="5" opacity=".5"/>
+ </g>
+ <g transform="translate(470 805) rotate(8)">
+  <path d="M0 0h86l-8 58H10Z" fill="#7e4b36" stroke="#30231d" stroke-width="8"/>
+  <path d="M8 0q35 -20 70 0" fill="none" stroke="#c18b5f" stroke-width="8"/>
+ </g>
+ <path d="M1050 770q35 -35 72 -2l-16 29 -61 0Z" fill="#b2a27a" stroke="#494536" stroke-width="6"/>
+ <path d="M980 830l60 -14 25 23 -70 16Z" fill="#343c34" stroke="#151d19" stroke-width="6"/>
+</g>
+
+<!-- Vòng sáng đánh dấu góc đất khô mà cả bọn nhòm ngó -->
+<ellipse cx="960" cy="755" rx="410" ry="105" fill="#d8b66d" opacity=".12" filter="url(#glowBlur)"/>
+<path d="M560 765q390 -95 800 0" fill="none" stroke="#c5a56d" stroke-width="7" stroke-dasharray="18 18" opacity=".55"/>
+<g transform="translate(840 610)">
+ <path d="M0 0h240l-18 62H18Z" fill="#2a332b" stroke="#b4a27a" stroke-width="5" opacity=".9"/>
+ <text x="120" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="900" fill="#e6d2a4" letter-spacing="3">ĐẤT KHÔ</text>
+</g>
+
+<!-- Bóng đổ dưới chân -->
+<g fill="#050908" opacity=".58" filter="url(#softShadow)">
+ <ellipse cx="790" cy="880" rx="125" ry="32"/>
+ <ellipse cx="1050" cy="890" rx="125" ry="34"/>
+ <ellipse cx="1290" cy="880" rx="145" ry="35"/>
+ <ellipse cx="570" cy="890" rx="150" ry="35"/>
+</g>
+
+<!-- Nhân vật: giữ nguyên 4 SVG gốc, chỉ chuyển động tịnh tiến đi bộ trên mặt đất -->
+<g class="actor walk-ruoi" id="ruoi">
+ <image href="../characters/ruoi.svg" xlink:href="../characters/ruoi.svg" x="585" y="420" width="300" height="420" preserveAspectRatio="xMidYMax meet"/>
+</g>
+<g class="actor walk-muoi" id="muoi">
+ <image href="../characters/muoi.svg" xlink:href="../characters/muoi.svg" x="890" y="445" width="270" height="395" preserveAspectRatio="xMidYMax meet"/>
+</g>
+<g class="actor walk-gian" id="gian">
+ <image href="../characters/gian.svg" xlink:href="../characters/gian.svg" x="1130" y="420" width="310" height="420" preserveAspectRatio="xMidYMax meet"/>
+</g>
+<g class="actor walk-chuot" id="chuot">
+ <image href="../characters/chuot.svg" xlink:href="../characters/chuot.svg" x="390" y="390" width="360" height="470" preserveAspectRatio="xMidYMax meet"/>
+</g>
+
+<!-- Bụi lơ lửng sát nền -->
+<g class="dust" fill="#d3c49a">
+ <circle cx="700" cy="650" r="5" opacity=".4"/><circle cx="1220" cy="710" r="7" opacity=".35"/><circle cx="1500" cy="690" r="4" opacity=".4"/>
+ <circle cx="930" cy="560" r="4" opacity=".25"/><circle cx="360" cy="680" r="6" opacity=".25"/>
+</g>
+
+<!-- Bong bóng thoại xuất hiện sau khi cả bọn dừng lại -->
+<g opacity="0">
+ <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.28;.34;.72;1" dur="12s" repeatCount="indefinite"/>
+ <g transform="translate(610 345)">
+  <path d="M0 0q0 -28 32 -28h210q30 0 30 28v52q0 28 -30 28H92l-34 28 8 -28H32Q0 80 0 52Z" fill="#f3e8ce" stroke="#30291f" stroke-width="7"/>
+  <text class="speech" x="136" y="34" text-anchor="middle" font-size="28">GÓC NÀY TAO THẤY TRƯỚC!</text>
+ </g>
+ <g transform="translate(1125 355)">
+  <path d="M0 0q0 -25 28 -25h180q28 0 28 25v48q0 25 -28 25H90l-24 25 4 -25H28Q0 73 0 48Z" fill="#f3e8ce" stroke="#30291f" stroke-width="7"/>
+  <text class="speech" x="118" y="33" text-anchor="middle" font-size="26">MÀY THẤY BẰNG GÌ?</text>
+ </g>
+</g>
+
+<!-- Tiêu đề cảnh -->
+<g transform="translate(960 80)" text-anchor="middle">
+ <text class="caption" font-size="24" opacity=".72">BỤI ĐỜI ỐNG CỐNG</text>
+ <text class="caption" y="58" font-size="43">CẢNH 1 — BÃI ĐẤT KHÔ</text>
+</g>
+<g transform="translate(60 1010)">
+ <rect width="430" height="42" rx="10" fill="#0b110f" opacity=".72"/>
+ <text x="20" y="29" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#c9c1a7" letter-spacing="1">4 KẺ RÁCH VIỆC • 1 GÓC KHÔ • 0 LUẬT LỆ</text>
+</g>
+<g transform="translate(1770 70)" opacity=".65">
+ <circle r="28" fill="none" stroke="#c5b28a" stroke-width="3"/><path d="M-10 0h20M0 -10v20" stroke="#c5b28a" stroke-width="3"/>
+</g>
+</svg>
