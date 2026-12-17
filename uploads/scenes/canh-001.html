@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoạt cảnh đường lộ 90° &amp; Nội thất cống - 38.0s (SVG)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Thiết lập sân khấu 16:9 đáp ứng mọi kích thước màn hình */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070a0f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+    .stage {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #18221c;
+      box-shadow: 0 24px 68px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    svg { display: block; width: 100%; height: 100%; }
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: #1e293b;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fde047;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
+      cursor: pointer;
+    }
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #fde047;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Duy nhất một thẻ SVG 16:9 (1600x900), không dùng <filter> -->
+    <svg id="sceneSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+      <defs>
+        <!-- Gradient & pattern cho cảnh đường phố 90° -->
+        <linearGradient id="grassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2c4f2a" />
+          <stop offset="100%" stop-color="#1d381c" />
+        </linearGradient>
+        <linearGradient id="asphaltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1f2328" />
+          <stop offset="50%" stop-color="#2b3036" />
+          <stop offset="100%" stop-color="#1f2328" />
+        </linearGradient>
+        <pattern id="sidewalkTile" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="#7c858e" />
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5c646c" stroke-width="1" />
+        </pattern>
+        <radialGradient id="manholeHoleGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#040507" />
+          <stop offset="65%" stop-color="#101317" />
+          <stop offset="88%" stop-color="#23282e" />
+          <stop offset="100%" stop-color="#3c434a" />
+        </radialGradient>
+        <radialGradient id="manholeCoverGrad" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#6c757d" />
+          <stop offset="58%" stop-color="#495057" />
+          <stop offset="100%" stop-color="#2b3035" />
+        </radialGradient>
+        <radialGradient id="streetGlowOuter" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffe89c" stop-opacity="0.48" />
+          <stop offset="40%" stop-color="#ffca58" stop-opacity="0.24" />
+          <stop offset="72%" stop-color="#f59e0b" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="streetGlowCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+          <stop offset="35%" stop-color="#fef08a" stop-opacity="0.72" />
+          <stop offset="100%" stop-color="#facc15" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="beamRight" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#fffce0" stop-opacity="0.82" />
+          <stop offset="30%" stop-color="#fef08a" stop-opacity="0.35" />
+          <stop offset="75%" stop-color="#fde047" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="beamLeft" x1="100%" y1="50%" x2="0%" y2="50%">
+          <stop offset="0%" stop-color="#fffce0" stop-opacity="0.82" />
+          <stop offset="30%" stop-color="#fef08a" stop-opacity="0.35" />
+          <stop offset="75%" stop-color="#fde047" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="tailGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ff4d4d" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#ff0000" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Gradient cho nội thất cống, dòng nước & cột sáng -->
+        <linearGradient id="sewerWallBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3c423c" />
+          <stop offset="52%" stop-color="#272c28" />
+          <stop offset="88%" stop-color="#141715" />
+          <stop offset="100%" stop-color="#050605" />
+        </linearGradient>
+        <linearGradient id="sewerWalkwayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5e655f" />
+          <stop offset="55%" stop-color="#454b46" />
+          <stop offset="100%" stop-color="#2a2f2b" />
+        </linearGradient>
+        <linearGradient id="sewerWalkwaySheen" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9ca89b" stop-opacity="0.05" />
+          <stop offset="50%" stop-color="#e3edd8" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#626b61" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="sewerWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3b3a18" />
+          <stop offset="36%" stop-color="#4c441c" />
+          <stop offset="76%" stop-color="#272610" />
+          <stop offset="100%" stop-color="#0d1007" />
+        </linearGradient>
+        <linearGradient id="overheadShaftGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.78" />
+          <stop offset="42%" stop-color="#ebd98b" stop-opacity="0.36" />
+          <stop offset="80%" stop-color="#7c7d4e" stop-opacity="0.11" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="waterLightPoolGrad" cx="50%" cy="32%" r="55%">
+          <stop offset="0%" stop-color="#e6d786" stop-opacity="0.44" />
+          <stop offset="65%" stop-color="#7d7438" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Gradient cục cức -->
+        <linearGradient id="dungLumpGrad" x1="20%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stop-color="#6e4726" />
+          <stop offset="52%" stop-color="#4a2e16" />
+          <stop offset="100%" stop-color="#281709" />
+        </linearGradient>
+
+        <!-- Gradient & clipPath cho Nhân vật 1: Ruồi mặt trước -->
+        <linearGradient id="sewerFlyThoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#111a18" />
+          <stop offset="50%" stop-color="#28423b" />
+          <stop offset="100%" stop-color="#0d1412" />
+        </linearGradient>
+        <linearGradient id="sewerFlyAbdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#142420" />
+          <stop offset="30%" stop-color="#2b5448" />
+          <stop offset="50%" stop-color="#3a7060" />
+          <stop offset="70%" stop-color="#2b5448" />
+          <stop offset="100%" stop-color="#142420" />
+        </linearGradient>
+        <linearGradient id="sewerFlyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#cce0db" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#6b807a" stop-opacity="0.25" />
+        </linearGradient>
+        <linearGradient id="sewerFlyHeadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#16211e" />
+          <stop offset="50%" stop-color="#2c423c" />
+          <stop offset="100%" stop-color="#16211e" />
+        </linearGradient>
+        <radialGradient id="sewerFlyEyeBag" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.85" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="sewerCompoundEyeRed" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#ff4d4d" />
+          <stop offset="65%" stop-color="#a81414" />
+          <stop offset="100%" stop-color="#4d0606" />
+        </radialGradient>
+        <pattern id="sewerFacetPattern" width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M 4 0 L 0 0 0 4" fill="none" stroke="#2b0202" stroke-width="0.6" opacity="0.5" />
+        </pattern>
+        <clipPath id="clip-sewer-fly-eye-L">
+          <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" />
+        </clipPath>
+        <clipPath id="clip-sewer-fly-eye-R">
+          <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" />
+        </clipPath>
+        <clipPath id="clip-sewer-fly-mouth">
+          <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" />
+        </clipPath>
+
+        <!-- Gradient & clipPath cho Nhân vật 2: Muỗi mặt trước -->
+        <linearGradient id="mosq2-thoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#171518" />
+          <stop offset="50%" stop-color="#362f38" />
+          <stop offset="100%" stop-color="#121013" />
+        </linearGradient>
+        <linearGradient id="mosq2-abdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1c1619" />
+          <stop offset="30%" stop-color="#47282c" />
+          <stop offset="55%" stop-color="#693439" />
+          <stop offset="75%" stop-color="#47282c" />
+          <stop offset="100%" stop-color="#1c1619" />
+        </linearGradient>
+        <linearGradient id="mosq2-wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d8dee2" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#7c878f" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="mosq2-headGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#19161a" />
+          <stop offset="50%" stop-color="#38303b" />
+          <stop offset="100%" stop-color="#19161a" />
+        </linearGradient>
+        <radialGradient id="mosq2-eyeBag" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="clip-mosq2-eye-L">
+          <circle cx="158" cy="120" r="13.5" />
+        </clipPath>
+        <clipPath id="clip-mosq2-eye-R">
+          <circle cx="202" cy="121" r="12" />
+        </clipPath>
+        <clipPath id="clip-mosq2-mouth">
+          <path d="M 167 148 C 172 143, 188 143, 193 148 C 195 155, 189 162, 180 162 C 171 162, 165 155, 167 148 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- ==================== 1. CẢNH ĐƯỜNG PHỐ GÓC NHÌN 90° (0.0s - 11.2s) ==================== -->
+      <g id="street-scene">
+        <rect x="0" y="0" width="1600" height="900" fill="url(#grassGrad)" />
+        <rect x="0" y="190" width="1600" height="72" fill="url(#sidewalkTile)" />
+        <rect x="0" y="262" width="1600" height="8" fill="#525a63" />
+        <rect x="0" y="270" width="1600" height="360" fill="url(#asphaltGrad)" />
+        <line x1="0" y1="276" x2="1600" y2="276" stroke="#cbd5e1" stroke-width="4" opacity="0.78" />
+        <line x1="0" y1="624" x2="1600" y2="624" stroke="#cbd5e1" stroke-width="4" opacity="0.78" />
+        <line x1="0" y1="445" x2="1600" y2="445" stroke="#eab308" stroke-width="4" />
+        <line x1="0" y1="455" x2="1600" y2="455" stroke="#eab308" stroke-width="4" />
+
+        <!-- Vạch mũi tên định hướng & vạch sang đường -->
+        <g fill="#e2e8f0" opacity="0.22">
+          <polygon points="340,360 390,342 390,354 445,354 445,366 390,366 390,378" />
+          <polygon points="1030,360 1080,342 1080,354 1135,354 1135,366 1080,366 1080,378" />
+          <polygon points="445,532 395,514 395,526 340,526 340,538 395,538 395,550" />
+          <polygon points="1135,532 1085,514 1085,526 1030,526 1030,538 1085,538 1085,550" />
+        </g>
+
+        <g fill="#e2e8f0" opacity="0.8">
+          <rect x="1250" y="286" width="70" height="22" rx="2" />
+          <rect x="1250" y="326" width="70" height="22" rx="2" />
+          <rect x="1250" y="366" width="70" height="22" rx="2" />
+          <rect x="1250" y="406" width="70" height="22" rx="2" />
+          <rect x="1250" y="472" width="70" height="22" rx="2" />
+          <rect x="1250" y="512" width="70" height="22" rx="2" />
+          <rect x="1250" y="552" width="70" height="22" rx="2" />
+          <rect x="1250" y="592" width="70" height="22" rx="2" />
+        </g>
+
+        <rect x="0" y="630" width="1600" height="8" fill="#525a63" />
+        <rect x="0" y="638" width="1600" height="72" fill="url(#sidewalkTile)" />
+
+        <!-- Miệng cống (620, 578) và nắp cống (715, 576) -->
+        <g id="manhole-area">
+          <g transform="translate(620, 578)">
+            <circle cx="0" cy="0" r="46" fill="#495057" stroke="#1b1e22" stroke-width="2" />
+            <circle cx="0" cy="0" r="39" fill="#2f353b" stroke="#14171a" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="34" fill="url(#manholeHoleGrad)" />
+            <circle id="streetManholeRipple" cx="0" cy="0" r="10" fill="none" stroke="#4ea8de" stroke-width="1.4" opacity="0.7" />
+            <rect x="-12" y="-32" width="24" height="3" fill="#4f565e" rx="1" />
+            <rect x="-12" y="-24" width="24" height="3" fill="#343a40" rx="1" />
+          </g>
+          <g transform="translate(715, 576)">
+            <circle cx="4" cy="6" r="38" fill="#000000" opacity="0.42" />
+            <circle cx="0" cy="0" r="38" fill="url(#manholeCoverGrad)" stroke="#1b1e22" stroke-width="2" />
+            <circle cx="0" cy="0" r="32" fill="none" stroke="#23272b" stroke-width="2" />
+            <circle cx="0" cy="0" r="24" fill="none" stroke="#343a40" stroke-width="1.5" />
+            <circle cx="0" cy="0" r="14" fill="none" stroke="#23272b" stroke-width="1.5" />
+            <g stroke="#23272b" stroke-width="2">
+              <line x1="-22" y1="0" x2="22" y2="0" />
+              <line x1="0" y1="-22" x2="0" y2="22" />
+              <line x1="-15" y1="-15" x2="15" y2="15" />
+              <line x1="-15" y1="15" x2="15" y2="-15" />
+            </g>
+            <circle cx="-18" cy="0" r="2.8" fill="#14171a" />
+            <circle cx="18" cy="0" r="2.8" fill="#14171a" />
+            <circle cx="0" cy="0" r="5" fill="#5c646c" stroke="#23272b" stroke-width="1" />
+          </g>
+        </g>
+
+        <!-- Công trình hai bên đường -->
+        <g>
+          <g fill="#000000" opacity="0.34">
+            <rect x="68" y="35" width="240" height="140" rx="4" />
+            <rect x="358" y="40" width="280" height="135" rx="3" />
+            <rect x="688" y="35" width="260" height="140" rx="4" />
+            <rect x="1028" y="35" width="320" height="140" rx="4" />
+            <rect x="1398" y="40" width="180" height="135" rx="3" />
+            <rect x="48" y="750" width="290" height="135" rx="3" />
+            <rect x="388" y="745" width="260" height="145" rx="4" />
+            <rect x="708" y="750" width="310" height="140" rx="4" />
+            <rect x="1088" y="750" width="240" height="135" rx="3" />
+            <rect x="1378" y="745" width="200" height="145" rx="4" />
+          </g>
+          <rect x="60" y="25" width="240" height="140" fill="#8b372d" rx="4" />
+          <polygon points="60,25 300,25 270,95 90,95" fill="#a64337" />
+          <polygon points="60,165 300,165 270,95 90,95" fill="#6e2a22" />
+          <line x1="90" y1="95" x2="270" y2="95" stroke="#c25f53" stroke-width="4" />
+
+          <rect x="350" y="30" width="280" height="135" fill="#5e6770" rx="3" />
+          <rect x="370" y="45" width="240" height="105" fill="#77818a" />
+          <rect x="440" y="70" width="90" height="55" fill="#fde68a" opacity="0.55" stroke="#475569" stroke-width="2" />
+          <circle cx="570" cy="75" r="18" fill="#475569" stroke="#94a3b8" stroke-width="3" />
+
+          <rect x="680" y="25" width="260" height="140" fill="#234c70" rx="4" />
+          <polygon points="680,25 940,25 910,95 710,95" fill="#2c5e8a" />
+          <polygon points="680,165 940,165 910,95 710,95" fill="#193854" />
+          <line x1="710" y1="95" x2="910" y2="95" stroke="#4c82b3" stroke-width="4" />
+
+          <rect x="1020" y="25" width="320" height="140" fill="#9c5b2b" rx="4" />
+          <polygon points="1020,25 1340,25 1310,95 1050,95" fill="#b86d35" />
+          <polygon points="1020,165 1340,165 1310,95 1050,95" fill="#7a4620" />
+          <line x1="1050" y1="95" x2="1310" y2="95" stroke="#d48a53" stroke-width="4" />
+
+          <rect x="1390" y="30" width="180" height="135" fill="#4f565e" rx="3" />
+          <rect x="1408" y="48" width="144" height="99" fill="#6b727a" />
+
+          <rect x="40" y="740" width="290" height="135" fill="#525b63" rx="3" />
+          <rect x="60" y="758" width="250" height="99" fill="#6c757d" />
+          <circle cx="95" cy="790" r="16" fill="#3b4248" stroke="#9aa5b1" stroke-width="2.5" />
+
+          <rect x="380" y="735" width="260" height="145" fill="#225e5c" rx="4" />
+          <polygon points="380,735 640,735 610,807 410,807" fill="#2d7a78" />
+          <polygon points="380,880 640,880 610,807 410,807" fill="#184543" />
+          <line x1="410" y1="807" x2="610" y2="807" stroke="#4da3a0" stroke-width="4" />
+
+          <rect x="700" y="740" width="310" height="140" fill="#613a25" rx="4" />
+          <polygon points="700,740 1010,740 975,810 735,810" fill="#7a4b32" />
+          <polygon points="700,880 1010,880 975,810 735,810" fill="#4a2b1b" />
+          <line x1="735" y1="810" x2="975" y2="810" stroke="#9c6a4f" stroke-width="4" />
+
+          <rect x="1080" y="740" width="240" height="135" fill="#475569" rx="3" />
+          <rect x="1098" y="758" width="204" height="99" fill="#64748b" />
+          <circle cx="1130" cy="790" r="14" fill="#2e6e31" />
+          <circle cx="1130" cy="830" r="12" fill="#1f4d21" />
+
+          <rect x="1370" y="735" width="200" height="145" fill="#8b372d" rx="4" />
+          <polygon points="1370,735 1570,735 1545,807 1395,807" fill="#a64337" />
+          <polygon points="1370,880 1570,880 1545,807 1395,807" fill="#6e2a22" />
+          <line x1="1395" y1="807" x2="1545" y2="807" stroke="#c25f53" stroke-width="4" />
+        </g>
+
+        <!-- Tán cây xanh trên vỉa hè -->
+        <g>
+          <circle cx="184" cy="227" r="24" fill="#000000" opacity="0.32" />
+          <circle cx="180" cy="222" r="24" fill="#1e4d20" />
+          <circle cx="176" cy="218" r="16" fill="#2e6e31" />
+          <circle cx="1014" cy="227" r="26" fill="#000000" opacity="0.32" />
+          <circle cx="1010" cy="222" r="26" fill="#1e4d20" />
+          <circle cx="1006" cy="217" r="18" fill="#2e6e31" />
+          <circle cx="294" cy="685" r="25" fill="#000000" opacity="0.32" />
+          <circle cx="290" cy="680" r="25" fill="#1e4d20" />
+          <circle cx="286" cy="675" r="17" fill="#2e6e31" />
+          <circle cx="964" cy="685" r="23" fill="#000000" opacity="0.32" />
+          <circle cx="960" cy="680" r="23" fill="#1e4d20" />
+          <circle cx="956" cy="676" r="15" fill="#2e6e31" />
+        </g>
+
+        <!-- Xe hơi & xe máy hai chiều có đèn pha và đèn hậu -->
+        <g id="veh-car-l1" transform="translate(1500, 325)">
+          <polygon points="2,10 -195,-35 -195,48 2,22" fill="url(#beamLeft)" />
+          <polygon points="2,30 -195,4 -195,87 2,42" fill="url(#beamLeft)" />
+          <circle cx="118" cy="11" r="18" fill="url(#tailGlow)" />
+          <circle cx="118" cy="41" r="18" fill="url(#tailGlow)" />
+          <rect x="4" y="6" width="118" height="52" rx="12" fill="#000000" opacity="0.36" />
+          <rect x="0" y="0" width="118" height="52" rx="12" fill="#dc2626" />
+          <rect x="18" y="6" width="24" height="40" rx="5" fill="#0f172a" />
+          <rect x="82" y="7" width="18" height="38" rx="4" fill="#0f172a" />
+          <rect x="38" y="7" width="46" height="38" rx="4" fill="#ef4444" />
+          <rect x="0" y="7" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="0" y="35" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="114" y="6" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="114" y="36" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="24" y="2" width="14" height="4" rx="2" fill="#111827" />
+          <rect x="24" y="46" width="14" height="4" rx="2" fill="#111827" />
+          <rect x="82" y="2" width="14" height="4" rx="2" fill="#111827" />
+          <rect x="82" y="46" width="14" height="4" rx="2" fill="#111827" />
+        </g>
+
+        <g id="veh-car-l2" transform="translate(760, 365)">
+          <polygon points="2,10 -195,-35 -195,48 2,22" fill="url(#beamLeft)" />
+          <polygon points="2,30 -195,4 -195,87 2,42" fill="url(#beamLeft)" />
+          <circle cx="124" cy="11" r="18" fill="url(#tailGlow)" />
+          <circle cx="124" cy="41" r="18" fill="url(#tailGlow)" />
+          <rect x="4" y="6" width="124" height="52" rx="12" fill="#000000" opacity="0.36" />
+          <rect x="0" y="0" width="124" height="52" rx="12" fill="#e2e8f0" />
+          <rect x="20" y="6" width="24" height="40" rx="5" fill="#1e293b" />
+          <rect x="88" y="7" width="18" height="38" rx="4" fill="#1e293b" />
+          <rect x="40" y="7" width="50" height="38" rx="4" fill="#f8fafc" />
+          <rect x="0" y="7" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="0" y="35" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="120" y="6" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="120" y="36" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="26" y="2" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="26" y="46" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="88" y="2" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="88" y="46" width="14" height="4" rx="2" fill="#0f172a" />
+        </g>
+
+        <g id="veh-car-r1" transform="translate(180, 480)">
+          <polygon points="118,10 315,-35 315,48 118,22" fill="url(#beamRight)" />
+          <polygon points="118,30 315,4 315,87 118,42" fill="url(#beamRight)" />
+          <circle cx="2" cy="11" r="18" fill="url(#tailGlow)" />
+          <circle cx="2" cy="41" r="18" fill="url(#tailGlow)" />
+          <rect x="4" y="6" width="120" height="52" rx="12" fill="#000000" opacity="0.36" />
+          <rect x="0" y="0" width="120" height="52" rx="12" fill="#2563eb" />
+          <rect x="18" y="7" width="18" height="38" rx="4" fill="#0f172a" />
+          <rect x="76" y="6" width="24" height="40" rx="5" fill="#0f172a" />
+          <rect x="34" y="7" width="44" height="38" rx="4" fill="#3b82f6" />
+          <rect x="116" y="7" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="116" y="35" width="4" height="10" rx="1" fill="#fef08a" />
+          <rect x="0" y="6" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="0" y="36" width="4" height="10" rx="1" fill="#ff3b3b" />
+          <rect x="20" y="2" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="20" y="46" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="80" y="2" width="14" height="4" rx="2" fill="#0f172a" />
+          <rect x="80" y="46" width="14" height="4" rx="2" fill="#0f172a" />
+        </g>
+
+        <g id="veh-car-r2" transform="translate(920, 480)">
+          <polygon points="146,10 345,-35 345,48 146,22" fill="url(#beamRight)" />
+          <polygon points="146,32 345,6 345,89 146,44" fill="url(#beamRight)" />
+          <circle cx="2" cy="12" r="18" fill="url(#tailGlow)" />
+          <circle cx="2" cy="42" r="18" fill="url(#tailGlow)" />
+          <rect x="4" y="6" width="148" height="54" rx="6" fill="#000000" opacity="0.36" />
+          <rect x="0" y="0" width="98" height="54" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+          <rect x="100" y="4" width="48" height="46" rx="8" fill="#eab308" />
+          <rect x="128" y="8" width="14" height="38" rx="3" fill="#0f172a" />
+          <rect x="144" y="8" width="4" height="9" rx="1" fill="#fef08a" />
+          <rect x="144" y="37" width="4" height="9" rx="1" fill="#fef08a" />
+          <rect x="18" y="0" width="16" height="4" rx="2" fill="#111827" />
+          <rect x="18" y="50" width="16" height="4" rx="2" fill="#111827" />
+          <rect x="66" y="0" width="16" height="4" rx="2" fill="#111827" />
+          <rect x="66" y="50" width="16" height="4" rx="2" fill="#111827" />
+          <rect x="114" y="0" width="16" height="4" rx="2" fill="#111827" />
+          <rect x="114" y="50" width="16" height="4" rx="2" fill="#111827" />
+        </g>
+
+        <g id="veh-moto-r" transform="translate(540, 526)">
+          <polygon points="40,8 165,-16 165,38 40,14" fill="url(#beamRight)" />
+          <circle cx="2" cy="11" r="10" fill="url(#tailGlow)" />
+          <rect x="2" y="10" width="42" height="10" rx="5" fill="#000000" opacity="0.34" />
+          <rect x="0" y="6" width="42" height="10" rx="5" fill="#1e293b" />
+          <line x1="34" y1="0" x2="34" y2="22" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+          <circle cx="20" cy="11" r="8" fill="#10b981" stroke="#065f46" stroke-width="1.5" />
+          <circle cx="8" cy="11" r="4.5" fill="#0f172a" />
+          <circle cx="36" cy="11" r="4.5" fill="#0f172a" />
+        </g>
+
+        <!-- 4 đèn đường vàng ấm -->
+        <g transform="translate(460, 250)">
+          <g class="street-lamp-glow">
+            <circle cx="0" cy="56" r="175" fill="url(#streetGlowOuter)" />
+            <circle cx="0" cy="56" r="46" fill="url(#streetGlowCore)" />
+          </g>
+          <circle cx="0" cy="0" r="7" fill="#334155" />
+          <line x1="0" y1="0" x2="0" y2="54" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="0" cy="56" rx="11" ry="6" fill="#fffbeb" />
+        </g>
+        <g transform="translate(1150, 250)">
+          <g class="street-lamp-glow">
+            <circle cx="0" cy="56" r="175" fill="url(#streetGlowOuter)" />
+            <circle cx="0" cy="56" r="46" fill="url(#streetGlowCore)" />
+          </g>
+          <circle cx="0" cy="0" r="7" fill="#334155" />
+          <line x1="0" y1="0" x2="0" y2="54" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="0" cy="56" rx="11" ry="6" fill="#fffbeb" />
+        </g>
+        <g transform="translate(650, 650)">
+          <g class="street-lamp-glow">
+            <circle cx="0" cy="-56" r="195" fill="url(#streetGlowOuter)" />
+            <circle cx="0" cy="-56" r="54" fill="url(#streetGlowCore)" />
+          </g>
+          <circle cx="0" cy="0" r="7" fill="#334155" />
+          <line x1="0" y1="0" x2="0" y2="-54" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="0" cy="-56" rx="11" ry="6" fill="#fffbeb" />
+        </g>
+        <g transform="translate(1250, 650)">
+          <g class="street-lamp-glow">
+            <circle cx="0" cy="-56" r="175" fill="url(#streetGlowOuter)" />
+            <circle cx="0" cy="-56" r="46" fill="url(#streetGlowCore)" />
+          </g>
+          <circle cx="0" cy="0" r="7" fill="#334155" />
+          <line x1="0" y1="0" x2="0" y2="-54" stroke="#475569" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="0" cy="-56" rx="11" ry="6" fill="#fffbeb" />
+        </g>
+      </g>
+
+      <!-- ==================== 2 & 3. CẢNH NỘI THẤT CỐNG, DÒNG NƯỚC & LUỒNG SÁNG ==================== -->
+      <g id="sewer-scene" style="display: none;" opacity="0">
+        <!-- Tường bê tông rêu mốc nứt nẻ -->
+        <rect x="-1200" y="-600" width="4000" height="1145" fill="url(#sewerWallBackGrad)" />
+        <path d="M -1200 -600 L 2800 -600 L 2800 135 L 1850 112 L 1220 148 L 860 105 L 420 142 L -220 108 L -1200 138 Z" fill="#24331f" opacity="0.55" />
+        <g fill="#1c2618" opacity="0.46">
+          <path d="M -760 25 L -732 25 L -738 305 L -755 305 Z" />
+          <path d="M -380 30 L -352 30 L -358 310 L -375 310 Z" />
+          <path d="M 120 40 L 148 40 L 142 310 L 125 310 Z" />
+          <path d="M 480 20 L 516 20 L 508 350 L 488 350 Z" />
+          <path d="M 1040 35 L 1074 35 L 1066 330 L 1046 330 Z" />
+          <path d="M 1420 25 L 1452 25 L 1445 290 L 1426 290 Z" />
+          <path d="M 1860 30 L 1890 30 L 1884 315 L 1865 315 Z" />
+          <path d="M 2280 28 L 2310 28 L 2304 305 L 2285 305 Z" />
+        </g>
+
+        <g stroke="#121513" opacity="0.72" fill="none">
+          <line x1="-1200" y1="60" x2="2800" y2="60" stroke-width="2.5" />
+          <line x1="-1200" y1="220" x2="2800" y2="220" stroke-width="3" />
+          <line x1="-1200" y1="395" x2="2800" y2="395" stroke-width="2.5" />
+          <line x1="-820" y1="-600" x2="-820" y2="545" stroke-width="3" />
+          <line x1="-320" y1="-600" x2="-320" y2="545" stroke-width="3" />
+          <line x1="260" y1="-600" x2="260" y2="545" stroke-width="3" />
+          <line x1="800" y1="-600" x2="800" y2="545" stroke-width="3" />
+          <line x1="1320" y1="-600" x2="1320" y2="545" stroke-width="3" />
+          <line x1="1840" y1="-600" x2="1840" y2="545" stroke-width="3" />
+          <line x1="2340" y1="-600" x2="2340" y2="545" stroke-width="3" />
+        </g>
+
+        <g stroke="#0c0e0d" fill="none" stroke-linecap="round" opacity="0.82">
+          <polyline points="-540,115 -520,165 -536,210 -514,260" stroke-width="2.8" />
+          <polyline points="205,120 224,168 208,214 232,265 219,312" stroke-width="3.2" />
+          <polyline points="224,168 252,188 268,208" stroke-width="2" />
+          <polyline points="610,85 628,132 615,176 638,228" stroke-width="2.8" />
+          <polyline points="1160,140 1182,186 1166,235 1188,282" stroke-width="3" />
+          <polyline points="1540,160 1558,205 1545,248" stroke-width="2.4" />
+          <polyline points="2020,125 2040,175 2024,225" stroke-width="2.6" />
+        </g>
+
+        <g fill="#2e4625" opacity="0.62">
+          <ellipse cx="-640" cy="524" rx="140" ry="22" />
+          <ellipse cx="-220" cy="524" rx="140" ry="22" />
+          <ellipse cx="220" cy="522" rx="135" ry="22" />
+          <ellipse cx="580" cy="528" rx="170" ry="24" />
+          <ellipse cx="1020" cy="524" rx="155" ry="22" />
+          <ellipse cx="1460" cy="526" rx="145" ry="20" />
+          <ellipse cx="1920" cy="525" rx="135" ry="21" />
+          <ellipse cx="2340" cy="524" rx="140" ry="21" />
+        </g>
+
+        <!-- Đường xi măng ẩm ướt (y=536 đến y=668) -->
+        <polygon points="-1200,536 2800,536 2800,668 -1200,668" fill="url(#sewerWalkwayGrad)" />
+        <polygon points="-1200,536 2800,536 2800,668 -1200,668" fill="url(#sewerWalkwaySheen)" />
+        <line x1="-1200" y1="536" x2="2800" y2="536" stroke="#7c857d" stroke-width="3" opacity="0.82" />
+        <line x1="-1200" y1="668" x2="2800" y2="668" stroke="#1b1e1c" stroke-width="4" />
+        <g stroke="#222623" stroke-width="2" opacity="0.65">
+          <line x1="-740" y1="536" x2="-765" y2="668" />
+          <line x1="-340" y1="536" x2="-365" y2="668" />
+          <line x1="180" y1="536" x2="155" y2="668" />
+          <line x1="540" y1="536" x2="522" y2="668" />
+          <line x1="920" y1="536" x2="940" y2="668" />
+          <line x1="1320" y1="536" x2="1345" y2="668" />
+          <line x1="1760" y1="536" x2="1785" y2="668" />
+          <line x1="2180" y1="536" x2="2205" y2="668" />
+        </g>
+
+        <!-- Cục cức nằm lệch sang bên cạnh chân ruồi trên đường xi măng (x=612, y=584) -->
+        <g id="sewer-dung-lump" transform="translate(612, 584)">
+          <ellipse cx="4" cy="18" rx="34" ry="8" fill="#000000" opacity="0.44" />
+          <g id="dung-lump-body">
+            <path d="M -25 14 C -28 5, -18 -2, -8 -2 C -12 -10, -2 -16, 8 -14 C 16 -12, 19 -5, 16 1 C 25 2, 31 8, 27 15 C 22 20, -20 20, -25 14 Z"
+                  fill="url(#dungLumpGrad)" stroke="#160c05" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M -14 8 C -8 5, 2 5, 9 9 M -6 -3 C 0 -6, 7 -5, 10 -2"
+                  stroke="#211207" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.85" />
+            <ellipse cx="-4" cy="-8" rx="6" ry="2.2" transform="rotate(-12 -4 -8)" fill="#9c6c3e" opacity="0.62" />
+            <ellipse cx="14" cy="6" rx="5" ry="2" transform="rotate(14 14 6)" fill="#85582e" opacity="0.52" />
+          </g>
+        </g>
+
+        <!-- Nhân vật 1: Ruồi mặt trước tại translate(455, 172) scale(0.84) -->
+        <g id="sewer-fly-front-1" transform="translate(455, 172) scale(0.84)">
+          <ellipse cx="180" cy="486" rx="88" ry="14" fill="#000000" opacity="0.34" />
+          <g id="front-fly-root" transform="translate(0, 0)">
+            <g id="front-fly-wing-L">
+              <path d="M 146 184 C 78 165, 52 245, 92 315 C 118 355, 145 275, 148 205 Z" fill="url(#sewerFlyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 145 190 Q 95 215 85 280 M 145 196 Q 108 245 102 308 M 130 205 L 118 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7" />
+            </g>
+            <g id="front-fly-wing-R">
+              <path d="M 214 184 C 282 165, 308 245, 268 315 C 242 355, 215 275, 212 205 Z" fill="url(#sewerFlyWingGrad)" stroke="#1f2926" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 215 190 Q 265 215 275 280 M 215 196 Q 252 245 258 308 M 230 205 L 242 225" stroke="#2d3b37" stroke-width="1.2" fill="none" opacity="0.7" />
+            </g>
+            <g id="front-fly-legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g id="front-fly-leg-L">
+                <path d="M 163 382 L 144 432 L 138 482 L 115 486 M 134 483 L 122 489" stroke="#0d1211" stroke-width="6.5" />
+                <path d="M 163 382 L 144 432 L 138 482 L 115 486" stroke="#2d4740" stroke-width="3" />
+                <path d="M 142 448 L 134 452 M 140 464 L 132 468" stroke="#0d1211" stroke-width="1.5" />
+                <ellipse cx="163" cy="384" rx="6.5" ry="9.5" transform="rotate(20 163 384)" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+              <g id="front-fly-leg-R">
+                <path d="M 197 382 L 216 432 L 222 482 L 245 486 M 226 483 L 238 489" stroke="#0d1211" stroke-width="6.5" />
+                <path d="M 197 382 L 216 432 L 222 482 L 245 486" stroke="#2d4740" stroke-width="3" />
+                <path d="M 218 448 L 226 452 M 220 464 L 228 468" stroke="#0d1211" stroke-width="1.5" />
+                <ellipse cx="197" cy="384" rx="6.5" ry="9.5" transform="rotate(-20 197 384)" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+            </g>
+            <g id="front-fly-abdomen">
+              <path d="M 148 214 C 122 258, 128 352, 180 404 C 232 352, 238 258, 212 214 Z" fill="url(#sewerFlyAbdomenGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+              <g id="front-fly-abdomen-ribs">
+                <path d="M 140 245 Q 180 264 220 245" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                <path d="M 135 280 Q 180 300 225 280" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                <path d="M 140 315 Q 180 335 220 315" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                <path d="M 152 350 Q 180 368 208 350" stroke="#0e1c18" stroke-width="2.5" fill="none" />
+                <ellipse cx="180" cy="300" rx="18" ry="48" fill="#091210" opacity="0.32" />
+              </g>
+              <path d="M 134 265 L 126 262 M 133 295 L 125 294 M 226 265 L 234 262 M 227 295 L 235 294" stroke="#0d1211" stroke-width="1.8" stroke-linecap="round" />
+            </g>
+            <path d="M 138 192 C 138 156, 222 156, 222 192 C 222 216, 198 224, 180 224 C 162 224, 138 216, 138 192 Z" fill="url(#sewerFlyThoraxGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 164 166 L 160 212 M 180 163 L 180 215 M 196 166 L 200 212" stroke="#0d1211" stroke-width="2.5" opacity="0.55" stroke-linecap="round" />
+            <path d="M 145 170 L 138 160 M 215 170 L 222 160" stroke="#0d1211" stroke-width="2" stroke-linecap="round" />
+
+            <g id="front-fly-arms" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g id="front-fly-arm-mid-L">
+                <path d="M 145 216 L 110 264 L 152 302 M 152 302 L 163 298 M 152 302 L 164 304 M 152 302 L 159 310" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 145 216 L 110 264 L 152 302" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="145" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+              <g id="front-fly-arm-mid-R">
+                <path d="M 215 216 L 250 264 L 208 302 M 208 302 L 197 298 M 208 302 L 196 304 M 208 302 L 201 310" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 215 216 L 250 264 L 208 302" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="215" cy="216" r="4.8" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+              <g id="front-fly-arm-up-L">
+                <path d="M 144 186 L 102 196 L 148 214 M 148 214 L 158 209 M 148 214 L 160 215 M 148 214 L 155 221" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 144 186 L 102 196 L 148 214" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="144" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+              <g id="front-fly-arm-up-R">
+                <path d="M 216 186 L 258 196 L 212 214 M 212 214 L 202 209 M 212 214 L 200 215 M 212 214 L 205 221" stroke="#0d1211" stroke-width="5.5" />
+                <path d="M 216 186 L 258 196 L 212 214" stroke="#2d4740" stroke-width="2.5" />
+                <circle cx="216" cy="186" r="5" fill="#182924" stroke="#0d1211" stroke-width="2" />
+              </g>
+            </g>
+
+            <path d="M 164 166 L 164 180 Q 180 186 196 180 L 196 166 Z" fill="#111a18" stroke="#0d1211" stroke-width="2.5" />
+            <g id="front-fly-head">
+              <g id="front-fly-antenna-L">
+                <ellipse cx="171" cy="121" rx="2.5" ry="5" transform="rotate(15 171 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5" />
+                <path d="M 169 125 Q 162 132 157 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              </g>
+              <g id="front-fly-antenna-R">
+                <ellipse cx="189" cy="121" rx="2.5" ry="5" transform="rotate(-15 189 121)" fill="#182924" stroke="#0d1211" stroke-width="1.5" />
+                <path d="M 191 125 Q 198 132 203 137" stroke="#0d1211" stroke-width="1.5" fill="none" stroke-linecap="round" />
+              </g>
+              <path d="M 142 118 C 142 92, 218 92, 218 118 C 220 138, 206 148, 198 164 C 190 176, 170 176, 162 164 C 154 148, 140 138, 142 118 Z" fill="url(#sewerFlyHeadGrad)" stroke="#0d1211" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 152 142 Q 162 150 160 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path d="M 208 142 Q 198 150 200 158" stroke="#0b1210" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+              <g id="front-fly-eye-L">
+                <ellipse cx="155" cy="126" rx="20" ry="23" fill="url(#sewerFlyEyeBag)" />
+                <g clip-path="url(#clip-sewer-fly-eye-L)">
+                  <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#sewerCompoundEyeRed)" />
+                  <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="url(#sewerFacetPattern)" />
+                  <path d="M 140 116 L 147 119 M 142 132 L 148 128 M 168 110 L 163 115" stroke="#ffcccc" stroke-width="1" opacity="0.65" />
+                  <g id="front-fly-pupil-L">
+                    <circle cx="157" cy="122" r="6.5" fill="#1a0202" opacity="0.88" />
+                    <circle cx="154" cy="119" r="1.8" fill="#ffffff" opacity="0.85" />
+                  </g>
+                  <g id="front-fly-eyelid-up-L">
+                    <rect x="133" y="96" width="44" height="24" fill="#182622" />
+                    <path d="M 136 119 Q 155 122 174 118" stroke="#0d1211" stroke-width="1.8" fill="none" />
+                  </g>
+                  <g id="front-fly-eyelid-low-L">
+                    <rect x="133" y="138" width="44" height="12" fill="#1f302b" />
+                    <path d="M 136 139 Q 155 142 174 138" stroke="#0d1211" stroke-width="1.5" fill="none" />
+                  </g>
+                </g>
+                <ellipse cx="155" cy="122" rx="18" ry="22" transform="rotate(-10 155 122)" fill="none" stroke="#0d1211" stroke-width="2.5" />
+                <path d="M 142 141 Q 155 148 168 141" stroke="#0d1211" stroke-width="1.8" fill="none" />
+              </g>
+
+              <g id="front-fly-eye-R">
+                <ellipse cx="205" cy="126" rx="19" ry="22" fill="url(#sewerFlyEyeBag)" />
+                <g clip-path="url(#clip-sewer-fly-eye-R)">
+                  <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#sewerCompoundEyeRed)" />
+                  <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="url(#sewerFacetPattern)" />
+                  <path d="M 192 118 L 198 121 M 218 130 L 211 127 M 208 107 L 205 114" stroke="#ffcccc" stroke-width="1" opacity="0.65" />
+                  <g id="front-fly-pupil-R">
+                    <circle cx="202" cy="125" r="2.6" fill="#1a0202" opacity="0.9" />
+                  </g>
+                  <g id="front-fly-eyelid-up-R">
+                    <path d="M 186 120 Q 205 126 224 118 L 222 100 L 188 100 Z" fill="#182622" stroke="#0d1211" stroke-width="1.8" />
+                  </g>
+                  <g id="front-fly-eyelid-low-R">
+                    <rect x="186" y="137" width="38" height="12" fill="#1f302b" />
+                    <path d="M 188 138 Q 205 142 222 138" stroke="#0d1211" stroke-width="1.5" fill="none" />
+                  </g>
+                </g>
+                <ellipse cx="205" cy="123" rx="16.5" ry="20.5" transform="rotate(10 205 123)" fill="none" stroke="#0d1211" stroke-width="2.5" />
+                <path d="M 192 141 Q 205 147 218 141" stroke="#0d1211" stroke-width="1.8" fill="none" />
+              </g>
+
+              <g id="front-fly-brow-L">
+                <path d="M 138 101 Q 156 109 172 99" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              </g>
+              <g id="front-fly-brow-R">
+                <path d="M 188 101 Q 204 111 222 103" stroke="#0a0f0e" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              </g>
+
+              <g id="front-fly-mouth">
+                <g clip-path="url(#clip-sewer-fly-mouth)">
+                  <rect x="165" y="146" width="30" height="22" fill="#240608" />
+                  <g id="front-fly-proboscis">
+                    <path d="M 175 150 L 173 162 C 173 166, 187 166, 187 162 L 185 150 Z" fill="#8f2d3b" stroke="#0d1211" stroke-width="1.5" />
+                    <path d="M 180 155 L 180 165" stroke="#3d0c13" stroke-width="1.2" />
+                  </g>
+                </g>
+                <path d="M 168 152 C 173 147, 187 147, 192 152 C 194 159, 188 166, 180 166 C 172 166, 166 159, 168 152 Z" fill="none" stroke="#0d1211" stroke-width="2" />
+                <path d="M 173 169 Q 180 172 187 169" stroke="#0d1211" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                <g id="front-fly-drool">
+                  <path d="M 188 162 C 190 172, 192 185, 190 196 C 189 200, 186 200, 186 195 C 186 185, 185 172, 184 164 Z" fill="#a8e6cf" opacity="0.88" />
+                  <circle id="front-fly-drool-drop" cx="188" cy="206" r="2.5" fill="#a8e6cf" opacity="0.88" />
+                  <path d="M 172 163 C 171 170, 170 178, 171 183 C 172 185, 174 184, 174 181 C 174 175, 174 168, 175 164 Z" fill="#a8e6cf" opacity="0.88" />
+                </g>
+              </g>
+            </g>
+
+            <g id="front-fly-fx">
+              <path id="front-fly-fx-twitch-L" d="M 130 102 L 120 97 M 128 112 L 116 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+              <path id="front-fly-fx-twitch-R" d="M 230 102 L 240 97 M 232 112 L 244 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+              <path id="front-fly-fx-rumble-L" d="M 118 291 Q 112 298 118 305 Q 124 312 118 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75" />
+              <path id="front-fly-fx-rumble-R" d="M 242 291 Q 248 298 242 305 Q 236 312 242 319" stroke="#1f3831" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.75" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Nhân vật 2: Muỗi mặt trước tại translate(835, 170) scale(0.85) -->
+        <g id="sewer-mosquito-front-2" transform="translate(835, 170) scale(0.85)">
+          <ellipse cx="180" cy="486" rx="82" ry="13" fill="#000000" opacity="0.34" />
+          <g id="mosq2-root" transform="translate(0, 0)">
+            <g id="mosq2-wing-L">
+              <path d="M 146 184 C 82 152, 54 205, 96 278 C 118 315, 145 255, 149 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 145 190 Q 98 195 88 255 M 145 196 Q 108 228 106 276" stroke="#2c272f" stroke-width="1.2" fill="none" opacity="0.7" />
+            </g>
+            <g id="mosq2-wing-R">
+              <path d="M 214 184 C 278 152, 306 205, 264 278 C 242 315, 215 255, 211 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 215 190 Q 262 195 272 255 M 215 196 Q 252 228 254 276" stroke="#2c272f" stroke-width="1.2" fill="none" opacity="0.7" />
+            </g>
+            <g id="mosq2-legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g id="mosq2-leg-L">
+                <path d="M 165 384 L 143 434 L 139 482 L 114 486 M 136 483 L 124 490" stroke="#110f12" stroke-width="5.2" />
+                <path d="M 165 384 L 143 434 L 139 482 L 114 486" stroke="#453c47" stroke-width="2.2" />
+                <ellipse cx="165" cy="386" rx="6" ry="8.5" transform="rotate(20 165 386)" fill="#242026" stroke="#110f12" stroke-width="2" />
+              </g>
+              <g id="mosq2-leg-R">
+                <path d="M 195 384 L 217 434 L 221 482 L 246 486 M 224 483 L 236 490" stroke="#110f12" stroke-width="5.2" />
+                <path d="M 195 384 L 217 434 L 221 482 L 246 486" stroke="#453c47" stroke-width="2.2" />
+                <ellipse cx="195" cy="386" rx="6" ry="8.5" transform="rotate(-20 195 386)" fill="#242026" stroke="#110f12" stroke-width="2" />
+              </g>
+            </g>
+            <g id="mosq2-abdomen">
+              <path d="M 154 210 C 144 265, 148 355, 180 406 C 212 355, 216 265, 206 210 Z" fill="url(#mosq2-abdomenGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+              <g id="mosq2-abdomen-ribs">
+                <path d="M 150 242 Q 180 256 210 242" stroke="#1a1317" stroke-width="2.2" fill="none" />
+                <path d="M 148 274 Q 180 290 212 274" stroke="#c9b8ba" stroke-width="1.6" fill="none" opacity="0.55" />
+                <path d="M 150 306 Q 180 322 210 306" stroke="#1a1317" stroke-width="2.2" fill="none" />
+                <path d="M 154 338 Q 180 352 206 338" stroke="#c9b8ba" stroke-width="1.6" fill="none" opacity="0.55" />
+                <path d="M 161 368 Q 180 380 199 368" stroke="#1a1317" stroke-width="2.2" fill="none" />
+                <ellipse cx="180" cy="298" rx="13" ry="50" fill="#120c0e" opacity="0.3" />
+              </g>
+            </g>
+            <path d="M 140 190 C 140 156, 220 156, 220 190 C 220 212, 198 220, 180 220 C 162 220, 140 212, 140 190 Z" fill="url(#mosq2-thoraxGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+            <ellipse cx="165" cy="184" rx="9" ry="12" transform="rotate(-8 165 184)" fill="#141115" opacity="0.65" />
+            <ellipse cx="195" cy="184" rx="9" ry="12" transform="rotate(8 195 184)" fill="#141115" opacity="0.65" />
+
+            <g id="mosq2-arms" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g id="mosq2-arm-mid-L">
+                <path d="M 148 212 L 114 262 L 157 298 M 157 298 L 167 294 M 157 298 L 168 300 M 157 298 L 163 306" stroke="#110f12" stroke-width="4.8" />
+                <path d="M 148 212 L 114 262 L 157 298" stroke="#453c47" stroke-width="2" />
+                <circle cx="148" cy="212" r="4.5" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+              </g>
+              <g id="mosq2-arm-mid-R">
+                <path d="M 212 212 L 246 262 L 203 298 M 203 298 L 193 294 M 203 298 L 192 300 M 203 298 L 197 306" stroke="#110f12" stroke-width="4.8" />
+                <path d="M 212 212 L 246 262 L 203 298" stroke="#453c47" stroke-width="2" />
+                <circle cx="212" cy="212" r="4.5" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+              </g>
+              <g id="mosq2-arm-up-L">
+                <path d="M 145 185 L 98 176 L 76 214 M 76 214 L 66 220 M 76 214 L 71 227 M 76 214 L 81 226" stroke="#110f12" stroke-width="4.8" />
+                <path d="M 145 185 L 98 176 L 76 214" stroke="#453c47" stroke-width="2" />
+                <circle cx="145" cy="185" r="4.8" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+              </g>
+              <g id="mosq2-arm-up-R">
+                <path d="M 215 185 L 262 172 L 284 210 M 284 210 L 294 216 M 284 210 L 289 223 M 284 210 L 279 222" stroke="#110f12" stroke-width="4.8" />
+                <path d="M 215 185 L 262 172 L 284 210" stroke="#453c47" stroke-width="2" />
+                <circle cx="215" cy="185" r="4.8" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+              </g>
+            </g>
+
+            <path d="M 164 164 L 164 178 Q 180 184 196 178 L 196 164 Z" fill="#171518" stroke="#110f12" stroke-width="2.5" />
+            <g id="mosq2-head">
+              <g id="mosq2-antenna-L">
+                <path d="M 164 104 C 140 66, 98 56, 68 72 C 52 80, 44 66, 34 68" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <path d="M 146 84 L 142 75 M 130 74 L 127 65 M 112 68 L 110 59 M 94 66 L 93 57 M 78 68 L 77 60 M 58 76 L 54 68 M 48 74 L 46 65 M 40 70 L 38 62" stroke="#110f12" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                <circle cx="164" cy="104" r="3" fill="#242026" />
+              </g>
+              <g id="mosq2-antenna-R">
+                <path d="M 196 104 C 222 54, 262 38, 292 58 C 308 66, 316 52, 326 60" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                <path d="M 214 82 L 218 73 M 230 68 L 233 59 M 248 56 L 250 47 M 266 50 L 267 41 M 282 52 L 283 44 M 302 62 L 306 54 M 312 60 L 314 51 M 320 58 L 323 50" stroke="#110f12" stroke-width="1.2" fill="none" stroke-linecap="round" />
+                <circle cx="196" cy="104" r="3" fill="#242026" />
+              </g>
+              <path d="M 146 115 C 146 92, 214 92, 214 115 C 216 134, 204 144, 198 160 C 190 174, 170 174, 162 160 C 156 144, 144 134, 146 115 Z" fill="url(#mosq2-headGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 151 136 Q 161 146 159 156" stroke="#120f14" stroke-width="2.4" fill="none" stroke-linecap="round" />
+              <path d="M 209 136 Q 199 146 201 156" stroke="#120f14" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+              <g id="mosq2-brow-L">
+                <path d="M 145 106 Q 159 112 172 103" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" />
+              </g>
+              <g id="mosq2-brow-R">
+                <path d="M 188 105 Q 201 113 215 107" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" />
+              </g>
+
+              <g id="mosq2-eye-L">
+                <ellipse cx="158" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+                <g clip-path="url(#clip-mosq2-eye-L)">
+                  <circle cx="158" cy="120" r="13.5" fill="#fff9e6" />
+                  <path d="M 147 116 L 152 118 M 149 126 L 153 123 M 167 113 L 163 117" stroke="#d92626" stroke-width="1" />
+                  <g id="mosq2-pupil-L">
+                    <circle cx="159" cy="120" r="6.2" fill="#0d0401" />
+                    <circle cx="157" cy="118" r="1.5" fill="#ffffff" />
+                  </g>
+                  <g id="mosq2-eyelid-up-L">
+                    <rect x="142" y="104" width="32" height="16" fill="#29232b" />
+                    <path d="M 145 119 Q 158 121 171 118" stroke="#110f12" stroke-width="1.5" fill="none" />
+                  </g>
+                  <g id="mosq2-eyelid-low-L">
+                    <rect x="142" y="129" width="32" height="8" fill="#362f38" />
+                    <path d="M 145 130 Q 158 132 171 129" stroke="#110f12" stroke-width="1.2" fill="none" />
+                  </g>
+                </g>
+                <circle cx="158" cy="120" r="13.5" fill="none" stroke="#110f12" stroke-width="2" />
+                <path d="M 146 132 Q 158 138 170 132" stroke="#120f14" stroke-width="1.5" fill="none" />
+              </g>
+
+              <g id="mosq2-eye-R">
+                <ellipse cx="202" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+                <g clip-path="url(#clip-mosq2-eye-R)">
+                  <circle cx="202" cy="121" r="12" fill="#fff9e6" />
+                  <path d="M 192 118 L 197 120 M 211 124 L 206 122 M 205 111 L 203 116" stroke="#d92626" stroke-width="1" />
+                  <g id="mosq2-pupil-R">
+                    <circle cx="200" cy="122" r="2.3" fill="#0d0401" />
+                  </g>
+                  <g id="mosq2-eyelid-up-R">
+                    <path d="M 190 119 Q 202 123 214 117 L 212 108 L 192 108 Z" fill="#29232b" stroke="#110f12" stroke-width="1.5" />
+                  </g>
+                  <g id="mosq2-eyelid-low-R">
+                    <rect x="189" y="129" width="26" height="7" fill="#362f38" />
+                    <path d="M 191 130 Q 202 133 213 129" stroke="#110f12" stroke-width="1.2" fill="none" />
+                  </g>
+                </g>
+                <circle cx="202" cy="121" r="12" fill="none" stroke="#110f12" stroke-width="2" />
+                <path d="M 191 132 Q 202 137 213 132" stroke="#120f14" stroke-width="1.5" fill="none" />
+              </g>
+
+              <!-- Mí mắt khép kín hoàn toàn cả hai mắt muỗi khi hào hứng (26.7s - 29.8s) -->
+              <g id="mosq2-excited-shut-eyes" opacity="0" fill="none" stroke="#110f12" stroke-width="2.6" stroke-linecap="round">
+                <ellipse cx="158" cy="120" rx="14.5" ry="14.5" fill="#2d2630" stroke="#110f12" stroke-width="2.2" />
+                <ellipse cx="202" cy="121" rx="13.5" ry="13.5" fill="#2d2630" stroke="#110f12" stroke-width="2.2" />
+                <path d="M 145 120 Q 158 128 171 119" />
+                <path d="M 190 121 Q 202 128 214 120" />
+                <ellipse cx="147" cy="128" rx="4.5" ry="2.5" fill="#fb7185" stroke="none" opacity="0.55" />
+                <ellipse cx="213" cy="128" rx="4.5" ry="2.5" fill="#fb7185" stroke="none" opacity="0.55" />
+              </g>
+
+              <g id="mosq2-mouth">
+                <g clip-path="url(#clip-mosq2-mouth)">
+                  <rect x="165" y="142" width="30" height="22" fill="#2b0707" />
+                </g>
+                <g id="mosq2-proboscis">
+                  <path d="M 178 150 L 182 150 L 181 186 L 180 192 L 179 186 Z" fill="#2b252e" stroke="#110f12" stroke-width="1.5" stroke-linejoin="round" />
+                  <line x1="180" y1="152" x2="180" y2="184" stroke="#8a2633" stroke-width="1" />
+                </g>
+                <path d="M 167 148 C 172 143, 188 143, 193 148 C 195 155, 189 162, 180 162 C 171 162, 165 155, 167 148 Z" fill="none" stroke="#110f12" stroke-width="2" />
+                <path d="M 174 164 Q 180 167 186 164" stroke="#110f12" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                <g id="mosq2-drool">
+                  <path d="M 186 157 C 188 167, 190 180, 188 191 C 187 195, 184 195, 184 190 C 184 180, 183 167, 183 159 Z" fill="#a8e6cf" opacity="0.88" />
+                  <circle id="mosq2-drool-drop" cx="186" cy="201" r="2.4" fill="#a8e6cf" opacity="0.88" />
+                  <path d="M 174 158 C 173 165, 172 173, 173 178 C 174 180, 176 179, 176 176 C 176 170, 176 163, 176 159 Z" fill="#a8e6cf" opacity="0.88" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Cục cức dính lên mặt muỗi khi bị ném trúng tại 32.05s -->
+            <g id="mosq2-dung-splat" transform="translate(180, 134) scale(0)" opacity="0">
+              <path d="M -24 2 C -26 -8, -14 -15, -4 -12 C -2 -20, 8 -22, 14 -14 C 24 -12, 28 -2, 22 7 C 16 16, -16 14, -24 2 Z"
+                    fill="url(#dungLumpGrad)" stroke="#160c05" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="-18" cy="14" r="3.5" fill="#4a2e16" stroke="#160c05" stroke-width="1.4" />
+              <circle cx="19" cy="13" r="3" fill="#4a2e16" stroke="#160c05" stroke-width="1.4" />
+              <ellipse cx="-3" cy="-9" rx="6" ry="2.2" fill="#9c6c3e" opacity="0.55" />
+            </g>
+
+            <g id="mosq2-fx">
+              <path id="mosq2-fx-twitch-L" d="M 132 102 L 122 97 M 130 112 L 118 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+              <path id="mosq2-fx-twitch-R" d="M 228 102 L 238 97 M 230 112 L 242 112" stroke="#222" stroke-width="2" stroke-linecap="round" />
+              <path id="mosq2-fx-rumble-L" d="M 126 286 Q 120 293 126 300 Q 132 307 126 314" stroke="#362c38" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.72" />
+              <path id="mosq2-fx-rumble-R" d="M 234 286 Q 240 293 234 300 Q 228 307 234 314" stroke="#362c38" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.72" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Cục cức được tay ruồi nhấc lên và ném theo quỹ đạo parabol tới mặt muỗi -->
+        <g id="thrown-dung-projectile" transform="translate(612, 584) scale(0.95)" opacity="0">
+          <path d="M -22 10 C -24 2, -15 -4, -6 -3 C -9 -10, -1 -15, 7 -13 C 14 -11, 17 -5, 14 1 C 22 2, 27 7, 23 13 C 18 17, -17 17, -22 10 Z"
+                fill="url(#dungLumpGrad)" stroke="#160c05" stroke-width="2.2" stroke-linejoin="round" />
+        </g>
+
+        <!-- Dòng nước cống đục chảy liên tục ở phía trước (y=668+) -->
+        <g id="sewer-flowing-water">
+          <polygon points="-1200,668 2800,668 2800,1560 -1200,1560" fill="url(#sewerWaterGrad)" />
+          <line x1="-1200" y1="668" x2="2800" y2="668" stroke="#857b39" stroke-width="4" opacity="0.9" />
+          <ellipse cx="800" cy="755" rx="1150" ry="102" fill="url(#waterLightPoolGrad)" />
+          <g id="water-flow-bands"></g>
+          <g id="water-flow-ripples" fill="none"></g>
+          <g id="water-flow-debris"></g>
+        </g>
+
+        <!-- Luồng sáng thẳng đứng cố định theo tọa độ thế giới + hạt bụi/hơi ẩm bay lơ lửng -->
+        <g id="stationary-light-shaft" transform="translate(0, 0)">
+          <polygon id="shaftBeamOuter" points="650,-600 950,-600 1015,1080 585,1080" fill="url(#overheadShaftGrad)" opacity="0.95" />
+          <polygon id="shaftBeamCore" points="715,-600 885,-600 925,980 675,980" fill="url(#overheadShaftGrad)" opacity="0.58" />
+          <rect id="shaftBeamColumn" x="752" y="-600" width="96" height="1480" fill="url(#overheadShaftGrad)" opacity="0.24" />
+          <g id="light-shaft-motes"></g>
+        </g>
+      </g>
+
+      <!-- Lớp tắt dần sang đen kịt (#000000) hoàn tất đúng tại 38.0s -->
+      <rect id="blackoutRect" x="0" y="0" width="1600" height="900" fill="#000000" opacity="0" pointer-events="none" />
+    </svg>
+  </div>
+
+  <!-- Bộ điều khiển tiếng Việt -->
+  <div class="mt-4 w-full max-w-[1280px] flex flex-wrap sm:flex-nowrap items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700/60 shadow-lg">
+    <button
+      id="toggleBtn"
+      type="button"
+      class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-sm font-semibold transition cursor-pointer min-w-[108px]"
+    >
+      Tạm dừng
+    </button>
+    <button
+      id="replayBtn"
+      type="button"
+      class="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 active:scale-95 text-slate-100 text-sm font-semibold transition cursor-pointer min-w-[92px]"
+    >
+      Chạy lại
+    </button>
+    <div class="flex-1 min-w-[140px] flex items-center">
+      <input
+        id="scrubberRange"
+        type="range"
+        min="0"
+        max="38"
+        step="0.1"
+        value="0"
+        aria-label="Thanh tua tiến trình 38.0 giây"
+        class="scrubber"
+      />
+    </div>
+    <div id="timeLabel" class="text-xs sm:text-sm font-mono text-slate-300 min-w-[108px] text-right">
+      0.0s / 38.0s
+    </div>
+  </div>
+
+  <script>
+    // Mảng kịch bản thoại lưu sẵn để đồng bộ/render thoại về sau
+    const DIALOGUE_SCRIPT = [
+      {
+        id: 'line-1',
+        speaker: 'Ruồi',
+        start: 16.4,
+        end: 19.5,
+        text: 'ê muỗi, mày đói không',
+        action: 'Camera zoom vào ruồi, ruồi nhép miệng hỏi thăm muỗi.'
+      },
+      {
+        id: 'line-2',
+        speaker: 'Muỗi',
+        start: 19.7,
+        end: 23.1,
+        text: '3 ngày nay tao chưa có gì bỏ vào mồm, tao sắp chết rồi nè',
+        action: 'Camera lia sang muỗi, muỗi nhép miệng than đói lả.'
+      },
+      {
+        id: 'line-3',
+        speaker: 'Ruồi',
+        start: 23.3,
+        end: 26.5,
+        text: 'mày nhắm mắt lại đi, tao có món ngon cho mày nè',
+        action: 'Camera lia sang ruồi, ruồi nhép miệng dụ muỗi nhắm mắt.'
+      },
+      {
+        id: 'line-4',
+        speaker: 'Muỗi',
+        start: 26.7,
+        end: 29.8,
+        text: 'hả... món ngon thiệt hả? tao nhắm mắt đây...',
+        action: 'Camera lia sang muỗi, muỗi nhắm mắt lại biểu cảm hào hứng.'
+      },
+      {
+        id: 'line-5',
+        speaker: 'Ruồi',
+        start: 30.0,
+        end: 34.8,
+        text: 'nhận hàng nè! *ném cục cức rồi chuồn lẹ*',
+        action: 'Camera lia sang ruồi, ruồi ngồi xuống nhặt cục cức rồi ném vào mặt muỗi và chạy đi trên nền xi măng.'
+      }
+    ];
+
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const sceneSvg = document.getElementById('sceneSvg');
+      const toggleBtn = document.getElementById('toggleBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const scrubberRange = document.getElementById('scrubberRange');
+      const timeLabel = document.getElementById('timeLabel');
+
+      const streetScene = document.getElementById('street-scene');
+      const sewerScene = document.getElementById('sewer-scene');
+      const blackoutRect = document.getElementById('blackoutRect');
+
+      const streetManholeRipple = document.getElementById('streetManholeRipple');
+      const streetLampGlows = document.querySelectorAll('.street-lamp-glow');
+      const vehCarL1 = document.getElementById('veh-car-l1');
+      const vehCarL2 = document.getElementById('veh-car-l2');
+      const vehCarR1 = document.getElementById('veh-car-r1');
+      const vehCarR2 = document.getElementById('veh-car-r2');
+      const vehMotoR = document.getElementById('veh-moto-r');
+
+      const waterFlowBandsGroup = document.getElementById('water-flow-bands');
+      const waterFlowRipplesGroup = document.getElementById('water-flow-ripples');
+      const waterFlowDebrisGroup = document.getElementById('water-flow-debris');
+      const lightShaftMotesGroup = document.getElementById('light-shaft-motes');
+      const shaftBeamOuter = document.getElementById('shaftBeamOuter');
+      const shaftBeamCore = document.getElementById('shaftBeamCore');
+
+      const sewerDungLump = document.getElementById('sewer-dung-lump');
+      const dungLumpBody = document.getElementById('dung-lump-body');
+      const thrownDungProjectile = document.getElementById('thrown-dung-projectile');
+      const mosq2DungSplat = document.getElementById('mosq2-dung-splat');
+      const mosq2ExcitedShutEyes = document.getElementById('mosq2-excited-shut-eyes');
+
+      const sewerFlyFront1 = document.getElementById('sewer-fly-front-1');
+      const frontFlyRoot = document.getElementById('front-fly-root');
+      const frontFlyWingL = document.getElementById('front-fly-wing-L');
+      const frontFlyWingR = document.getElementById('front-fly-wing-R');
+      const frontFlyAbdomen = document.getElementById('front-fly-abdomen');
+      const frontFlyAbdomenRibs = document.getElementById('front-fly-abdomen-ribs');
+      const frontFlyHead = document.getElementById('front-fly-head');
+      const frontFlyAntennaL = document.getElementById('front-fly-antenna-L');
+      const frontFlyAntennaR = document.getElementById('front-fly-antenna-R');
+      const frontFlyPupilL = document.getElementById('front-fly-pupil-L');
+      const frontFlyPupilR = document.getElementById('front-fly-pupil-R');
+      const frontFlyEyelidUpL = document.getElementById('front-fly-eyelid-up-L');
+      const frontFlyEyelidUpR = document.getElementById('front-fly-eyelid-up-R');
+      const frontFlyBrowL = document.getElementById('front-fly-brow-L');
+      const frontFlyBrowR = document.getElementById('front-fly-brow-R');
+      const frontFlyProboscis = document.getElementById('front-fly-proboscis');
+      const frontFlyDrool = document.getElementById('front-fly-drool');
+      const frontFlyDroolDrop = document.getElementById('front-fly-drool-drop');
+      const frontFlyLegL = document.getElementById('front-fly-leg-L');
+      const frontFlyLegR = document.getElementById('front-fly-leg-R');
+      const frontFlyArmMidL = document.getElementById('front-fly-arm-mid-L');
+      const frontFlyArmMidR = document.getElementById('front-fly-arm-mid-R');
+      const frontFlyArmUpL = document.getElementById('front-fly-arm-up-L');
+      const frontFlyArmUpR = document.getElementById('front-fly-arm-up-R');
+      const frontFlyFxTwitchL = document.getElementById('front-fly-fx-twitch-L');
+      const frontFlyFxTwitchR = document.getElementById('front-fly-fx-twitch-R');
+      const frontFlyFxRumbleL = document.getElementById('front-fly-fx-rumble-L');
+      const frontFlyFxRumbleR = document.getElementById('front-fly-fx-rumble-R');
+
+      const sewerMosquitoFront2 = document.getElementById('sewer-mosquito-front-2');
+      const mosq2Root = document.getElementById('mosq2-root');
+      const mosq2WingL = document.getElementById('mosq2-wing-L');
+      const mosq2WingR = document.getElementById('mosq2-wing-R');
+      const mosq2Abdomen = document.getElementById('mosq2-abdomen');
+      const mosq2AbdomenRibs = document.getElementById('mosq2-abdomen-ribs');
+      const mosq2Head = document.getElementById('mosq2-head');
+      const mosq2AntennaL = document.getElementById('mosq2-antenna-L');
+      const mosq2AntennaR = document.getElementById('mosq2-antenna-R');
+      const mosq2PupilL = document.getElementById('mosq2-pupil-L');
+      const mosq2PupilR = document.getElementById('mosq2-pupil-R');
+      const mosq2EyelidUpL = document.getElementById('mosq2-eyelid-up-L');
+      const mosq2EyelidUpR = document.getElementById('mosq2-eyelid-up-R');
+      const mosq2BrowL = document.getElementById('mosq2-brow-L');
+      const mosq2BrowR = document.getElementById('mosq2-brow-R');
+      const mosq2Proboscis = document.getElementById('mosq2-proboscis');
+      const mosq2Drool = document.getElementById('mosq2-drool');
+      const mosq2DroolDrop = document.getElementById('mosq2-drool-drop');
+      const mosq2LegL = document.getElementById('mosq2-leg-L');
+      const mosq2LegR = document.getElementById('mosq2-leg-R');
+      const mosq2ArmMidL = document.getElementById('mosq2-arm-mid-L');
+      const mosq2ArmMidR = document.getElementById('mosq2-arm-mid-R');
+      const mosq2ArmUpL = document.getElementById('mosq2-arm-up-L');
+      const mosq2ArmUpR = document.getElementById('mosq2-arm-up-R');
+      const mosq2FxTwitchL = document.getElementById('mosq2-fx-twitch-L');
+      const mosq2FxTwitchR = document.getElementById('mosq2-fx-twitch-R');
+      const mosq2FxRumbleL = document.getElementById('mosq2-fx-rumble-L');
+      const mosq2FxRumbleR = document.getElementById('mosq2-fx-rumble-R');
+
+      const DURATION = 38.0;
+      const BASE_W = 1600;
+      const BASE_H = 900;
+      const MANHOLE_X = 620;
+      const MANHOLE_Y = 578;
+      const DESCENT_END_TIME = 11.2;
+
+      // Cục cức đặt lệch sang bên cạnh chân ruồi trên mặt đường xi măng (không nằm ngay dưới chân)
+      const DUNG_LUMP_X = 612;
+      const DUNG_LUMP_Y = 584;
+
+      const FLY_CENTER_X = 455 + 180 * 0.84;
+      const FLY_CENTER_Y = 172 + 250 * 0.84;
+      const MOSQ_CENTER_X = 835 + 180 * 0.85;
+      const MOSQ_CENTER_Y = 170 + 250 * 0.85;
+      const MOSQ_FACE_X = 835 + 180 * 0.85;
+      const MOSQ_FACE_Y = 170 + 134 * 0.85;
+
+      function createSvgElement(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      // Khởi tạo vệt dòng chảy, gợn sóng và vật trôi trên dòng nước cống
+      const flowBands = [];
+      for (let i = 0; i < 14; i++) {
+        const laneY = 678 + i * 16.5;
+        const width = 150 + (i % 4) * 58;
+        const height = i % 2 === 0 ? 4.2 : 6.2;
+        const speedX = 78 + (i % 5) * 19;
+        const driftY = 14 + (i % 3) * 6;
+        const phase = (i * 0.37) % 1;
+        const color = i % 3 === 0 ? '#a89c4f' : i % 3 === 1 ? '#7d7335' : '#2a2912';
+        const baseOp = i % 3 === 2 ? 0.45 : 0.34;
+        const rect = createSvgElement('rect', {
+          x: -200, y: laneY, width, height, rx: height / 2, fill: color, opacity: baseOp
+        });
+        waterFlowBandsGroup.appendChild(rect);
+        flowBands.push({ el: rect, baseY: laneY, width, speedX, driftY, phase, baseOp });
+      }
+
+      const flowRipples = [];
+      for (let i = 0; i < 12; i++) {
+        const baseCx = -360 + i * 215;
+        const baseCy = 696 + (i % 5) * 36;
+        const baseRx = 72 + (i % 3) * 28;
+        const baseRy = 10 + (i % 2) * 5;
+        const period = 2.4 + (i % 4) * 0.35;
+        const phase = (i * 0.23) % 1;
+        const ellipse = createSvgElement('ellipse', {
+          cx: baseCx, cy: baseCy, rx: baseRx, ry: baseRy, stroke: '#9d9048', 'stroke-width': 2.2, opacity: 0.45
+        });
+        waterFlowRipplesGroup.appendChild(ellipse);
+        flowRipples.push({ el: ellipse, baseCx, baseCy, baseRx, baseRy, period, phase });
+      }
+
+      const flowDebris = [];
+      for (let i = 0; i < 36; i++) {
+        const isFlecks = i % 3 === 0;
+        const baseX = -520 + ((i * 137) % 2400);
+        const baseY = 678 + ((i * 29) % 205);
+        const speedX = 64 + (i % 6) * 16;
+        const speedY = 18 + (i % 4) * 7;
+        const phase = (i * 0.19) % 1;
+        if (isFlecks) {
+          const r = 3.2 + (i % 3) * 1.4;
+          const dot = createSvgElement('circle', {
+            cx: baseX, cy: baseY, r, fill: i % 2 === 0 ? '#c4b868' : '#8b803d', opacity: 0.65
+          });
+          waterFlowDebrisGroup.appendChild(dot);
+          flowDebris.push({ kind: 'circle', el: dot, baseX, baseY, r, speedX, speedY, phase });
+        } else {
+          const rx = 26 + (i % 5) * 16;
+          const ry = 4.5 + (i % 3) * 2.2;
+          const fill = i % 4 === 0 ? '#161a0c' : '#665e2a';
+          const speck = createSvgElement('ellipse', { cx: baseX, cy: baseY, rx, ry, fill, opacity: 0.58 });
+          waterFlowDebrisGroup.appendChild(speck);
+          flowDebris.push({ kind: 'ellipse', el: speck, baseX, baseY, rx, ry, speedX, speedY, phase });
+        }
+      }
+
+      // Khởi tạo hạt bụi / hơi ẩm bay lơ lửng trong luồng sáng cố định
+      const shaftMotes = [];
+      for (let i = 0; i < 34; i++) {
+        const baseX = 668 + ((i * 73) % 264);
+        const baseY = -120 + ((i * 59) % 860);
+        const r = 1.8 + (i % 4) * 0.95;
+        const fallSpeed = 42 + (i % 5) * 14;
+        const swayAmp = 4 + (i % 3) * 3.5;
+        const swayFreq = 1.4 + (i % 4) * 0.45;
+        const phase = i * 0.61;
+        const fill = i % 5 === 0 ? '#ffffff' : '#fff4bd';
+        const circle = createSvgElement('circle', { cx: baseX, cy: baseY, r, fill, opacity: 0.72 });
+        lightShaftMotesGroup.appendChild(circle);
+        shaftMotes.push({ el: circle, baseX, baseY, r, fallSpeed, swayAmp, swayFreq, phase });
+      }
+
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function smoothstep(edge0, edge1, x) {
+        const t = clamp01((x - edge0) / (edge1 - edge0));
+        return t * t * (3 - 2 * t);
+      }
+      function wrapRange(val, min, max) {
+        const span = max - min;
+        return ((((val - min) % span) + span) % span) + min;
+      }
+
+      function applyTimeline(t) {
+        const currentT = Math.max(0, Math.min(DURATION, t));
+
+        // 1. Giao thông hai chiều & 4 đèn đường vàng ấm
+        const xCarL1 = wrapRange(1580 - currentT * 112, -320, 1860);
+        const xCarL2 = wrapRange(820 - currentT * 96, -320, 1860);
+        const xCarR1 = wrapRange(140 + currentT * 108, -320, 1860);
+        const xCarR2 = wrapRange(880 + currentT * 88, -320, 1860);
+        const xMotoR = wrapRange(480 + currentT * 134, -260, 1860);
+
+        vehCarL1.setAttribute('transform', `translate(${xCarL1.toFixed(1)}, 325)`);
+        vehCarL2.setAttribute('transform', `translate(${xCarL2.toFixed(1)}, 365)`);
+        vehCarR1.setAttribute('transform', `translate(${xCarR1.toFixed(1)}, 480)`);
+        vehCarR2.setAttribute('transform', `translate(${xCarR2.toFixed(1)}, 480)`);
+        vehMotoR.setAttribute('transform', `translate(${xMotoR.toFixed(1)}, 526)`);
+
+        const lampPulse = 0.88 + 0.12 * Math.sin(currentT * 1.6);
+        for (let i = 0; i < streetLampGlows.length; i++) {
+          streetLampGlows[i].setAttribute('opacity', lampPulse.toFixed(3));
+        }
+
+        const topRipplePhase = (currentT * 0.35) % 1;
+        streetManholeRipple.setAttribute('r', (8 + topRipplePhase * 22).toFixed(2));
+        streetManholeRipple.setAttribute('opacity', ((1 - topRipplePhase) * 0.72).toFixed(3));
+
+        // 2. Dòng nước cống chảy liên tục ở phía trước
+        for (let i = 0; i < flowBands.length; i++) {
+          const b = flowBands[i];
+          const cycle = (currentT * (b.speedX / 360) + b.phase) % 1;
+          const curX = wrapRange(-520 + currentT * b.speedX + b.phase * 640, -650, 2350);
+          const curY = b.baseY + Math.sin(currentT * 1.8 + b.phase * Math.PI * 2) * b.driftY * 0.45 + cycle * 10;
+          const pulseOp = b.baseOp * (0.72 + 0.28 * Math.sin(currentT * 2.4 + b.phase * 6.28));
+          b.el.setAttribute('x', curX.toFixed(1));
+          b.el.setAttribute('y', curY.toFixed(1));
+          b.el.setAttribute('opacity', pulseOp.toFixed(3));
+        }
+        for (let i = 0; i < flowRipples.length; i++) {
+          const rp = flowRipples[i];
+          const p = (currentT / rp.period + rp.phase) % 1;
+          const scale = 0.45 + p * 0.95;
+          rp.el.setAttribute('cx', (rp.baseCx + p * 46).toFixed(1));
+          rp.el.setAttribute('cy', (rp.baseCy + p * 18).toFixed(1));
+          rp.el.setAttribute('rx', (rp.baseRx * scale).toFixed(1));
+          rp.el.setAttribute('ry', (rp.baseRy * scale).toFixed(1));
+          rp.el.setAttribute('opacity', ((1 - p) * 0.62).toFixed(3));
+        }
+        for (let i = 0; i < flowDebris.length; i++) {
+          const d = flowDebris[i];
+          const x = wrapRange(d.baseX + currentT * d.speedX, -650, 2350);
+          const yOffset = Math.sin(currentT * 1.5 + d.phase * Math.PI * 2) * d.speedY * 0.5;
+          const y = wrapRange(d.baseY + yOffset, 674, 886);
+          const shimmer = 0.48 + 0.34 * Math.sin(currentT * 2.9 + d.phase * 9.0);
+          d.el.setAttribute('cx', x.toFixed(1));
+          d.el.setAttribute('cy', y.toFixed(1));
+          d.el.setAttribute('opacity', shimmer.toFixed(3));
+        }
+
+        // 3a. Hạt bụi / hơi ẩm bay lơ lửng trong luồng sáng cố định
+        for (let i = 0; i < shaftMotes.length; i++) {
+          const m = shaftMotes[i];
+          const y = wrapRange(m.baseY + currentT * m.fallSpeed, -140, 820);
+          const x = m.baseX + Math.sin(currentT * m.swayFreq + m.phase) * m.swayAmp;
+          const edgeFade = smoothstep(-140, -10, y) * (1 - smoothstep(660, 820, y));
+          const twinkle = 0.55 + 0.45 * Math.sin(currentT * 3.1 + m.phase * 2.0);
+          m.el.setAttribute('cx', x.toFixed(1));
+          m.el.setAttribute('cy', y.toFixed(1));
+          m.el.setAttribute('opacity', (edgeFade * twinkle * 0.85).toFixed(3));
+        }
+        const shaftPulse = 0.92 + 0.08 * Math.sin(currentT * 2.1);
+        shaftBeamOuter.setAttribute('opacity', (0.92 * shaftPulse).toFixed(3));
+        shaftBeamCore.setAttribute('opacity', (0.58 * shaftPulse).toFixed(3));
+
+        // 3b. Diễn xuất thoại & hành động (16.4s - 34.8s)
+        const flySpeaking =
+          (currentT >= 16.4 && currentT <= 19.5) ||
+          (currentT >= 23.3 && currentT <= 26.5) ||
+          (currentT >= 30.0 && currentT <= 31.2);
+        const mosqSpeaking =
+          (currentT >= 19.7 && currentT <= 23.1) ||
+          (currentT >= 26.7 && currentT <= 29.8);
+
+        const flyLipSync = flySpeaking ? (0.5 + 0.5 * Math.sin(currentT * 26.0)) : 0;
+        const mosqLipSync = mosqSpeaking ? (0.5 + 0.5 * Math.sin(currentT * 24.0 + 0.6)) : 0;
+
+        // 30.0s - 31.2s: Ruồi ngồi xuống/cúi người chạm đúng cục cức rồi nhấc tay lên
+        const squatToPickupP = smoothstep(30.0, 30.75, currentT) * (1 - smoothstep(30.85, 31.2, currentT));
+        const liftHandP = smoothstep(30.85, 31.2, currentT) * (1 - smoothstep(31.2, 31.55, currentT));
+        const throwSwingP = smoothstep(31.2, 31.65, currentT) * (1 - smoothstep(31.65, 32.05, currentT));
+
+        // 32.05s - 34.8s: Ruồi chạy dọc theo đường xi măng, giữ nguyên độ cao y trên nền xi măng (không leo lên tường)
+        const flyRunP = smoothstep(32.05, 34.8, currentT);
+        const flyRunX = flyRunP * 1020;
+        const runCycle = currentT * 22.0;
+        const runStepBobY = flyRunP > 0 ? Math.abs(Math.sin(runCycle)) * -8 * (1 - flyRunP * 0.4) : 0;
+        const flyRunTilt = flyRunP > 0 ? 9 + Math.sin(runCycle) * 4 : 0;
+
+        sewerFlyFront1.setAttribute(
+          'transform',
+          `translate(${(455 + flyRunX).toFixed(1)}, ${(172 + runStepBobY).toFixed(1)}) rotate(${flyRunTilt.toFixed(1)}, 180, 482) scale(0.84)`
+        );
+
+        const fBreath = Math.sin(currentT * 3.4);
+        // Hạ thân xuống để tay chạm đúng cục cức trên mặt đường xi măng (y=584)
+        const fRootY = fBreath * 2.1 + squatToPickupP * 68 - liftHandP * 12 + throwSwingP * 6;
+        const fBendAngle = squatToPickupP * 24 - liftHandP * 8 + throwSwingP * 14;
+        frontFlyRoot.setAttribute(
+          'transform',
+          `translate(180, ${(385 + fRootY).toFixed(2)}) rotate(${fBendAngle.toFixed(2)}) translate(-180, -385)`
+        );
+
+        frontFlyAbdomen.setAttribute(
+          'transform',
+          `translate(180, 218) scale(${(1 + fBreath * 0.028).toFixed(4)}, ${(1 - fBreath * 0.022).toFixed(4)}) translate(-180, -218)`
+        );
+        const fRibShiftY = Math.sin(currentT * 3.4 - 0.5) * 1.4;
+        frontFlyAbdomenRibs.setAttribute('transform', `translate(0, ${fRibShiftY.toFixed(2)})`);
+
+        const fWingBoost = flyRunP > 0 ? 1.5 : 1.0;
+        const fWingFlutterL = (Math.sin(currentT * 20.0) * 5.8 + Math.sin(currentT * 4.2) * 2.4) * fWingBoost;
+        const fWingFlutterR = (-Math.sin(currentT * 20.0 + 0.7) * 5.8 - Math.sin(currentT * 4.2) * 2.4) * fWingBoost;
+        frontFlyWingL.setAttribute('transform', `translate(146, 184) rotate(${fWingFlutterL.toFixed(2)}) translate(-146, -184)`);
+        frontFlyWingR.setAttribute('transform', `translate(214, 184) rotate(${fWingFlutterR.toFixed(2)}) translate(-214, -184)`);
+
+        const fHeadTilt = Math.sin(currentT * 2.3) * 3.4 + squatToPickupP * 14 - liftHandP * 5;
+        frontFlyHead.setAttribute('transform', `translate(180, 154) rotate(${fHeadTilt.toFixed(2)}) translate(-180, -154)`);
+
+        const fAntTwitchL = Math.sin(currentT * 8.2) * 6.5;
+        const fAntTwitchR = -Math.sin(currentT * 7.6 + 0.8) * 6.5;
+        frontFlyAntennaL.setAttribute('transform', `translate(171, 121) rotate(${fAntTwitchL.toFixed(2)}) translate(-171, -121)`);
+        frontFlyAntennaR.setAttribute('transform', `translate(189, 121) rotate(${fAntTwitchR.toFixed(2)}) translate(-189, -121)`);
+
+        const fLookX = flySpeaking ? Math.sin(currentT * 8.0) * 1.4 : Math.sin(currentT * 1.9) * 2.5;
+        const fLookY = Math.cos(currentT * 2.7) * 1.6;
+        frontFlyPupilL.setAttribute('transform', `translate(${fLookX.toFixed(2)}, ${fLookY.toFixed(2)})`);
+        frontFlyPupilR.setAttribute('transform', `translate(${fLookX.toFixed(2)}, ${fLookY.toFixed(2)})`);
+
+        const fBlinkCycle = currentT % 4.2;
+        const fBlinkAmount = fBlinkCycle < 0.22 ? Math.sin((fBlinkCycle / 0.22) * Math.PI) : 0;
+        const fLidDropY = (fBlinkAmount * 14).toFixed(2);
+        frontFlyEyelidUpL.setAttribute('transform', `translate(0, ${fLidDropY})`);
+        frontFlyEyelidUpR.setAttribute('transform', `translate(0, ${fLidDropY})`);
+
+        const fBrowFurrow = Math.sin(currentT * 2.6) * 2.2 - flyLipSync * 1.6;
+        frontFlyBrowL.setAttribute('transform', `translate(0, ${fBrowFurrow.toFixed(2)})`);
+        frontFlyBrowR.setAttribute('transform', `translate(0, ${(-fBrowFurrow * 0.8).toFixed(2)})`);
+
+        const fProbBob = Math.sin(currentT * 5.5) * 1.8 + flyLipSync * 5.2;
+        const fProbScale = 1 + flyLipSync * 0.28;
+        frontFlyProboscis.setAttribute('transform', `translate(180, 156) scale(1, ${fProbScale.toFixed(3)}) translate(-180, -156) translate(0, ${fProbBob.toFixed(2)})`);
+
+        const fDroolStretch = 1 + Math.sin(currentT * 3.1) * 0.09;
+        frontFlyDrool.setAttribute('transform', `translate(187, 163) scale(1, ${fDroolStretch.toFixed(3)}) translate(-187, -163)`);
+        const fDropCycle = (currentT * 0.65) % 1;
+        frontFlyDroolDrop.setAttribute('transform', `translate(0, ${(fDropCycle * 8.5).toFixed(2)})`);
+        frontFlyDroolDrop.setAttribute('opacity', ((1 - fDropCycle * 0.65) * 0.88).toFixed(3));
+
+        // Chân ruồi chạy trên mặt đường xi măng
+        const fLegStrideL = flyRunP > 0 ? Math.sin(runCycle) * 9.5 : 0;
+        const fLegStrideR = flyRunP > 0 ? -Math.sin(runCycle) * 9.5 : 0;
+        const fLegShiftL = Math.sin(currentT * 3.4) * 1.1 + squatToPickupP * -8 + fLegStrideL;
+        const fLegShiftR = -Math.sin(currentT * 3.4) * 1.1 + squatToPickupP * -8 + fLegStrideR;
+        frontFlyLegL.setAttribute('transform', `translate(0, ${fLegShiftL.toFixed(2)})`);
+        frontFlyLegR.setAttribute('transform', `translate(0, ${fLegShiftR.toFixed(2)})`);
+
+        // Tay ruồi vươn xuống chạm cục cức (x=612, y=584) -> nhấc cục cức theo tay -> ném tới mặt muỗi
+        const reachDownAngle = squatToPickupP * -32;
+        const liftUpAngle = liftHandP * -30;
+        const throwForwardAngle = throwSwingP * -42;
+        const runArmSwing = flyRunP > 0 ? Math.sin(runCycle) * 14 : 0;
+
+        const fArmMidSwingL = Math.sin(currentT * 4.6) * 2.6 + reachDownAngle * 0.75 + liftUpAngle * 0.6 + throwForwardAngle * 0.5 + runArmSwing;
+        const fArmMidSwingR = -Math.sin(currentT * 4.6 + 0.5) * 2.6 + reachDownAngle + liftUpAngle + throwForwardAngle + runArmSwing;
+        const fArmUpSwingL = Math.sin(currentT * 5.2 + 1.1) * 3.0 + reachDownAngle * 0.5 + liftUpAngle * 0.5 + throwForwardAngle * 0.6 - runArmSwing;
+        const fArmUpSwingR = -Math.sin(currentT * 5.2 + 0.4) * 3.0 + reachDownAngle * 0.6 + liftUpAngle * 0.8 + throwForwardAngle - runArmSwing;
+        frontFlyArmMidL.setAttribute('transform', `translate(145, 216) rotate(${fArmMidSwingL.toFixed(2)}) translate(-145, -216)`);
+        frontFlyArmMidR.setAttribute('transform', `translate(215, 216) rotate(${fArmMidSwingR.toFixed(2)}) translate(-215, -216)`);
+        frontFlyArmUpL.setAttribute('transform', `translate(144, 186) rotate(${fArmUpSwingL.toFixed(2)}) translate(-144, -186)`);
+        frontFlyArmUpR.setAttribute('transform', `translate(216, 186) rotate(${fArmUpSwingR.toFixed(2)}) translate(-216, -186)`);
+
+        const fFxPulse = 0.45 + 0.45 * Math.sin(currentT * 9.0);
+        const fFxRumblePulse = 0.45 + 0.4 * Math.cos(currentT * 6.4);
+        frontFlyFxTwitchL.setAttribute('opacity', fFxPulse.toFixed(3));
+        frontFlyFxTwitchR.setAttribute('opacity', (1 - fFxPulse * 0.6).toFixed(3));
+        frontFlyFxRumbleL.setAttribute('opacity', fFxRumblePulse.toFixed(3));
+        frontFlyFxRumbleR.setAttribute('opacity', fFxRumblePulse.toFixed(3));
+
+        // 3c. Nhặt cục cức sạch sẽ lên tay -> ném theo quỹ đạo parabol -> trúng mặt muỗi tại 32.05s
+        const pickedUp = smoothstep(30.82, 31.02, currentT);
+        sewerDungLump.setAttribute('transform', `translate(${DUNG_LUMP_X}, ${DUNG_LUMP_Y})`);
+        sewerDungLump.setAttribute('opacity', (1 - pickedUp).toFixed(3));
+        const dungShake = Math.sin(currentT * 4.2) * 2.5;
+        dungLumpBody.setAttribute('transform', `translate(0, ${(dungShake * 0.35).toFixed(2)}) rotate(${dungShake.toFixed(2)})`);
+
+        // Điểm tay ruồi nhấc cục cức lên và bắt đầu ném từ 31.2s đến 32.05s
+        const pickupHandX = DUNG_LUMP_X;
+        const pickupHandY = DUNG_LUMP_Y - 10;
+        const launchHandX = 455 + (208 * 0.84) - liftHandP * 10;
+        const launchHandY = 172 + (302 * 0.84) + fRootY * 0.84 - liftHandP * 24;
+
+        const throwArcP = smoothstep(31.2, 32.05, currentT);
+        const hitImpact = currentT >= 32.05 ? 1 : 0;
+
+        if (pickedUp > 0.02 && hitImpact === 0) {
+          thrownDungProjectile.setAttribute('opacity', '1');
+          if (currentT < 31.2) {
+            // Cục cức theo sát bàn tay khi ruồi nhấc từ mặt đất lên
+            const liftSubP = smoothstep(30.82, 31.2, currentT);
+            const curX = pickupHandX + (launchHandX - pickupHandX) * liftSubP;
+            const curY = pickupHandY + (launchHandY - pickupHandY) * liftSubP;
+            thrownDungProjectile.setAttribute(
+              'transform',
+              `translate(${curX.toFixed(1)}, ${curY.toFixed(1)}) rotate(${(liftSubP * -18).toFixed(1)}) scale(0.95)`
+            );
+          } else {
+            // Quỹ đạo parabol mượt mà từ tay ruồi sang mặt muỗi
+            const projX = launchHandX + (MOSQ_FACE_X - launchHandX) * throwArcP;
+            const arcHeight = Math.sin(throwArcP * Math.PI) * 115;
+            const projY = launchHandY + (MOSQ_FACE_Y - launchHandY) * throwArcP - arcHeight;
+            const projSpin = throwArcP * 540;
+            thrownDungProjectile.setAttribute(
+              'transform',
+              `translate(${projX.toFixed(1)}, ${projY.toFixed(1)}) rotate(${projSpin.toFixed(1)}) scale(1.02)`
+            );
+          }
+        } else {
+          thrownDungProjectile.setAttribute('opacity', '0');
+        }
+
+        const splatBounce = hitImpact > 0
+          ? 1 + Math.sin(Math.min(1, (currentT - 32.05) / 0.35) * Math.PI) * 0.25
+          : 0;
+        mosq2DungSplat.setAttribute('opacity', hitImpact > 0 ? '1' : '0');
+        mosq2DungSplat.setAttribute('transform', `translate(180, 134) scale(${splatBounce.toFixed(3)})`);
+
+        // Khi muỗi hào hứng nhắm mắt (26.7s - 29.8s), cả 2 mắt được che kín hoàn toàn
+        const eyesShutEager = smoothstep(26.7, 27.15, currentT) * (1 - smoothstep(29.75, 30.05, currentT)) * (1 - hitImpact);
+        const splatShock = hitImpact > 0 ? 1 : 0;
+        const mBreath = Math.sin(currentT * 3.9 + 1.1);
+        const mExcitedHop = eyesShutEager > 0.1 ? Math.abs(Math.sin(currentT * 9.5)) * -7.5 * eyesShutEager : 0;
+        const mHitRecoilX = splatShock > 0 ? Math.sin((currentT - 32.05) * 32) * 8 : 0;
+        const mHitRecoilTilt = splatShock > 0 ? Math.cos((currentT - 32.05) * 24) * -6 : 0;
+        const mRootY = mBreath * 2.2 + mExcitedHop;
+
+        mosq2Root.setAttribute(
+          'transform',
+          `translate(${mHitRecoilX.toFixed(2)}, ${mRootY.toFixed(2)}) rotate(${mHitRecoilTilt.toFixed(2)}, 180, 260)`
+        );
+
+        mosq2Abdomen.setAttribute(
+          'transform',
+          `translate(180, 214) scale(${(1 + mBreath * 0.032).toFixed(4)}, ${(1 - mBreath * 0.024).toFixed(4)}) translate(-180, -214)`
+        );
+        const mRibShiftY = Math.sin(currentT * 3.9 + 0.6) * 1.5;
+        mosq2AbdomenRibs.setAttribute('transform', `translate(0, ${mRibShiftY.toFixed(2)})`);
+
+        const mWingFlutterL = Math.sin(currentT * 24.0 + 0.5) * 6.8 + Math.sin(currentT * 4.8) * 2.2;
+        const mWingFlutterR = -Math.sin(currentT * 24.0 + 1.2) * 6.8 - Math.sin(currentT * 4.8) * 2.2;
+        mosq2WingL.setAttribute('transform', `translate(146, 184) rotate(${mWingFlutterL.toFixed(2)}) translate(-146, -184)`);
+        mosq2WingR.setAttribute('transform', `translate(214, 184) rotate(${mWingFlutterR.toFixed(2)}) translate(-214, -184)`);
+
+        const mHeadTilt = Math.sin(currentT * 2.6 + 0.7) * 3.8 + eyesShutEager * Math.sin(currentT * 7.5) * 5.5;
+        mosq2Head.setAttribute('transform', `translate(180, 152) rotate(${mHeadTilt.toFixed(2)}) translate(-180, -152)`);
+
+        const mAntSwingL = Math.sin(currentT * 6.8 + 0.3) * 4.2;
+        const mAntSwingR = -Math.sin(currentT * 7.2 + 1.1) * 4.2;
+        mosq2AntennaL.setAttribute('transform', `translate(164, 104) rotate(${mAntSwingL.toFixed(2)}) translate(-164, -104)`);
+        mosq2AntennaR.setAttribute('transform', `translate(196, 104) rotate(${mAntSwingR.toFixed(2)}) translate(-196, -104)`);
+
+        mosq2ExcitedShutEyes.setAttribute('opacity', eyesShutEager.toFixed(3));
+        const openEyeOpacity = 1 - eyesShutEager;
+        const mLookX = mosqSpeaking ? Math.cos(currentT * 9.0) * 1.3 : Math.cos(currentT * 2.2 + 0.4) * 2.4;
+        const mLookY = Math.sin(currentT * 3.0) * 1.5;
+        mosq2PupilL.setAttribute('transform', `translate(${mLookX.toFixed(2)}, ${mLookY.toFixed(2)})`);
+        mosq2PupilR.setAttribute('transform', `translate(${mLookX.toFixed(2)}, ${mLookY.toFixed(2)})`);
+        mosq2PupilL.setAttribute('opacity', openEyeOpacity.toFixed(3));
+        mosq2PupilR.setAttribute('opacity', openEyeOpacity.toFixed(3));
+
+        const mBlinkCycle = (currentT + 1.4) % 4.6;
+        const mBlinkAmount = mBlinkCycle < 0.22 ? Math.sin((mBlinkCycle / 0.22) * Math.PI) : 0;
+        const mLidDropY = (mBlinkAmount * 11).toFixed(2);
+        mosq2EyelidUpL.setAttribute('transform', `translate(0, ${mLidDropY})`);
+        mosq2EyelidUpR.setAttribute('transform', `translate(0, ${mLidDropY})`);
+        mosq2EyelidUpL.setAttribute('opacity', openEyeOpacity.toFixed(3));
+        mosq2EyelidUpR.setAttribute('opacity', openEyeOpacity.toFixed(3));
+
+        const mBrowLiftExcited = -eyesShutEager * 4.5 + mosqLipSync * 1.4;
+        mosq2BrowL.setAttribute('transform', `translate(0, ${mBrowLiftExcited.toFixed(2)})`);
+        mosq2BrowR.setAttribute('transform', `translate(0, ${mBrowLiftExcited.toFixed(2)})`);
+
+        const mProbBob = Math.sin(currentT * 6.2 + 0.9) * 2.2 + mosqLipSync * 5.8 + eyesShutEager * 3.2;
+        const mProbScale = 1 + mosqLipSync * 0.32;
+        mosq2Proboscis.setAttribute('transform', `translate(180, 153) scale(1, ${mProbScale.toFixed(3)}) translate(-180, -153) translate(0, ${mProbBob.toFixed(2)})`);
+
+        const mDroolStretch = 1 + Math.cos(currentT * 3.4) * 0.09 + eyesShutEager * 0.14;
+        mosq2Drool.setAttribute('transform', `translate(186, 158) scale(1, ${mDroolStretch.toFixed(3)}) translate(-186, -158)`);
+        const mDropCycle = (currentT * 0.72 + 0.35) % 1;
+        mosq2DroolDrop.setAttribute('transform', `translate(0, ${(mDropCycle * 8.0).toFixed(2)})`);
+        mosq2DroolDrop.setAttribute('opacity', ((1 - mDropCycle * 0.65) * 0.88).toFixed(3));
+
+        const mLegShiftL = -Math.sin(currentT * 3.9 + 1.1) * 1.1;
+        const mLegShiftR = Math.sin(currentT * 3.9 + 1.1) * 1.1;
+        mosq2LegL.setAttribute('transform', `translate(0, ${mLegShiftL.toFixed(2)})`);
+        mosq2LegR.setAttribute('transform', `translate(0, ${mLegShiftR.toFixed(2)})`);
+
+        const mArmMidSwingL = Math.sin(currentT * 5.1 + 0.3) * 2.8;
+        const mArmMidSwingR = -Math.sin(currentT * 5.1 + 0.9) * 2.8;
+        const mArmUpSwingL = Math.sin(currentT * 5.7 + 1.5) * 3.4 - eyesShutEager * 6.0;
+        const mArmUpSwingR = -Math.sin(currentT * 5.7 + 0.7) * 3.4 - eyesShutEager * 6.0;
+        mosq2ArmMidL.setAttribute('transform', `translate(148, 212) rotate(${mArmMidSwingL.toFixed(2)}) translate(-148, -212)`);
+        mosq2ArmMidR.setAttribute('transform', `translate(212, 212) rotate(${mArmMidSwingR.toFixed(2)}) translate(-212, -212)`);
+        mosq2ArmUpL.setAttribute('transform', `translate(145, 185) rotate(${mArmUpSwingL.toFixed(2)}) translate(-145, -185)`);
+        mosq2ArmUpR.setAttribute('transform', `translate(215, 185) rotate(${mArmUpSwingR.toFixed(2)}) translate(-215, -185)`);
+
+        const mFxPulse = 0.45 + 0.45 * Math.cos(currentT * 8.6 + 1.2);
+        const mFxRumblePulse = 0.45 + 0.4 * Math.sin(currentT * 6.8 + 0.5);
+        mosq2FxTwitchL.setAttribute('opacity', mFxPulse.toFixed(3));
+        mosq2FxTwitchR.setAttribute('opacity', (1 - mFxPulse * 0.6).toFixed(3));
+        mosq2FxRumbleL.setAttribute('opacity', mFxRumblePulse.toFixed(3));
+        mosq2FxRumbleR.setAttribute('opacity', mFxRumblePulse.toFixed(3));
+
+        // 4. Chuyển động viewBox đơn điệu, không giật lùi và không chồng lớp cảnh
+        let vbX = 0;
+        let vbY = 0;
+        let vbW = BASE_W;
+        let vbH = BASE_H;
+
+        if (currentT < DESCENT_END_TIME) {
+          streetScene.style.display = 'inline';
+          streetScene.setAttribute('opacity', '1');
+          sewerScene.style.display = 'none';
+          sewerScene.setAttribute('opacity', '0');
+
+          const pEarly = smoothstep(0.0, 7.5, currentT) * 0.42;
+          const pDive = smoothstep(7.5, DESCENT_END_TIME, currentT) * 0.58;
+          const monotonicP = Math.pow(clamp01(pEarly + pDive), 1.32);
+
+          vbW = BASE_W + (36 - BASE_W) * monotonicP;
+          vbH = vbW * (9 / 16);
+
+          const focusP = smoothstep(0.0, DESCENT_END_TIME, currentT);
+          const cx = BASE_W / 2 + (MANHOLE_X - BASE_W / 2) * focusP;
+          const cy = BASE_H / 2 + (MANHOLE_Y - BASE_H / 2) * focusP;
+          vbX = cx - vbW / 2;
+          vbY = cy - vbH / 2;
+        } else {
+          streetScene.style.display = 'none';
+          streetScene.setAttribute('opacity', '0');
+          sewerScene.style.display = 'inline';
+          sewerScene.setAttribute('opacity', '1');
+
+          const panUpP = smoothstep(DESCENT_END_TIME, 15.2, currentT);
+          const orbitP = smoothstep(15.2, 16.4, currentT);
+          const sweepAngle = orbitP * Math.PI * 2;
+          const orbitWeight = smoothstep(0.0, 0.35, orbitP);
+          const radiusX = 240 * orbitWeight;
+          const radiusY = 56 * orbitWeight;
+
+          const baseOrbitCx = BASE_W / 2 + Math.sin(sweepAngle) * radiusX;
+          const baseOrbitCy = BASE_H / 2 + (Math.cos(sweepAngle) - 1) * 0.5 * radiusY - orbitP * 14;
+          const baseOrbitW = BASE_W - 110 * Math.sin(orbitP * Math.PI * 0.5);
+          const baseOrbitH = baseOrbitW * (9 / 16);
+
+          let targetCx = baseOrbitCx;
+          let targetCy = baseOrbitCy;
+          let targetW = baseOrbitW;
+
+          if (currentT >= 16.4) {
+            const wFly1 = smoothstep(16.4, 17.0, currentT) * (1 - smoothstep(19.3, 19.8, currentT));
+            const wMosq1 = smoothstep(19.3, 19.9, currentT) * (1 - smoothstep(22.9, 23.4, currentT));
+            const wFly2 = smoothstep(22.9, 23.5, currentT) * (1 - smoothstep(26.3, 26.8, currentT));
+            const wMosq2 = smoothstep(26.3, 26.9, currentT) * (1 - smoothstep(29.6, 30.1, currentT));
+            const wFly3 = smoothstep(29.6, 30.2, currentT) * (1 - smoothstep(34.6, 35.4, currentT));
+
+            const totalW = Math.min(1, wFly1 + wMosq1 + wFly2 + wMosq2 + wFly3);
+            const activeFlyX = Math.min(BASE_W - 220, FLY_CENTER_X + flyRunX * 0.55);
+            const activeFlyY = FLY_CENTER_Y + runStepBobY * 0.3;
+
+            let focusX = baseOrbitCx;
+            let focusY = baseOrbitCy;
+            let zoomW = baseOrbitW;
+
+            const activeList = [
+              { w: wFly1, x: activeFlyX, y: activeFlyY, width: 690 },
+              { w: wMosq1, x: MOSQ_CENTER_X, y: MOSQ_CENTER_Y, width: 690 },
+              { w: wFly2, x: activeFlyX, y: activeFlyY, width: 700 },
+              { w: wMosq2, x: MOSQ_CENTER_X, y: MOSQ_CENTER_Y, width: 670 },
+              { w: wFly3, x: activeFlyX, y: activeFlyY + 12, width: 760 }
+            ];
+            let sumW = 0;
+            let sumX = 0;
+            let sumY = 0;
+            let sumWidth = 0;
+            for (let i = 0; i < activeList.length; i++) {
+              const item = activeList[i];
+              if (item.w > 0.001) {
+                sumW += item.w;
+                sumX += item.x * item.w;
+                sumY += item.y * item.w;
+                sumWidth += item.width * item.w;
+              }
+            }
+            if (sumW > 0.001) {
+              focusX = sumX / sumW;
+              focusY = sumY / sumW;
+              zoomW = sumWidth / sumW;
+            }
+
+            targetCx = baseOrbitCx + (focusX - baseOrbitCx) * totalW;
+            targetCy = baseOrbitCy + (focusY - baseOrbitCy) * totalW;
+            targetW = baseOrbitW + (zoomW - baseOrbitW) * totalW;
+          }
+
+          const targetH = targetW * (9 / 16);
+          const startCx = MANHOLE_X;
+          const startCy = MANHOLE_Y;
+          const startW = 36;
+          const startH = startW * (9 / 16);
+
+          const curCx = startCx + (targetCx - startCx) * panUpP;
+          const curCy = startCy + (targetCy - startCy) * panUpP;
+          vbW = startW + (targetW - startW) * panUpP;
+          vbH = startH + (targetH - startH) * panUpP;
+          vbX = curCx - vbW / 2;
+          vbY = curCy - vbH / 2;
+        }
+
+        sceneSvg.setAttribute(
+          'viewBox',
+          `${vbX.toFixed(3)} ${vbY.toFixed(3)} ${vbW.toFixed(3)} ${vbH.toFixed(3)}`
+        );
+
+        // 5. Tắt dần sang đen kịt (#000000) hoàn tất tại 38.0s
+        const fadeOut = smoothstep(35.2, DURATION, currentT);
+        blackoutRect.setAttribute('x', vbX.toFixed(3));
+        blackoutRect.setAttribute('y', vbY.toFixed(3));
+        blackoutRect.setAttribute('width', vbW.toFixed(3));
+        blackoutRect.setAttribute('height', vbH.toFixed(3));
+        blackoutRect.setAttribute('opacity', fadeOut.toFixed(3));
+
+        scrubberRange.value = currentT.toFixed(1);
+        timeLabel.textContent = `${currentT.toFixed(1)}s / 38.0s`;
+      }
+
+      let elapsed = 0;
+      let paused = false;
+      let isScrubbing = false;
+      let lastFrameTime = performance.now();
+
+      function setPausedState(nextPaused) {
+        paused = nextPaused;
+        toggleBtn.textContent = paused ? 'Tiếp tục' : 'Tạm dừng';
+      }
+
+      // Chạy dòng thời gian 38.0s không tự lặp lại qua requestAnimationFrame
+      function frame(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+        lastFrameTime = now;
+        if (!paused && !isScrubbing) {
+          elapsed = Math.min(DURATION, elapsed + dt);
+          applyTimeline(elapsed);
+          if (elapsed >= DURATION) {
+            setPausedState(true);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        if (elapsed >= DURATION) {
+          elapsed = 0;
+          lastFrameTime = performance.now();
+          applyTimeline(0);
+          setPausedState(false);
+          return;
+        }
+        lastFrameTime = performance.now();
+        setPausedState(!paused);
+      });
+
+      replayBtn.addEventListener('click', () => {
+        elapsed = 0;
+        lastFrameTime = performance.now();
+        applyTimeline(0);
+        setPausedState(false);
+      });
+
+      scrubberRange.addEventListener('pointerdown', () => { isScrubbing = true; });
+      scrubberRange.addEventListener('input', (e) => {
+        elapsed = Math.max(0, Math.min(DURATION, parseFloat(e.target.value) || 0));
+        applyTimeline(elapsed);
+      });
+
+      function finishScrub() {
+        if (!isScrubbing) return;
+        isScrubbing = false;
+        lastFrameTime = performance.now();
+      }
+
+      scrubberRange.addEventListener('pointerup', finishScrub);
+      scrubberRange.addEventListener('pointercancel', finishScrub);
+      scrubberRange.addEventListener('change', (e) => {
+        elapsed = Math.max(0, Math.min(DURATION, parseFloat(e.target.value) || 0));
+        applyTimeline(elapsed);
+        finishScrub();
+      });
+
+      applyTimeline(0);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
