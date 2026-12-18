@@ -6,7 +6,7 @@ on:
       render_mode:
         description: Choose a film project or one uploaded HTML animation scene
         required: true
-        default: film-project
+        default: uploaded-scene
         type: choice
         options:
           - film-project
