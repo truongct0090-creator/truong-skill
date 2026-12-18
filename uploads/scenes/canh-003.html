@@ -460,7 +460,7 @@
         <g id="light-shaft-motes"></g>
       </g>
 
-      <!-- Smooth fade to black at 16.5s -->
+      <!-- Smooth fade to black at 23.5s -->
       <rect id="blackoutRect" x="0" y="0" width="1600" height="900" fill="#000000" opacity="0" pointer-events="none" />
     </svg>
   </div>
@@ -470,7 +470,18 @@
       'use strict';
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
-      const DURATION = 16.5;
+      const DURATION = 23.5;
+
+      const DIALOGUE_SCRIPT = [
+        {
+          id: 'line-1',
+          speaker: 'Gián',
+          start: 12.2,
+          end: 21.2,
+          text: 'Đụ má thằng lăng quăng biến hình, tao lên được thì tao rút kim bẻ cánh mày.'
+        }
+      ];
+
 
       function byId(id) { return document.getElementById(id); }
       function createSvgEl(tag, attrs) {
@@ -715,7 +726,7 @@
           else if (ct < 7.4) currentPhase = 'mosquito_sprint_sink';
           else if (ct < 9.3) currentPhase = 'antennae_surface';
           else if (ct < 11.8) currentPhase = 'face_emerge_shake';
-          else if (ct < 15.8) currentPhase = 'rage_closeup';
+          else if (ct < 21.6) currentPhase = 'rage_closeup';
           else currentPhase = 'fade_out';
 
           const walkP = smoothstep(0.0, 3.4, ct);
@@ -824,7 +835,7 @@
           if (frontEyelidUpL) frontEyelidUpL.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
           if (frontEyelidUpR) frontEyelidUpR.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
 
-          const curseSpeaking = ct >= 12.2 && ct <= 15.8;
+          const curseSpeaking = ct >= 12.2 && ct <= 21.2;
           const syllableWave = curseSpeaking
             ? (0.55 + 0.45 * Math.abs(Math.sin(ct * 19.0) * Math.cos(ct * 7.3)))
             : 0;
@@ -945,7 +956,7 @@
           }
 
           if (blackoutRect) {
-            blackoutRect.setAttribute('opacity', smoothstep(15.8, DURATION, ct).toFixed(3));
+            blackoutRect.setAttribute('opacity', smoothstep(21.6, DURATION, ct).toFixed(3));
           }
         } catch (err) {
           // Keep frame loop resilient
@@ -993,6 +1004,7 @@
       };
 
       window.__ANIMSTUDIO_DURATION__ = DURATION;
+      window.__ANIMSTUDIO_DIALOGUE__ = DIALOGUE_SCRIPT.map(({ id, speaker, start, end, text }) => ({ id, speaker, start, end, text }));
       window.__animstudioRenderAt = seek;
 
       applyTimeline(0);
