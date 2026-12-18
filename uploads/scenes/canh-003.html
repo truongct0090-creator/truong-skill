@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoạt cảnh cống - Gián nổi lên (16.5s)</title>
+  <style>
+    /* Pure black stage, locked 16:9 aspect ratio, zero UI or subtitles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .stage {
+      width: min(100vw, 177.7778vh);
+      height: min(100vh, 56.25vw);
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      background-color: #090b0a;
+      overflow: hidden;
+      position: relative;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Single 16:9 SVG (1600x900), zero external assets, no <filter> -->
+    <svg id="sceneSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <!-- Sewer wall, concrete walkway, murky stream, and light shaft gradients -->
+        <linearGradient id="sewerWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3c423c" />
+          <stop offset="54%" stop-color="#262b27" />
+          <stop offset="90%" stop-color="#141715" />
+          <stop offset="100%" stop-color="#070807" />
+        </linearGradient>
+        <linearGradient id="walkwayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5e655f" />
+          <stop offset="55%" stop-color="#454b46" />
+          <stop offset="100%" stop-color="#272c28" />
+        </linearGradient>
+        <linearGradient id="walkwaySheen" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9ca89b" stop-opacity="0.05" />
+          <stop offset="50%" stop-color="#e3edd8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#626b61" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="drainWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3b3a18" />
+          <stop offset="36%" stop-color="#4c441c" />
+          <stop offset="76%" stop-color="#272610" />
+          <stop offset="100%" stop-color="#0b0d06" />
+        </linearGradient>
+        <linearGradient id="waterOverlayTint" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#56521f" stop-opacity="0.62" />
+          <stop offset="55%" stop-color="#2e3012" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#090c06" stop-opacity="0.90" />
+        </linearGradient>
+        <linearGradient id="lightShaftGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.72" />
+          <stop offset="44%" stop-color="#ebd98b" stop-opacity="0.30" />
+          <stop offset="82%" stop-color="#7c7d4e" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="waterLightPoolGrad" cx="50%" cy="32%" r="55%">
+          <stop offset="0%" stop-color="#e6d786" stop-opacity="0.36" />
+          <stop offset="65%" stop-color="#7d7438" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sprayPaintGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f5f7f2" stop-opacity="0.96" />
+          <stop offset="68%" stop-color="#e5ece4" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#c6d0c4" stop-opacity="0.78" />
+        </linearGradient>
+        <linearGradient id="canh002SpotGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#f6efc4" stop-opacity="0.56" />
+          <stop offset="52%" stop-color="#dcd49c" stop-opacity="0.24" />
+          <stop offset="88%" stop-color="#8c8c5c" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Cockroach rig gradients -->
+        <linearGradient id="thoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2e1507" />
+          <stop offset="50%" stop-color="#5e2e14" />
+          <stop offset="100%" stop-color="#261105" />
+        </linearGradient>
+        <linearGradient id="abdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4d240f" />
+          <stop offset="30%" stop-color="#854422" />
+          <stop offset="50%" stop-color="#9e542e" />
+          <stop offset="70%" stop-color="#854422" />
+          <stop offset="100%" stop-color="#4d240f" />
+        </linearGradient>
+        <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#47210c" />
+          <stop offset="100%" stop-color="#1c0b03" />
+        </linearGradient>
+        <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3b1b0a" />
+          <stop offset="50%" stop-color="#693417" />
+          <stop offset="100%" stop-color="#3b1b0a" />
+        </linearGradient>
+        <radialGradient id="eyeBag" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.78" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="clip-front-eye-L">
+          <circle cx="160" cy="122" r="13" />
+        </clipPath>
+        <clipPath id="clip-front-eye-R">
+          <circle cx="200" cy="123" r="11.5" />
+        </clipPath>
+        <clipPath id="clip-front-mouth">
+          <path d="M 166 150 C 172 144, 188 144, 194 150 C 197 158, 190 168, 180 168 C 170 168, 163 158, 166 150 Z" />
+        </clipPath>
+
+        <!-- Dynamic SVG clipPath mask for waterline clipping of cockroach -->
+        <clipPath id="clip-cockroach-above-water">
+          <path id="waterlineClipPath" d="M -2000 -2000 L 3600 -2000 L 3600 668 L -2000 668 Z" />
+        </clipPath>
+
+        <!-- Mosquito rig gradients -->
+        <linearGradient id="mosq2-thoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#171518" />
+          <stop offset="50%" stop-color="#362f38" />
+          <stop offset="100%" stop-color="#121013" />
+        </linearGradient>
+        <linearGradient id="mosq2-abdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1c1619" />
+          <stop offset="30%" stop-color="#47282c" />
+          <stop offset="55%" stop-color="#693439" />
+          <stop offset="75%" stop-color="#47282c" />
+          <stop offset="100%" stop-color="#1c1619" />
+        </linearGradient>
+        <linearGradient id="mosq2-wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d8dee2" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#7c878f" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="mosq2-headGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#19161a" />
+          <stop offset="50%" stop-color="#38303b" />
+          <stop offset="100%" stop-color="#19161a" />
+        </linearGradient>
+        <radialGradient id="mosq2-eyeBag" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="clip-mosq2-eye-L">
+          <circle cx="158" cy="120" r="13.5" />
+        </clipPath>
+        <clipPath id="clip-mosq2-eye-R">
+          <circle cx="202" cy="121" r="12" />
+        </clipPath>
+        <clipPath id="clip-mosq2-mouth">
+          <path d="M 167 148 C 172 143, 188 143, 193 148 C 195 155, 189 162, 180 162 C 171 162, 165 155, 167 148 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- 1. Sewer wall, moss, cracks, graffiti, and walkway -->
+      <g id="sewer-bg">
+        <rect x="0" y="0" width="1600" height="536" fill="url(#sewerWallGrad)" />
+        <!-- Hand-drawn spray-painted off-white graffiti "cấm đái bậy" with vertical drips matching canh-002 -->
+        <g id="wall-graffiti" transform="translate(760, 174) rotate(-2.2)" opacity="0.86">
+          <g fill="none" stroke="#e9efe8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+            <path d="M -365 -8 C -392 -24, -418 2, -406 32 C -396 52, -368 48, -352 32" />
+            <path d="M -282 -4 C -308 -22, -338 2, -328 32 C -318 52, -288 44, -276 18 L -272 46" />
+            <path d="M -324 -38 L -302 -58 L -282 -36" />
+            <path d="M -284 -74 L -264 -88" />
+            <path d="M -240 46 L -234 -14 C -220 -24, -206 -8, -202 42 L -198 -12 C -184 -26, -168 -10, -164 46" />
+            <path d="M -68 -6 C -96 -20, -122 4, -112 32 C -102 50, -72 44, -62 18 L -58 -68" />
+            <path d="M -88 -42 L -36 -44" />
+            <path d="M 10 -4 C -16 -20, -44 4, -34 32 C -24 50, 4 42, 14 16 L 18 46" />
+            <path d="M 2 -38 L 26 -62" />
+            <path d="M 56 -4 L 54 46" />
+            <circle cx="58" cy="-38" r="3.5" />
+            <path d="M 164 -64 L 158 46 M 162 4 C 182 -26, 218 -16, 218 14 C 218 42, 182 52, 160 32" />
+            <path d="M 288 -4 C 262 -20, 236 4, 246 32 C 256 50, 284 42, 294 16 L 298 46" />
+            <path d="M 252 -38 L 272 -56 L 292 -36" />
+            <circle cx="272" cy="68" r="3" />
+            <path d="M 334 -10 L 358 38 M 392 -12 L 346 92 C 336 106, 322 104, 314 92" />
+          </g>
+          <g fill="none" stroke="url(#sprayPaintGrad)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -365 -8 C -392 -24, -418 2, -406 32 C -396 52, -368 48, -352 32" />
+            <path d="M -282 -4 C -308 -22, -338 2, -328 32 C -318 52, -288 44, -276 18 L -272 46" />
+            <path d="M -324 -38 L -302 -58 L -282 -36" />
+            <path d="M -284 -74 L -264 -88" />
+            <path d="M -240 46 L -234 -14 C -220 -24, -206 -8, -202 42 L -198 -12 C -184 -26, -168 -10, -164 46" />
+            <path d="M -68 -6 C -96 -20, -122 4, -112 32 C -102 50, -72 44, -62 18 L -58 -68" />
+            <path d="M -88 -42 L -36 -44" />
+            <path d="M 10 -4 C -16 -20, -44 4, -34 32 C -24 50, 4 42, 14 16 L 18 46" />
+            <path d="M 2 -38 L 26 -62" />
+            <path d="M 56 -4 L 54 46" />
+            <circle cx="58" cy="-38" r="3.5" />
+            <path d="M 164 -64 L 158 46 M 162 4 C 182 -26, 218 -16, 218 14 C 218 42, 182 52, 160 32" />
+            <path d="M 288 -4 C 262 -20, 236 4, 246 32 C 256 50, 284 42, 294 16 L 298 46" />
+            <path d="M 252 -38 L 272 -56 L 292 -36" />
+            <circle cx="272" cy="68" r="3" />
+            <path d="M 334 -10 L 358 38 M 392 -12 L 346 92 C 336 106, 322 104, 314 92" />
+          </g>
+          <!-- Vertical paint drips matching canh-002 -->
+          <g fill="#e6ece4" opacity="0.68">
+            <path d="M -396 34 C -399 62, -394 86, -397 112 C -398 118, -393 118, -393 111 C -391 85, -395 61, -392 34 Z" />
+            <path d="M -236 38 C -239 60, -235 80, -238 98 C -238 103, -234 103, -234 97 C -232 79, -236 59, -233 38 Z" />
+            <path d="M -60 34 C -63 68, -58 98, -61 128 C -62 134, -57 134, -57 127 C -55 97, -60 67, -56 34 Z" />
+            <path d="M 55 38 C 53 62, 57 82, 54 102 C 53 107, 57 107, 58 101 C 60 81, 56 61, 59 38 Z" />
+            <path d="M 161 40 C 158 70, 163 96, 160 124 C 159 130, 164 130, 164 123 C 166 95, 162 69, 165 40 Z" />
+            <path d="M 346 78 C 344 98, 348 116, 345 132 C 344 137, 348 137, 349 131 C 351 115, 347 97, 350 78 Z" />
+          </g>
+        </g>
+
+        <!-- Concrete walkway (y=536 to 668) -->
+        <polygon points="0,536 1600,536 1600,668 0,668" fill="url(#walkwayGrad)" />
+        <polygon points="0,536 1600,536 1600,668 0,668" fill="url(#walkwaySheen)" />
+        <line x1="0" y1="536" x2="1600" y2="536" stroke="#7c857d" stroke-width="3" opacity="0.82" />
+        <line x1="0" y1="668" x2="1600" y2="668" stroke="#1b1e1c" stroke-width="4" />
+      </g>
+
+      <!-- 2. Mosquito rig running on walkway with tucked wings & multi-joint running legs -->
+      <g id="mosq-motion-trails" opacity="0" fill="#fef9c3">
+        <rect x="0" y="18" width="110" height="4.5" rx="2.2" opacity="0.35" />
+        <rect x="0" y="46" width="155" height="4" rx="2" opacity="0.25" />
+        <rect x="0" y="76" width="90" height="4" rx="2" opacity="0.30" />
+      </g>
+      <g id="mosq-dust-puffs"></g>
+      <g id="sewer-mosquito-front-2" transform="translate(880, 178) scale(0.84)">
+        <ellipse id="mosq2-shadow" cx="180" cy="488" rx="86" ry="13" fill="#000000" opacity="0.38" />
+        <g id="mosq2-root" transform="translate(0, 0)">
+          <g id="mosq2-wing-L" transform="rotate(28 146 184)">
+            <path d="M 146 184 C 82 152, 54 205, 96 278 C 118 315, 145 255, 149 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+          </g>
+          <g id="mosq2-wing-R" transform="rotate(-28 214 184)">
+            <path d="M 214 184 C 278 152, 306 205, 264 278 C 242 315, 215 255, 211 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+          </g>
+          <g id="mosq2-legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="mosq2-leg-L-hip">
+              <g id="mosq2-leg-L-knee">
+                <path d="M 165 384 L 143 434" stroke="#110f12" stroke-width="5.4" />
+                <path d="M 143 434 L 139 482 L 114 486" stroke="#110f12" stroke-width="5.2" />
+                <path d="M 165 384 L 143 434 L 139 482 L 114 486" stroke="#453c47" stroke-width="2.2" />
+              </g>
+            </g>
+            <g id="mosq2-leg-R-hip">
+              <g id="mosq2-leg-R-knee">
+                <path d="M 195 384 L 217 434" stroke="#110f12" stroke-width="5.4" />
+                <path d="M 217 434 L 221 482 L 246 486" stroke="#110f12" stroke-width="5.2" />
+                <path d="M 195 384 L 217 434 L 221 482 L 246 486" stroke="#453c47" stroke-width="2.2" />
+              </g>
+            </g>
+          </g>
+          <g id="mosq2-abdomen">
+            <path d="M 154 210 C 144 265, 148 355, 180 406 C 212 355, 216 265, 206 210 Z" fill="url(#mosq2-abdomenGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+            <path d="M 150 242 Q 180 256 210 242 M 148 274 Q 180 290 212 274 M 150 306 Q 180 322 210 306 M 154 338 Q 180 352 206 338" stroke="#1a1317" stroke-width="2.2" fill="none" />
+          </g>
+          <path d="M 140 190 C 140 156, 220 156, 220 190 C 220 212, 198 220, 180 220 C 162 220, 140 212, 140 190 Z" fill="url(#mosq2-thoraxGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+          <g id="mosq2-arms" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="mosq2-arm-mid-L">
+              <path d="M 148 212 L 114 262 L 157 298" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 148 212 L 114 262 L 157 298" stroke="#453c47" stroke-width="2" />
+            </g>
+            <g id="mosq2-arm-mid-R">
+              <path d="M 212 212 L 246 262 L 203 298" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 212 212 L 246 262 L 203 298" stroke="#453c47" stroke-width="2" />
+            </g>
+            <g id="mosq2-arm-up-L">
+              <path d="M 145 185 L 98 176 L 76 214" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 145 185 L 98 176 L 76 214" stroke="#453c47" stroke-width="2" />
+            </g>
+            <g id="mosq2-arm-up-R">
+              <path d="M 215 185 L 262 172 L 284 210" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 215 185 L 262 172 L 284 210" stroke="#453c47" stroke-width="2" />
+            </g>
+          </g>
+          <g id="mosq2-head">
+            <path d="M 164 104 C 140 66, 98 56, 68 72" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M 196 104 C 222 54, 262 38, 292 58" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M 146 115 C 146 92, 214 92, 214 115 C 216 134, 204 144, 198 160 C 190 174, 170 174, 162 160 C 156 144, 144 134, 146 115 Z" fill="url(#mosq2-headGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+            <g id="mosq2-brow-L"><path d="M 145 106 Q 159 112 172 103" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" /></g>
+            <g id="mosq2-brow-R"><path d="M 188 105 Q 201 113 215 107" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" /></g>
+            <g id="mosq2-eye-L">
+              <ellipse cx="158" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+              <g clip-path="url(#clip-mosq2-eye-L)">
+                <circle cx="158" cy="120" r="13.5" fill="#fff9e6" />
+                <circle cx="159" cy="120" r="6.2" fill="#0d0401" />
+                <rect x="142" y="104" width="32" height="16" fill="#29232b" />
+              </g>
+              <circle cx="158" cy="120" r="13.5" fill="none" stroke="#110f12" stroke-width="2" />
+            </g>
+            <g id="mosq2-eye-R">
+              <ellipse cx="202" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+              <g clip-path="url(#clip-mosq2-eye-R)">
+                <circle cx="202" cy="121" r="12" fill="#fff9e6" />
+                <circle cx="200" cy="122" r="2.3" fill="#0d0401" />
+                <path d="M 190 119 Q 202 123 214 117 L 212 108 L 192 108 Z" fill="#29232b" stroke="#110f12" stroke-width="1.5" />
+              </g>
+              <circle cx="202" cy="121" r="12" fill="none" stroke="#110f12" stroke-width="2" />
+            </g>
+            <g id="mosq2-mouth">
+              <g clip-path="url(#clip-mosq2-mouth)"><rect x="165" y="142" width="30" height="22" fill="#2b0707" /></g>
+              <g id="mosq2-proboscis">
+                <path d="M 178 150 L 182 150 L 181 186 L 180 192 L 179 186 Z" fill="#2b252e" stroke="#110f12" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 3. Cockroach stage with true waterline clipPath during surfacing & rage -->
+      <g id="cockroach-clip-wrapper" clip-path="url(#clip-cockroach-above-water)">
+        <g id="cockroach-stage" transform="translate(260, 152) scale(0.86)">
+          <g id="roach-back-wrap" opacity="0">
+            <g id="back-rig-root" data-rig-pivot="180,390">
+              <path d="M 146 205 C 132 270, 140 360, 180 412 C 220 360, 228 270, 214 205 Z" fill="url(#abdomenGrad)" stroke="#1f0b03" stroke-width="3" />
+              <path d="M 136 188 C 136 152, 224 152, 224 188 C 224 212, 198 218, 180 218 C 162 218, 136 212, 136 188 Z" fill="url(#thoraxGrad)" stroke="#1f0b03" stroke-width="3" />
+              <g id="back-rig-wing-L"><path d="M 142 182 C 95 235, 88 365, 128 432 C 148 405, 152 315, 150 205 Z" fill="url(#wingGrad)" stroke="#1a0902" stroke-width="2.5" /></g>
+              <g id="back-rig-wing-R"><path d="M 218 182 C 265 235, 272 365, 232 432 C 212 405, 208 315, 210 205 Z" fill="url(#wingGrad)" stroke="#1a0902" stroke-width="2.5" /></g>
+              <path d="M 145 115 C 145 92, 215 92, 215 115 C 218 135, 206 146, 200 163 C 192 178, 168 178, 160 163 C 154 146, 142 135, 145 115 Z" fill="url(#headGrad)" stroke="#1f0b03" stroke-width="3" />
+            </g>
+          </g>
+
+          <g id="roach-front-wrap">
+            <ellipse id="front-rig-pivot-shadow" cx="180" cy="486" rx="85" ry="14" fill="#000000" opacity="0.28" />
+            <g id="front-rig-root" data-rig-pivot="180,390">
+              <g id="front-rig-wing-L">
+                <path d="M 142 182 C 95 235, 88 365, 128 432 C 148 405, 152 315, 150 205 Z" fill="url(#wingGrad)" stroke="#1a0902" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+              <g id="front-rig-wing-R">
+                <path d="M 218 182 C 265 235, 272 365, 232 432 C 212 405, 208 315, 210 205 Z" fill="url(#wingGrad)" stroke="#1a0902" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+              <g id="front-rig-leg-L-hip" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="front-rig-leg-L-knee">
+                  <g id="front-rig-leg-L-ankle">
+                    <path d="M 138 482 L 116 486" stroke="#1f0b03" stroke-width="7" />
+                    <path d="M 138 482 L 116 486" stroke="#633015" stroke-width="3.5" />
+                  </g>
+                  <path d="M 144 435 L 138 482" stroke="#1f0b03" stroke-width="7" />
+                  <path d="M 144 435 L 138 482" stroke="#633015" stroke-width="3.5" />
+                </g>
+                <path d="M 162 388 L 144 435" stroke="#1f0b03" stroke-width="7" />
+                <path d="M 162 388 L 144 435" stroke="#633015" stroke-width="3.5" />
+              </g>
+              <g id="front-rig-leg-R-hip" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <g id="front-rig-leg-R-knee">
+                  <g id="front-rig-leg-R-ankle">
+                    <path d="M 222 482 L 244 486" stroke="#1f0b03" stroke-width="7" />
+                    <path d="M 222 482 L 244 486" stroke="#633015" stroke-width="3.5" />
+                  </g>
+                  <path d="M 216 435 L 222 482" stroke="#1f0b03" stroke-width="7" />
+                  <path d="M 216 435 L 222 482" stroke="#633015" stroke-width="3.5" />
+                </g>
+                <path d="M 198 388 L 216 435" stroke="#1f0b03" stroke-width="7" />
+                <path d="M 198 388 L 216 435" stroke="#633015" stroke-width="3.5" />
+              </g>
+              <g id="front-rig-abdomen">
+                <path d="M 146 205 C 132 270, 140 360, 180 412 C 220 360, 228 270, 214 205 Z" fill="url(#abdomenGrad)" stroke="#1f0b03" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 143 238 Q 180 255 217 238 M 142 270 Q 180 288 218 270 M 145 302 Q 180 320 215 302 M 151 334 Q 180 350 209 334" stroke="#361606" stroke-width="2.5" fill="none" />
+              </g>
+              <g id="front-rig-thorax">
+                <path d="M 136 188 C 136 152, 224 152, 224 188 C 224 212, 198 218, 180 218 C 162 218, 136 212, 136 188 Z" fill="url(#thoraxGrad)" stroke="#1f0b03" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g id="front-rig-arm-mid-L-shoulder" stroke-linecap="round" fill="none">
+                <g id="front-rig-arm-mid-L-elbow"><path d="M 144 212 L 112 262 L 154 298" stroke="#1f0b03" stroke-width="6" /></g>
+              </g>
+              <g id="front-rig-arm-mid-R-shoulder" stroke-linecap="round" fill="none">
+                <g id="front-rig-arm-mid-R-elbow"><path d="M 216 212 L 248 262 L 206 298" stroke="#1f0b03" stroke-width="6" /></g>
+              </g>
+              <g id="front-rig-arm-up-L-shoulder" stroke-linecap="round" fill="none">
+                <g id="front-rig-arm-up-L-elbow"><path d="M 144 184 L 96 174 L 74 212" stroke="#1f0b03" stroke-width="6" /></g>
+              </g>
+              <g id="front-rig-arm-up-R-shoulder" stroke-linecap="round" fill="none">
+                <g id="front-rig-arm-up-R-elbow"><path d="M 216 184 L 264 170 L 286 208" stroke="#1f0b03" stroke-width="6" /></g>
+              </g>
+              <g id="front-rig-neck">
+                <g id="front-rig-head">
+                  <g id="front-rig-antenna-L-base"><path d="M 163 104 C 140 65, 95 55, 65 75 C 50 85, 45 70, 35 72" stroke="#1f0b03" stroke-width="3.2" fill="none" stroke-linecap="round" /></g>
+                  <g id="front-rig-antenna-R-base"><path d="M 197 104 C 225 55, 270 35, 305 60 C 318 70, 325 55, 335 65" stroke="#1f0b03" stroke-width="3.2" fill="none" stroke-linecap="round" /></g>
+                  <path d="M 145 115 C 145 92, 215 92, 215 115 C 218 135, 206 146, 200 163 C 192 178, 168 178, 160 163 C 154 146, 142 135, 145 115 Z" fill="url(#headGrad)" stroke="#1f0b03" stroke-width="3" stroke-linejoin="round" />
+                  <g id="front-rig-brow-L"><path d="M 146 108 Q 160 114 173 105" stroke="#1a0802" stroke-width="3.2" fill="none" stroke-linecap="round" /></g>
+                  <g id="front-rig-brow-R"><path d="M 187 107 Q 200 115 214 109" stroke="#1a0802" stroke-width="3.2" fill="none" stroke-linecap="round" /></g>
+                  <g id="front-rig-eye-L">
+                    <ellipse cx="160" cy="126" rx="17" ry="15" fill="url(#eyeBag)" />
+                    <g clip-path="url(#clip-front-eye-L)">
+                      <circle cx="160" cy="122" r="13" fill="#fff9e6" />
+                      <g id="front-rig-pupil-L"><circle cx="161" cy="122" r="6" fill="#0d0401" /></g>
+                      <g id="front-rig-eyelid-up-L"><rect x="145" y="107" width="30" height="14" fill="#47200b" /></g>
+                    </g>
+                    <circle cx="160" cy="122" r="13" fill="none" stroke="#1f0b03" stroke-width="2" />
+                  </g>
+                  <g id="front-rig-eye-R">
+                    <ellipse cx="200" cy="126" rx="17" ry="15" fill="url(#eyeBag)" />
+                    <g clip-path="url(#clip-front-eye-R)">
+                      <circle cx="200" cy="123" r="11.5" fill="#fff9e6" />
+                      <g id="front-rig-pupil-R"><circle cx="198" cy="124" r="2.2" fill="#0d0401" /></g>
+                      <g id="front-rig-eyelid-up-R"><path d="M 188 121 Q 200 125 212 119 L 210 110 L 190 110 Z" fill="#47200b" stroke="#1f0b03" stroke-width="1.5" /></g>
+                    </g>
+                    <circle cx="200" cy="123" r="11.5" fill="none" stroke="#1f0b03" stroke-width="2" />
+                  </g>
+                  <g id="front-rig-mouth">
+                    <g clip-path="url(#clip-front-mouth)">
+                      <rect x="163" y="143" width="34" height="27" fill="#2b0707" />
+                      <g id="front-rig-tongue"><path d="M 173 165 Q 180 158 187 165 Z" fill="#a83232" /></g>
+                    </g>
+                    <g id="front-rig-jaw"><polygon points="172,166 175,161 177,167 183,167 185,161 188,166" fill="#f2e6d0" /></g>
+                    <path d="M 166 150 C 172 144, 188 144, 194 150 C 197 158, 190 168, 180 168 C 170 168, 163 158, 166 150 Z" fill="none" stroke="#1a0802" stroke-width="2" />
+                  </g>
+                  <g id="front-rig-fx-twitch" opacity="0" stroke="#fef08a" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M 132 105 L 122 100 M 130 115 L 118 115" />
+                    <path d="M 228 105 L 238 100 M 230 115 L 242 115" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 4. Musical notes & sparkles floating upward in front of cockroach -->
+      <g id="music-notes-layer" pointer-events="none"></g>
+
+      <!-- 5. Kick impact flash & speed lines -->
+      <g id="kick-impact-fx" opacity="0" pointer-events="none">
+        <polygon points="860,360 885,310 905,355 960,335 925,380 970,415 912,418 920,475 880,430 835,468 855,412 805,392 855,378"
+                 fill="#fef08a" stroke="#f97316" stroke-width="3.5" />
+        <g stroke="#ffffff" stroke-width="3.5" stroke-linecap="round">
+          <line x1="785" y1="330" x2="835" y2="355" />
+          <line x1="965" y1="315" x2="1015" y2="290" />
+          <line x1="985" y1="430" x2="1040" y2="455" />
+        </g>
+      </g>
+
+      <!-- 6. Flowing sewer stream (y=668 to 900) + meniscus waves & lapping foam -->
+      <g id="sewer-flowing-water">
+        <rect x="0" y="668" width="1600" height="232" fill="url(#drainWaterGrad)" />
+        <line x1="0" y1="668" x2="1600" y2="668" stroke="#857b39" stroke-width="4" opacity="0.9" />
+        <ellipse cx="820" cy="760" rx="880" ry="96" fill="url(#waterLightPoolGrad)" />
+        <g id="water-flow-bands"></g>
+        <g id="water-flow-ripples" fill="none"></g>
+        <path id="waterMeniscusTint" d="M -2000 668 L 3600 668 L 3600 900 L -2000 900 Z" fill="url(#waterOverlayTint)" opacity="0.72" />
+        <path id="waterMeniscusFoam" d="M -2000 668 L 3600 668" fill="none" stroke="#fef9c3" stroke-width="5.5" stroke-linecap="round" opacity="0.78" />
+        <g id="water-lap-foam"></g>
+        <g id="antenna-surface-ripples" fill="none"></g>
+        <g id="splash-burst-layer"></g>
+        <g id="shake-droplets-layer"></g>
+      </g>
+
+      <!-- 7. Fixed vertical light shaft matching canh-002 with floating dust motes -->
+      <g id="stationary-light-shaft" pointer-events="none">
+        <polygon id="shaftBeamOuter" points="615,0 985,0 1125,900 535,900" fill="url(#canh002SpotGrad)" opacity="0.92" />
+        <g id="light-shaft-motes"></g>
+      </g>
+
+      <!-- Smooth fade to black at 16.5s -->
+      <rect id="blackoutRect" x="0" y="0" width="1600" height="900" fill="#000000" opacity="0" pointer-events="none" />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const DURATION = 16.5;
+
+      function byId(id) { return document.getElementById(id); }
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const k in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, k)) {
+            el.setAttribute(k, String(attrs[k]));
+          }
+        }
+        return el;
+      }
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function smoothstep(e0, e1, x) {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      }
+      function wrapRange(val, min, max) {
+        const span = max - min;
+        return ((((val - min) % span) + span) % span) + min;
+      }
+
+      const sceneSvg = byId('sceneSvg');
+      const blackoutRect = byId('blackoutRect');
+      const shaftBeamOuter = byId('shaftBeamOuter');
+
+      const cockroachClipWrapper = byId('cockroach-clip-wrapper');
+      const waterlineClipPath = byId('waterlineClipPath');
+      const waterMeniscusTint = byId('waterMeniscusTint');
+      const waterMeniscusFoam = byId('waterMeniscusFoam');
+      const waterLapFoamGroup = byId('water-lap-foam');
+      const antennaRipplesGroup = byId('antenna-surface-ripples');
+
+      const roachStage = byId('cockroach-stage');
+      const roachFrontWrap = byId('roach-front-wrap');
+      const roachBackWrap = byId('roach-back-wrap');
+      const frontRigRoot = byId('front-rig-root');
+      const frontRigShadow = byId('front-rig-pivot-shadow');
+      const frontHead = byId('front-rig-head');
+      const frontWingL = byId('front-rig-wing-L');
+      const frontWingR = byId('front-rig-wing-R');
+      const frontLegLHip = byId('front-rig-leg-L-hip');
+      const frontLegLKnee = byId('front-rig-leg-L-knee');
+      const frontLegLAnkle = byId('front-rig-leg-L-ankle');
+      const frontLegRHip = byId('front-rig-leg-R-hip');
+      const frontLegRKnee = byId('front-rig-leg-R-knee');
+      const frontLegRAnkle = byId('front-rig-leg-R-ankle');
+      const frontJaw = byId('front-rig-jaw');
+      const frontTongue = byId('front-rig-tongue');
+      const frontBrowL = byId('front-rig-brow-L');
+      const frontBrowR = byId('front-rig-brow-R');
+      const frontEyelidUpL = byId('front-rig-eyelid-up-L');
+      const frontEyelidUpR = byId('front-rig-eyelid-up-R');
+      const frontAntennaL = byId('front-rig-antenna-L-base');
+      const frontAntennaR = byId('front-rig-antenna-R-base');
+      const frontFxTwitch = byId('front-rig-fx-twitch');
+
+      const mosqGroup = byId('sewer-mosquito-front-2');
+      const mosqShadow = byId('mosq2-shadow');
+      const mosqRoot = byId('mosq2-root');
+      const mosqWingL = byId('mosq2-wing-L');
+      const mosqWingR = byId('mosq2-wing-R');
+      const mosqLegLHip = byId('mosq2-leg-L-hip');
+      const mosqLegLKnee = byId('mosq2-leg-L-knee');
+      const mosqLegRHip = byId('mosq2-leg-R-hip');
+      const mosqLegRKnee = byId('mosq2-leg-R-knee');
+      const mosqArmMidL = byId('mosq2-arm-mid-L');
+      const mosqArmMidR = byId('mosq2-arm-mid-R');
+      const mosqArmUpL = byId('mosq2-arm-up-L');
+      const mosqArmUpR = byId('mosq2-arm-up-R');
+      const mosqTrails = byId('mosq-motion-trails');
+      const mosqDustGroup = byId('mosq-dust-puffs');
+
+      const kickFx = byId('kick-impact-fx');
+      const notesLayer = byId('music-notes-layer');
+      const splashLayer = byId('splash-burst-layer');
+      const shakeLayer = byId('shake-droplets-layer');
+      const waterFlowBandsGroup = byId('water-flow-bands');
+      const waterFlowRipplesGroup = byId('water-flow-ripples');
+      const lightShaftMotesGroup = byId('light-shaft-motes');
+
+      const flowBands = [];
+      if (waterFlowBandsGroup) {
+        for (let i = 0; i < 11; i++) {
+          const baseY = 682 + i * 18;
+          const el = createSvgEl('rect', {
+            x: -200, y: baseY, width: 160 + (i % 4) * 52, height: i % 2 === 0 ? 4.2 : 6, rx: 3,
+            fill: i % 3 === 0 ? '#a89c4f' : i % 3 === 1 ? '#7d7335' : '#2a2912', opacity: 0.35
+          });
+          waterFlowBandsGroup.appendChild(el);
+          flowBands.push({ el, baseY, speedX: 76 + (i % 5) * 18, phase: (i * 0.37) % 1 });
+        }
+      }
+
+      const flowRipples = [];
+      if (waterFlowRipplesGroup) {
+        for (let i = 0; i < 8; i++) {
+          const el = createSvgEl('ellipse', {
+            cx: -140 + i * 235, cy: 702 + (i % 4) * 42, rx: 68, ry: 10,
+            stroke: '#9d9048', 'stroke-width': 2.2, opacity: 0.44
+          });
+          waterFlowRipplesGroup.appendChild(el);
+          flowRipples.push({ el, baseCx: -140 + i * 235, period: 2.4 + (i % 3) * 0.35, phase: i * 0.24 });
+        }
+      }
+
+      const shaftMotes = [];
+      if (lightShaftMotesGroup) {
+        for (let i = 0; i < 22; i++) {
+          const el = createSvgEl('circle', {
+            cx: 640 + ((i * 71) % 320), cy: (i * 61) % 860, r: 1.8 + (i % 3) * 0.9,
+            fill: i % 5 === 0 ? '#ffffff' : '#fff4bd', opacity: 0.68
+          });
+          lightShaftMotesGroup.appendChild(el);
+          shaftMotes.push({ el, baseX: 640 + ((i * 71) % 320), baseY: (i * 61) % 860, fallSpeed: 38 + (i % 4) * 14, phase: i * 0.65 });
+        }
+      }
+
+      const dustPuffs = [];
+      if (mosqDustGroup) {
+        for (let i = 0; i < 10; i++) {
+          const puff = createSvgEl('circle', { cx: 900, cy: 585, r: 7 + (i % 3) * 4, fill: '#cbd5c4', opacity: 0 });
+          mosqDustGroup.appendChild(puff);
+          dustPuffs.push({ el: puff, phase: i * 0.1, dy: (i % 3) * 8 });
+        }
+      }
+
+      const noteItems = [];
+      if (notesLayer) {
+        for (let i = 0; i < 8; i++) {
+          const g = createSvgEl('g', { opacity: 0 });
+          if (i % 3 === 0) {
+            g.appendChild(createSvgEl('path', {
+              d: 'M 0 -10 L 3 -3 L 10 0 L 3 3 L 0 10 L -3 3 L -10 0 L -3 -3 Z',
+              fill: '#fef08a'
+            }));
+          } else {
+            g.appendChild(createSvgEl('ellipse', { cx: -4, cy: 6, rx: 6.5, ry: 4.5, fill: '#fef9c3', transform: 'rotate(-18 -4 6)' }));
+            g.appendChild(createSvgEl('path', { d: 'M 2 5 L 2 -18 L 13 -14 L 13 -8 L 5 -11 L 5 5 Z', fill: '#fef08a' }));
+          }
+          notesLayer.appendChild(g);
+          noteItems.push({ el: g, phase: i * 0.125, offsetX: (i % 2 === 0 ? 1 : -1) * (14 + (i % 3) * 12) });
+        }
+      }
+
+      const splashDrops = [];
+      const splashRings = [];
+      if (splashLayer) {
+        for (let i = 0; i < 3; i++) {
+          const ring = createSvgEl('ellipse', {
+            cx: 1090, cy: 732, rx: 24, ry: 7, fill: 'none', stroke: '#fef9c3', 'stroke-width': 3, opacity: 0
+          });
+          splashLayer.appendChild(ring);
+          splashRings.push({ el: ring, phase: i * 0.33 });
+        }
+        for (let i = 0; i < 18; i++) {
+          const angle = -Math.PI * 0.92 + (i / 17) * Math.PI * 0.84;
+          const speed = 130 + (i % 5) * 48;
+          const drop = createSvgEl('circle', { cx: 1090, cy: 720, r: 3 + (i % 3) * 1.4, fill: '#fef08a', opacity: 0 });
+          splashLayer.appendChild(drop);
+          splashDrops.push({ el: drop, angle, speed, phase: (i % 4) * 0.08 });
+        }
+      }
+
+      const antRipples = [];
+      if (antennaRipplesGroup) {
+        for (let i = 0; i < 4; i++) {
+          const rL = createSvgEl('ellipse', { cx: 1185, cy: 668, rx: 10, ry: 3, stroke: '#fef9c3', 'stroke-width': 2, opacity: 0 });
+          const rR = createSvgEl('ellipse', { cx: 1305, cy: 668, rx: 10, ry: 3, stroke: '#fef9c3', 'stroke-width': 2, opacity: 0 });
+          antennaRipplesGroup.appendChild(rL);
+          antennaRipplesGroup.appendChild(rR);
+          antRipples.push({ rL, rR, phase: i * 0.25 });
+        }
+      }
+
+      const shakeDrops = [];
+      if (shakeLayer) {
+        for (let i = 0; i < 14; i++) {
+          const angle = (i / 13) * Math.PI * 2;
+          const el = createSvgEl('circle', { cx: 1245, cy: 480, r: 2.6 + (i % 3) * 0.9, fill: '#fef9c3', opacity: 0 });
+          shakeLayer.appendChild(el);
+          shakeDrops.push({ el, angle, speed: 68 + (i % 4) * 26, phase: i * 0.07 });
+        }
+      }
+
+      const lapFoamPuffs = [];
+      if (waterLapFoamGroup) {
+        for (let i = 0; i < 7; i++) {
+          const puff = createSvgEl('ellipse', {
+            cx: 1090 + (i - 3) * 34, cy: 668, rx: 12 + (i % 3) * 6, ry: 4.5, fill: '#fef9c3', opacity: 0.55
+          });
+          waterLapFoamGroup.appendChild(puff);
+          lapFoamPuffs.push({ el: puff, offset: (i - 3) * 36, phase: i * 0.9 });
+        }
+      }
+
+      function buildWavePath(baseY, t, amp, isClosedBottom) {
+        const pts = [];
+        const step = 60;
+        for (let x = -1800; x <= 3400; x += step) {
+          const y = baseY + Math.sin(x * 0.018 + t * 5.2) * amp + Math.cos(x * 0.041 - t * 3.4) * (amp * 0.45);
+          pts.push((x === -1800 ? 'M ' : 'L ') + x + ' ' + y.toFixed(1));
+        }
+        if (isClosedBottom) {
+          pts.push('L 3400 2200 L -1800 2200 Z');
+        }
+        return pts.join(' ');
+      }
+
+      let currentTime = 0;
+      let isDoneFlag = false;
+      let currentPhase = 'walk_whistle';
+
+      function applyTimeline(t) {
+        try {
+          const ct = Math.max(0, Math.min(DURATION, Number(t) || 0));
+          currentTime = ct;
+          isDoneFlag = ct >= DURATION;
+
+          for (let i = 0; i < flowBands.length; i++) {
+            const b = flowBands[i];
+            const x = wrapRange(-280 + ct * b.speedX + b.phase * 560, -360, 1920);
+            b.el.setAttribute('x', x.toFixed(1));
+          }
+          for (let i = 0; i < flowRipples.length; i++) {
+            const rp = flowRipples[i];
+            const p = (ct / rp.period + rp.phase) % 1;
+            rp.el.setAttribute('cx', (rp.baseCx + p * 42).toFixed(1));
+            rp.el.setAttribute('rx', (34 + p * 72).toFixed(1));
+            rp.el.setAttribute('opacity', ((1 - p) * 0.54).toFixed(3));
+          }
+
+          for (let i = 0; i < shaftMotes.length; i++) {
+            const m = shaftMotes[i];
+            m.el.setAttribute('cy', wrapRange(m.baseY + ct * m.fallSpeed, -40, 880).toFixed(1));
+          }
+          if (shaftBeamOuter) {
+            shaftBeamOuter.setAttribute('opacity', (0.84 + 0.08 * Math.sin(ct * 2.0)).toFixed(3));
+          }
+
+          if (ct < 3.4) currentPhase = 'walk_whistle';
+          else if (ct < 4.6) currentPhase = 'kick_tumble';
+          else if (ct < 7.4) currentPhase = 'mosquito_sprint_sink';
+          else if (ct < 9.3) currentPhase = 'antennae_surface';
+          else if (ct < 11.8) currentPhase = 'face_emerge_shake';
+          else if (ct < 15.8) currentPhase = 'rage_closeup';
+          else currentPhase = 'fade_out';
+
+          const walkP = smoothstep(0.0, 3.4, ct);
+          const launchP = smoothstep(3.4, 4.6, ct);
+          const kickEnv = smoothstep(3.35, 3.52, ct) * (1 - smoothstep(3.8, 4.25, ct));
+
+          const walkX = 260 + walkP * 440;
+          const walkBob = Math.abs(Math.sin(ct * 7.8)) * -7 * (1 - launchP);
+          const stride = Math.sin(ct * 8.8) * (1 - launchP);
+
+          const arcX = walkX + launchP * (1090 - walkX);
+          const arcY = (152 + walkBob) + launchP * (728 - 152) - Math.sin(launchP * Math.PI) * 195;
+          const tumbleDeg = launchP * 540;
+
+          const sinkDip = smoothstep(4.5, 5.4, ct) * (1 - smoothstep(6.9, 7.6, ct));
+          const antBreakP = smoothstep(7.2, 8.1, ct);
+          const faceEmergeP = smoothstep(9.2, 11.4, ct);
+          const floatBob = faceEmergeP * Math.sin(ct * 4.2) * 5.5;
+
+          const shakeEnv = smoothstep(10.3, 10.7, ct) * (1 - smoothstep(12.2, 12.8, ct));
+          const shakeX = shakeEnv * Math.sin(ct * 42.0) * 10;
+
+          const roachX = launchP < 1 ? arcX : (1090 + shakeX);
+          // Raise the cockroach higher during face emergence so its eyes, brows, and mouth sit clearly above y=668
+          const roachY = launchP < 1
+            ? arcY
+            : (728 + sinkDip * 150 - antBreakP * 118 - faceEmergeP * 336 + floatBob);
+          const roachScale = launchP < 1 ? (0.86 - launchP * 0.14) : (0.76 + faceEmergeP * 0.14);
+
+          const useWaterClip = ct >= 4.4;
+          if (cockroachClipWrapper) {
+            cockroachClipWrapper.setAttribute('clip-path', useWaterClip ? 'url(#clip-cockroach-above-water)' : 'none');
+          }
+
+          const waveAmp = useWaterClip ? (4.5 + faceEmergeP * 2.5) : 0;
+          if (waterlineClipPath) {
+            const topPts = [];
+            for (let x = -1800; x <= 3400; x += 60) {
+              const y = 668 + Math.sin(x * 0.018 + ct * 5.2) * waveAmp + Math.cos(x * 0.041 - ct * 3.4) * (waveAmp * 0.45);
+              topPts.push((x === -1800 ? 'M ' : 'L ') + x + ' ' + y.toFixed(1));
+            }
+            topPts.push('L 3400 -2200 L -1800 -2200 Z');
+            waterlineClipPath.setAttribute('d', topPts.join(' '));
+          }
+          if (waterMeniscusTint) waterMeniscusTint.setAttribute('d', buildWavePath(668, ct, waveAmp, true));
+          if (waterMeniscusFoam) waterMeniscusFoam.setAttribute('d', buildWavePath(668, ct, waveAmp, false));
+
+          for (let i = 0; i < lapFoamPuffs.length; i++) {
+            const lf = lapFoamPuffs[i];
+            const px = roachX + 155 * roachScale + lf.offset;
+            const py = 668 + Math.sin(px * 0.018 + ct * 5.2) * waveAmp;
+            const lapOp = useWaterClip ? (0.35 + 0.35 * Math.sin(ct * 6.0 + lf.phase)) : 0;
+            lf.el.setAttribute('cx', px.toFixed(1));
+            lf.el.setAttribute('cy', py.toFixed(1));
+            lf.el.setAttribute('opacity', lapOp.toFixed(2));
+          }
+
+          const antRippleEnv = smoothstep(7.3, 7.9, ct) * (1 - smoothstep(9.5, 10.2, ct));
+          for (let i = 0; i < antRipples.length; i++) {
+            const ar = antRipples[i];
+            const p = ((ct - 7.3) * 0.9 + ar.phase) % 1;
+            const rx = 10 + p * 48;
+            const ry = 3 + p * 11;
+            const op = (1 - p) * antRippleEnv * 0.85;
+            ar.rL.setAttribute('cx', (roachX + 95).toFixed(1));
+            ar.rL.setAttribute('rx', rx.toFixed(1));
+            ar.rL.setAttribute('ry', ry.toFixed(1));
+            ar.rL.setAttribute('opacity', op.toFixed(2));
+            ar.rR.setAttribute('cx', (roachX + 218).toFixed(1));
+            ar.rR.setAttribute('rx', rx.toFixed(1));
+            ar.rR.setAttribute('ry', ry.toFixed(1));
+            ar.rR.setAttribute('opacity', op.toFixed(2));
+          }
+
+          if (roachStage) {
+            roachStage.setAttribute('transform', 'translate(' + roachX.toFixed(1) + ', ' + roachY.toFixed(1) + ') scale(' + roachScale.toFixed(2) + ')');
+          }
+          if (roachFrontWrap) {
+            const showBack = launchP > 0.18 && launchP < 0.85;
+            roachFrontWrap.setAttribute('opacity', showBack ? '0' : '1');
+            if (roachBackWrap) roachBackWrap.setAttribute('opacity', showBack ? '1' : '0');
+          }
+          if (frontRigRoot) {
+            frontRigRoot.setAttribute('transform', 'rotate(' + (tumbleDeg + shakeEnv * Math.sin(ct * 36) * 6).toFixed(1) + ' 180 390)');
+          }
+          if (frontRigShadow) {
+            const onFloor = launchP < 0.08 ? (1 - launchP / 0.08) : 0;
+            frontRigShadow.setAttribute('opacity', (0.28 * onFloor).toFixed(2));
+          }
+
+          if (frontLegLHip) frontLegLHip.setAttribute('transform', 'rotate(' + (stride * 22).toFixed(1) + ' 162 388)');
+          if (frontLegLKnee) frontLegLKnee.setAttribute('transform', 'rotate(' + (Math.max(0, -stride) * 28).toFixed(1) + ' 144 435)');
+          if (frontLegLAnkle) frontLegLAnkle.setAttribute('transform', 'rotate(' + (-stride * 14).toFixed(1) + ' 138 482)');
+          if (frontLegRHip) frontLegRHip.setAttribute('transform', 'rotate(' + (-stride * 22).toFixed(1) + ' 198 388)');
+          if (frontLegRKnee) frontLegRKnee.setAttribute('transform', 'rotate(' + (Math.max(0, stride) * 28).toFixed(1) + ' 216 435)');
+          if (frontLegRAnkle) frontLegRAnkle.setAttribute('transform', 'rotate(' + (stride * 14).toFixed(1) + ' 222 482)');
+
+          const rageP = smoothstep(9.6, 12.2, ct);
+          const antProbe = antRippleEnv * Math.sin(ct * 9.5) * 18;
+          const antSway = Math.sin(ct * 6.0) * 6 + antProbe;
+          if (frontAntennaL) frontAntennaL.setAttribute('transform', 'rotate(' + antSway.toFixed(1) + ' 163 104)');
+          if (frontAntennaR) frontAntennaR.setAttribute('transform', 'rotate(' + (-antSway).toFixed(1) + ' 197 104)');
+
+          if (frontBrowL) frontBrowL.setAttribute('transform', 'translate(0, ' + (rageP * 5).toFixed(1) + ') rotate(' + (rageP * 16).toFixed(1) + ' 160 109)');
+          if (frontBrowR) frontBrowR.setAttribute('transform', 'translate(0, ' + (rageP * 5).toFixed(1) + ') rotate(' + (-rageP * 16).toFixed(1) + ' 200 110)');
+          if (frontEyelidUpL) frontEyelidUpL.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
+          if (frontEyelidUpR) frontEyelidUpR.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
+
+          const curseSpeaking = ct >= 12.2 && ct <= 15.8;
+          const syllableWave = curseSpeaking
+            ? (0.55 + 0.45 * Math.abs(Math.sin(ct * 19.0) * Math.cos(ct * 7.3)))
+            : 0;
+          if (frontJaw) frontJaw.setAttribute('transform', 'translate(0, ' + (syllableWave * 6.8).toFixed(1) + ')');
+          if (frontTongue) frontTongue.setAttribute('transform', 'translate(0, ' + (-syllableWave * 2.5).toFixed(1) + ')');
+          if (frontHead) {
+            const headShake = curseSpeaking ? Math.sin(ct * 44.0) * 4.2 : 0;
+            frontHead.setAttribute('transform', 'rotate(' + headShake.toFixed(1) + ' 180 155)');
+          }
+          if (frontWingL) frontWingL.setAttribute('transform', 'rotate(' + (rageP * -12).toFixed(1) + ' 142 182)');
+          if (frontWingR) frontWingR.setAttribute('transform', 'rotate(' + (rageP * 12).toFixed(1) + ' 218 182)');
+          if (frontFxTwitch) {
+            frontFxTwitch.setAttribute('opacity', (curseSpeaking ? 0.75 + 0.25 * Math.sin(ct * 38) : 0).toFixed(2));
+          }
+
+          const noteActive = ct < 3.42 ? (1 - smoothstep(2.95, 3.42, ct)) : 0;
+          for (let i = 0; i < noteItems.length; i++) {
+            const ni = noteItems[i];
+            const p = (ct * 0.65 + ni.phase) % 1;
+            const nx = roachX + 190 + ni.offsetX + Math.sin(p * Math.PI * 2) * 14;
+            const ny = roachY + 120 - p * 165;
+            ni.el.setAttribute('transform', 'translate(' + nx.toFixed(1) + ', ' + ny.toFixed(1) + ') scale(' + (0.75 + p * 0.45).toFixed(2) + ')');
+            ni.el.setAttribute('opacity', ((1 - p) * noteActive * 0.92).toFixed(3));
+          }
+
+          if (kickFx) kickFx.setAttribute('opacity', kickEnv.toFixed(3));
+
+          const splashEnv = smoothstep(4.4, 4.7, ct) * (1 - smoothstep(6.8, 7.8, ct));
+          for (let i = 0; i < splashRings.length; i++) {
+            const sr = splashRings[i];
+            const p = ((ct - 4.45) * 0.75 + sr.phase) % 1;
+            sr.el.setAttribute('rx', (24 + p * 195).toFixed(1));
+            sr.el.setAttribute('ry', (7 + p * 38).toFixed(1));
+            sr.el.setAttribute('opacity', ((1 - p) * splashEnv * 0.85).toFixed(3));
+          }
+          for (let i = 0; i < splashDrops.length; i++) {
+            const sd = splashDrops[i];
+            const p = ((ct - 4.45) * 1.1 + sd.phase) % 1;
+            const dx = 1090 + Math.cos(sd.angle) * sd.speed * p;
+            const dy = 700 + Math.sin(sd.angle) * sd.speed * p + p * p * 230;
+            sd.el.setAttribute('cx', dx.toFixed(1));
+            sd.el.setAttribute('cy', dy.toFixed(1));
+            sd.el.setAttribute('opacity', ((1 - p) * splashEnv * 0.92).toFixed(3));
+          }
+
+          for (let i = 0; i < shakeDrops.length; i++) {
+            const sh = shakeDrops[i];
+            const p = ((ct - 10.3) * 1.3 + sh.phase) % 1;
+            const sx = (roachX + 155) + Math.cos(sh.angle) * sh.speed * p;
+            const sy = (roachY + 135) + Math.sin(sh.angle) * sh.speed * p + p * p * 110;
+            sh.el.setAttribute('cx', sx.toFixed(1));
+            sh.el.setAttribute('cy', sy.toFixed(1));
+            sh.el.setAttribute('opacity', ((1 - p) * shakeEnv * 0.88).toFixed(3));
+          }
+
+          const sprintP = smoothstep(4.55, 7.35, ct);
+          const sprintEnv = smoothstep(4.5, 4.9, ct) * (1 - smoothstep(7.0, 7.45, ct));
+          const mosqX = 880 + sprintP * 980;
+          const runCycle = ct * 26.0;
+          const runSinA = Math.sin(runCycle);
+          const runSinB = Math.sin(runCycle + Math.PI);
+          const runBobY = sprintEnv * (Math.abs(runSinA) * -14 - 4);
+          const runLean = sprintEnv * 14;
+
+          if (mosqGroup) {
+            mosqGroup.setAttribute('transform', 'translate(' + (mosqX + kickEnv * -34).toFixed(1) + ', ' + (178 + runBobY).toFixed(1) + ') scale(0.84)');
+          }
+          if (mosqShadow) {
+            const sx = 1 - sprintEnv * 0.25;
+            mosqShadow.setAttribute('transform', 'translate(' + (180 * (1 - sx)).toFixed(1) + ', 0) scale(' + sx.toFixed(2) + ', 1)');
+          }
+          if (mosqRoot) {
+            mosqRoot.setAttribute('transform', 'rotate(' + runLean.toFixed(1) + ' 180 390)');
+          }
+          const tuckAngle = 28 + sprintEnv * 18;
+          if (mosqWingL) mosqWingL.setAttribute('transform', 'rotate(' + tuckAngle.toFixed(1) + ' 146 184)');
+          if (mosqWingR) mosqWingR.setAttribute('transform', 'rotate(' + (-tuckAngle).toFixed(1) + ' 214 184)');
+
+          if (mosqLegLHip) mosqLegLHip.setAttribute('transform', 'rotate(' + (sprintEnv * 38 * runSinA).toFixed(1) + ' 165 384)');
+          if (mosqLegLKnee) mosqLegLKnee.setAttribute('transform', 'rotate(' + (sprintEnv * Math.max(0, -runSinA) * 34).toFixed(1) + ' 143 434)');
+          if (mosqLegRHip) mosqLegRHip.setAttribute('transform', 'rotate(' + (sprintEnv * 38 * runSinB + kickEnv * -42).toFixed(1) + ' 195 384)');
+          if (mosqLegRKnee) mosqLegRKnee.setAttribute('transform', 'rotate(' + (sprintEnv * Math.max(0, -runSinB) * 34).toFixed(1) + ' 217 434)');
+          if (mosqArmMidL) mosqArmMidL.setAttribute('transform', 'rotate(' + (sprintEnv * 30 * runSinB).toFixed(1) + ' 148 212)');
+          if (mosqArmMidR) mosqArmMidR.setAttribute('transform', 'rotate(' + (sprintEnv * 30 * runSinA).toFixed(1) + ' 212 212)');
+          if (mosqArmUpL) mosqArmUpL.setAttribute('transform', 'rotate(' + (sprintEnv * 26 * runSinA).toFixed(1) + ' 145 185)');
+          if (mosqArmUpR) mosqArmUpR.setAttribute('transform', 'rotate(' + (sprintEnv * 26 * runSinB).toFixed(1) + ' 215 185)');
+
+          if (mosqTrails) {
+            const trailEnv = smoothstep(4.65, 5.05, ct) * (1 - smoothstep(7.0, 7.4, ct));
+            mosqTrails.setAttribute('opacity', trailEnv.toFixed(3));
+            mosqTrails.setAttribute('transform', 'translate(' + (mosqX - 115).toFixed(1) + ', ' + (290 + runBobY).toFixed(1) + ')');
+          }
+          for (let i = 0; i < dustPuffs.length; i++) {
+            const dp = dustPuffs[i];
+            const p = (ct * 2.4 + dp.phase) % 1;
+            const dx = mosqX + 120 - p * 120;
+            const dy = 578 - p * 34 + dp.dy * 0.4;
+            dp.el.setAttribute('cx', dx.toFixed(1));
+            dp.el.setAttribute('cy', dy.toFixed(1));
+            dp.el.setAttribute('r', (6 + p * 16).toFixed(1));
+            dp.el.setAttribute('opacity', ((1 - p) * sprintEnv * 0.55).toFixed(2));
+          }
+
+          const zoomP = smoothstep(11.8, 13.4, ct);
+          if (sceneSvg) {
+            const fullW = 1600, fullH = 900;
+            const targetW = 540, targetH = 303.75;
+            // Center the close-up camera on the exposed head/mouth region above the waterline
+            const faceCenterX = roachX + 180 * roachScale;
+            const faceCenterY = roachY + 132 * roachScale;
+            const targetX = Math.max(0, Math.min(fullW - targetW, faceCenterX - targetW * 0.5));
+            const targetY = Math.max(0, Math.min(fullH - targetH, faceCenterY - targetH * 0.54));
+            const vbX = targetX * zoomP;
+            const vbY = targetY * zoomP;
+            const vbW = fullW + (targetW - fullW) * zoomP;
+            const vbH = fullH + (targetH - fullH) * zoomP;
+            sceneSvg.setAttribute('viewBox', vbX.toFixed(1) + ' ' + vbY.toFixed(1) + ' ' + vbW.toFixed(1) + ' ' + vbH.toFixed(1));
+          }
+
+          if (blackoutRect) {
+            blackoutRect.setAttribute('opacity', smoothstep(15.8, DURATION, ct).toFixed(3));
+          }
+        } catch (err) {
+          // Keep frame loop resilient
+        }
+      }
+
+      let playing = true;
+      let lastTime = performance.now();
+
+      function frame(now) {
+        try {
+          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+          if (playing && currentTime < DURATION) {
+            currentTime = Math.min(DURATION, currentTime + dt);
+            applyTimeline(currentTime);
+          }
+        } catch (err) {
+          // Ignore transient frame errors
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function seek(t) {
+        currentTime = Math.max(0, Math.min(DURATION, Number(t) || 0));
+        lastTime = performance.now();
+        applyTimeline(currentTime);
+      }
+
+      window.__ANIM_CONTROL__ = {
+        seek: seek,
+        getDuration: function () { return DURATION; },
+        isDone: function () { return isDoneFlag; },
+        getState: function () {
+          return {
+            time: currentTime,
+            duration: DURATION,
+            playing: playing,
+            phase: currentPhase,
+            done: isDoneFlag
+          };
+        },
+        pause: function () { playing = false; },
+        play: function () { playing = true; lastTime = performance.now(); }
+      };
+
+      window.__ANIMSTUDIO_DURATION__ = DURATION;
+      window.__animstudioRenderAt = seek;
+
+      applyTimeline(0);
+      if (!window.__ANIMSTUDIO_CAPTURE__) {
+        requestAnimationFrame(frame);
+      }
+    })();
+  </script>
+</body>
+</html>
