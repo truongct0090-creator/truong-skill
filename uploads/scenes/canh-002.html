@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoạt cảnh cống - Chuột &amp; Muỗi (16.5s)</title>
+  <style>
+    /* Reset and lock pure black stage with zero UI, controls, or subtitles */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .stage {
+      width: min(100vw, 177.7778vh);
+      height: min(100vh, 56.25vw);
+      max-width: 100vw;
+      max-height: 100vh;
+      aspect-ratio: 16 / 9;
+      background-color: #090b0a;
+      overflow: hidden;
+      position: relative;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Single 16:9 SVG (1600x900), zero external assets, no <filter> -->
+    <svg id="sceneSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <!-- Sewer wall, concrete walkway, murky water, and light shaft gradients -->
+        <linearGradient id="sewerWallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3c423c" />
+          <stop offset="54%" stop-color="#262b27" />
+          <stop offset="90%" stop-color="#141715" />
+          <stop offset="100%" stop-color="#070807" />
+        </linearGradient>
+        <linearGradient id="walkwayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#5e655f" />
+          <stop offset="55%" stop-color="#454b46" />
+          <stop offset="100%" stop-color="#272c28" />
+        </linearGradient>
+        <linearGradient id="walkwaySheen" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9ca89b" stop-opacity="0.05" />
+          <stop offset="50%" stop-color="#e3edd8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#626b61" stop-opacity="0.04" />
+        </linearGradient>
+        <linearGradient id="drainWaterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#3b3a18" />
+          <stop offset="36%" stop-color="#4c441c" />
+          <stop offset="76%" stop-color="#272610" />
+          <stop offset="100%" stop-color="#0b0d06" />
+        </linearGradient>
+        <linearGradient id="lightShaftGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+          <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.72" />
+          <stop offset="44%" stop-color="#ebd98b" stop-opacity="0.30" />
+          <stop offset="82%" stop-color="#7c7d4e" stop-opacity="0.09" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="waterLightPoolGrad" cx="50%" cy="32%" r="55%">
+          <stop offset="0%" stop-color="#e6d786" stop-opacity="0.36" />
+          <stop offset="65%" stop-color="#7d7438" stop-opacity="0.14" />
+          <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sprayPaintGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96" />
+          <stop offset="70%" stop-color="#f1f5f9" stop-opacity="0.88" />
+          <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.78" />
+        </linearGradient>
+        <linearGradient id="urineStreamGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.94" />
+          <stop offset="48%" stop-color="#facc15" stop-opacity="0.90" />
+          <stop offset="100%" stop-color="#fef08a" stop-opacity="0.80" />
+        </linearGradient>
+
+        <!-- Mouse rig gradients -->
+        <linearGradient id="furBody" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#4e463f" />
+          <stop offset="50%" stop-color="#685e55" />
+          <stop offset="100%" stop-color="#3c352f" />
+        </linearGradient>
+        <linearGradient id="bellyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7c7065" />
+          <stop offset="50%" stop-color="#96897b" />
+          <stop offset="100%" stop-color="#6a5f55" />
+        </linearGradient>
+        <linearGradient id="furBackShade" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#3a332d" />
+          <stop offset="50%" stop-color="#574e46" />
+          <stop offset="100%" stop-color="#332c27" />
+        </linearGradient>
+        <linearGradient id="skinTail" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b5838d" />
+          <stop offset="50%" stop-color="#9e6d77" />
+          <stop offset="100%" stop-color="#7a5159" />
+        </linearGradient>
+        <radialGradient id="bloodshotEye" cx="50%" cy="50%" r="50%">
+          <stop offset="60%" stop-color="#fff8e7" />
+          <stop offset="85%" stop-color="#ffadad" />
+          <stop offset="100%" stop-color="#d90429" />
+        </radialGradient>
+
+        <!-- Front-view mouse clip paths -->
+        <clipPath id="clipEyeL">
+          <circle cx="134" cy="130" r="11" />
+        </clipPath>
+        <clipPath id="clipEyeR">
+          <circle cx="170" cy="131" r="10" />
+        </clipPath>
+        <clipPath id="clipMouth">
+          <path d="M 141 168 Q 152 162 163 168 Q 160 183 152 183 Q 144 183 141 168 Z" />
+        </clipPath>
+
+        <!-- Mosquito rig gradients & clip paths -->
+        <linearGradient id="mosq2-thoraxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#171518" />
+          <stop offset="50%" stop-color="#362f38" />
+          <stop offset="100%" stop-color="#121013" />
+        </linearGradient>
+        <linearGradient id="mosq2-abdomenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1c1619" />
+          <stop offset="30%" stop-color="#47282c" />
+          <stop offset="55%" stop-color="#693439" />
+          <stop offset="75%" stop-color="#47282c" />
+          <stop offset="100%" stop-color="#1c1619" />
+        </linearGradient>
+        <linearGradient id="mosq2-wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#d8dee2" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#7c878f" stop-opacity="0.22" />
+        </linearGradient>
+        <linearGradient id="mosq2-headGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#19161a" />
+          <stop offset="50%" stop-color="#38303b" />
+          <stop offset="100%" stop-color="#19161a" />
+        </linearGradient>
+        <radialGradient id="mosq2-eyeBag" cx="50%" cy="50%" r="50%">
+          <stop offset="35%" stop-color="#290838" stop-opacity="0.82" />
+          <stop offset="100%" stop-color="#4a1c1c" stop-opacity="0" />
+        </radialGradient>
+        <clipPath id="clip-mosq2-eye-L">
+          <circle cx="158" cy="120" r="13.5" />
+        </clipPath>
+        <clipPath id="clip-mosq2-eye-R">
+          <circle cx="202" cy="121" r="12" />
+        </clipPath>
+        <clipPath id="clip-mosq2-mouth">
+          <path d="M 167 148 C 172 143, 188 143, 193 148 C 195 155, 189 162, 180 162 C 171 162, 165 155, 167 148 Z" />
+        </clipPath>
+      </defs>
+
+      <!-- 1. Sewer wall, moss, cracks, graffiti, and concrete walkway -->
+      <g id="sewer-bg">
+        <rect x="0" y="0" width="1600" height="536" fill="url(#sewerWallGrad)" />
+
+        <!-- Moss & damp streaks -->
+        <path d="M 0 0 L 1600 0 L 1600 116 L 1310 88 L 960 132 L 610 94 L 280 128 L 0 98 Z"
+              fill="#24331f" opacity="0.54" />
+        <g fill="#1b2518" opacity="0.45">
+          <path d="M 160 22 L 186 22 L 180 278 L 164 278 Z" />
+          <path d="M 520 34 L 548 34 L 542 308 L 525 308 Z" />
+          <path d="M 1050 28 L 1078 28 L 1072 292 L 1056 292 Z" />
+          <path d="M 1390 18 L 1418 18 L 1412 256 L 1396 256 Z" />
+        </g>
+
+        <!-- Concrete seams -->
+        <g stroke="#111412" fill="none" opacity="0.72">
+          <line x1="0" y1="84" x2="1600" y2="84" stroke-width="2.5" />
+          <line x1="0" y1="252" x2="1600" y2="252" stroke-width="3" />
+          <line x1="0" y1="418" x2="1600" y2="418" stroke-width="2.5" />
+          <line x1="260" y1="0" x2="260" y2="536" stroke-width="3" />
+          <line x1="780" y1="0" x2="780" y2="536" stroke-width="3" />
+          <line x1="1300" y1="0" x2="1300" y2="536" stroke-width="3" />
+        </g>
+
+        <!-- Wall cracks -->
+        <g stroke="#0b0d0c" fill="none" stroke-linecap="round" opacity="0.82">
+          <polyline points="340,104 358,152 344,198 366,246" stroke-width="2.6" />
+          <polyline points="358,152 384,174 398,192" stroke-width="1.8" />
+          <polyline points="1180,118 1200,168 1184,218 1208,270" stroke-width="3" />
+          <polyline points="620,260 634,304 622,348" stroke-width="2.1" />
+        </g>
+
+        <!-- Moss along base of wall -->
+        <g fill="#2e4625" opacity="0.62">
+          <ellipse cx="210" cy="532" rx="165" ry="18" />
+          <ellipse cx="600" cy="535" rx="195" ry="20" />
+          <ellipse cx="1010" cy="532" rx="185" ry="18" />
+          <ellipse cx="1410" cy="534" rx="170" ry="16" />
+        </g>
+
+        <!-- Handwritten spray-painted white SVG text "cấm đái bậy" -->
+        <g id="wall-graffiti" transform="translate(760, 174) rotate(-2.2)">
+          <g fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.13">
+            <path d="M -365 -8 C -392 -24, -418 2, -406 32 C -396 52, -368 48, -352 32" />
+            <path d="M -282 -4 C -308 -22, -338 2, -328 32 C -318 52, -288 44, -276 18 L -272 46" />
+            <path d="M -324 -38 L -302 -58 L -282 -36" />
+            <path d="M -284 -74 L -264 -88" />
+            <path d="M -240 46 L -234 -14 C -220 -24, -206 -8, -202 42 L -198 -12 C -184 -26, -168 -10, -164 46" />
+            <path d="M -68 -6 C -96 -20, -122 4, -112 32 C -102 50, -72 44, -62 18 L -58 -68" />
+            <path d="M -88 -42 L -36 -44" />
+            <path d="M 10 -4 C -16 -20, -44 4, -34 32 C -24 50, 4 42, 14 16 L 18 46" />
+            <path d="M 2 -38 L 26 -62" />
+            <path d="M 56 -4 L 54 46" />
+            <circle cx="58" cy="-38" r="3.5" />
+            <path d="M 164 -64 L 158 46 M 162 4 C 182 -26, 218 -16, 218 14 C 218 42, 182 52, 160 32" />
+            <path d="M 288 -4 C 262 -20, 236 4, 246 32 C 256 50, 284 42, 294 16 L 298 46" />
+            <path d="M 252 -38 L 272 -56 L 292 -36" />
+            <circle cx="272" cy="68" r="3" />
+            <path d="M 334 -10 L 358 38 M 392 -12 L 346 92 C 336 106, 322 104, 314 92" />
+          </g>
+
+          <g fill="none" stroke="url(#sprayPaintGrad)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -365 -8 C -392 -24, -418 2, -406 32 C -396 52, -368 48, -352 32" />
+            <path d="M -282 -4 C -308 -22, -338 2, -328 32 C -318 52, -288 44, -276 18 L -272 46" />
+            <path d="M -324 -38 L -302 -58 L -282 -36" />
+            <path d="M -284 -74 L -264 -88" />
+            <path d="M -240 46 L -234 -14 C -220 -24, -206 -8, -202 42 L -198 -12 C -184 -26, -168 -10, -164 46" />
+            <path d="M -68 -6 C -96 -20, -122 4, -112 32 C -102 50, -72 44, -62 18 L -58 -68" />
+            <path d="M -88 -42 L -36 -44" />
+            <path d="M 10 -4 C -16 -20, -44 4, -34 32 C -24 50, 4 42, 14 16 L 18 46" />
+            <path d="M 2 -38 L 26 -62" />
+            <path d="M 56 -4 L 54 46" />
+            <circle cx="58" cy="-38" r="3.5" />
+            <path d="M 164 -64 L 158 46 M 162 4 C 182 -26, 218 -16, 218 14 C 218 42, 182 52, 160 32" />
+            <path d="M 288 -4 C 262 -20, 236 4, 246 32 C 256 50, 284 42, 294 16 L 298 46" />
+            <path d="M 252 -38 L 272 -56 L 292 -36" />
+            <circle cx="272" cy="68" r="3" />
+            <path d="M 334 -10 L 358 38 M 392 -12 L 346 92 C 336 106, 322 104, 314 92" />
+          </g>
+
+          <!-- Paint drips -->
+          <g fill="#f8fafc" opacity="0.62">
+            <path d="M -396 34 C -399 60, -394 84, -397 108 C -398 114, -393 114, -393 107 C -391 83, -395 59, -392 34 Z" />
+            <path d="M -236 38 C -239 58, -235 76, -238 94 C -238 99, -234 99, -234 93 C -232 75, -236 57, -233 38 Z" />
+            <path d="M -60 34 C -63 66, -58 94, -61 124 C -62 130, -57 130, -57 123 C -55 93, -60 65, -56 34 Z" />
+            <path d="M 55 38 C 53 60, 57 78, 54 98 C 53 103, 57 103, 58 97 C 60 77, 56 59, 59 38 Z" />
+            <path d="M 161 40 C 158 68, 163 94, 160 120 C 159 126, 164 126, 164 119 C 166 93, 162 67, 165 40 Z" />
+            <path d="M 346 78 C 344 96, 348 112, 345 128 C 344 133, 348 133, 349 127 C 351 111, 347 95, 350 78 Z" />
+          </g>
+
+          <!-- Overspray speckles -->
+          <g fill="#f1f5f9" opacity="0.54">
+            <circle cx="-422" cy="-22" r="2.3" />
+            <circle cx="-382" cy="48" r="1.9" />
+            <circle cx="-270" cy="-58" r="3" />
+            <circle cx="-142" cy="42" r="2.1" />
+            <circle cx="24" cy="-62" r="2.5" />
+            <circle cx="104" cy="40" r="1.9" />
+            <circle cx="235" cy="-46" r="2.7" />
+            <circle cx="385" cy="-22" r="2.2" />
+            <circle cx="418" cy="30" r="1.8" />
+          </g>
+        </g>
+
+        <!-- Concrete walkway (y=536 to 668) -->
+        <polygon points="0,536 1600,536 1600,668 0,668" fill="url(#walkwayGrad)" />
+        <polygon points="0,536 1600,536 1600,668 0,668" fill="url(#walkwaySheen)" />
+        <line x1="0" y1="536" x2="1600" y2="536" stroke="#7c857d" stroke-width="3" opacity="0.82" />
+        <line x1="0" y1="668" x2="1600" y2="668" stroke="#1b1e1c" stroke-width="4" />
+        <g stroke="#222623" stroke-width="2" opacity="0.62">
+          <line x1="220" y1="536" x2="195" y2="668" />
+          <line x1="560" y1="536" x2="540" y2="668" />
+          <line x1="940" y1="536" x2="960" y2="668" />
+          <line x1="1320" y1="536" x2="1345" y2="668" />
+        </g>
+
+        <!-- Growing wet stain & drips on wall -->
+        <g id="wall-pee-stain">
+          <ellipse id="wallWetOuter" cx="765" cy="422" rx="18" ry="22" fill="#232615" opacity="0" />
+          <ellipse id="wallWetCore" cx="765" cy="420" rx="11" ry="15" fill="#16180c" opacity="0" />
+          <path id="wallDripLeft" d="M 755 430 L 755 430" stroke="#1d2013" stroke-width="5" stroke-linecap="round" opacity="0" />
+          <path id="wallDripMid" d="M 765 424 L 765 424" stroke="#12140b" stroke-width="7.5" stroke-linecap="round" opacity="0" />
+          <path id="wallDripRight" d="M 775 432 L 775 432" stroke="#1d2013" stroke-width="4.5" stroke-linecap="round" opacity="0" />
+          <ellipse id="ledgePuddle" cx="765" cy="562" rx="14" ry="5" fill="#2e2d14" opacity="0" />
+        </g>
+      </g>
+
+      <!-- 2. Initial urine stream (z-ordered behind #mat-sau for natural occlusion) -->
+      <g id="urine-stream-group">
+        <path id="urineArcOuter" d="M 608 442 Q 688 418 765 422"
+              fill="none" stroke="url(#urineStreamGrad)" stroke-width="9.5" stroke-linecap="round" opacity="0" />
+        <path id="urineArcCore" d="M 608 442 Q 688 418 765 422"
+              fill="none" stroke="#fef9c3" stroke-width="3.6" stroke-linecap="round" opacity="0" />
+        <g id="urine-wall-droplets"></g>
+      </g>
+
+      <!-- 3. Back-view mouse rig (#mat-sau / #rig_root_back) standing against the wall -->
+      <g id="mat-sau" transform="translate(465, 114) scale(0.92)">
+        <g id="rig_root_back" transform="translate(0, 0)">
+          <ellipse id="rig_shadow_back" cx="155" cy="496" rx="72" ry="12" fill="#0d0e0d" opacity="0.44" />
+
+          <g id="rig_leg_L_back">
+            <g id="rig_thigh_L_back" transform="rotate(0 140 348)">
+              <path d="M 140 348 L 116 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+              <path d="M 140 348 L 116 408" fill="none" stroke="#4e463f" stroke-width="13" stroke-linecap="round" />
+              <g id="rig_shin_L_back" transform="rotate(0 116 408)">
+                <path d="M 116 408 L 132 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                <path d="M 116 408 L 132 482" fill="none" stroke="#5e544c" stroke-width="8" stroke-linecap="round" />
+                <g id="rig_foot_L_back" transform="rotate(0 132 482)">
+                  <circle cx="132" cy="482" r="4.5" fill="#9e6d77" stroke="#2b2622" stroke-width="2" />
+                  <path d="M 132 482 L 98 492 M 132 482 L 106 496 M 132 482 L 118 498 M 132 482 L 139 488"
+                        stroke="#9e6d77" stroke-width="4" stroke-linecap="round" />
+                  <path d="M 98 492 L 92 494 M 106 496 L 100 499 M 118 498 L 113 501" stroke="#e0d8c3" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+              </g>
+              <circle cx="116" cy="408" r="6.5" fill="#453d37" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <g id="rig_leg_R_back">
+            <g id="rig_thigh_R_back" transform="rotate(0 170 348)">
+              <path d="M 170 348 L 194 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+              <path d="M 170 348 L 194 408" fill="none" stroke="#5e544c" stroke-width="13" stroke-linecap="round" />
+              <g id="rig_shin_R_back" transform="rotate(0 194 408)">
+                <path d="M 194 408 L 178 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                <path d="M 194 408 L 178 482" fill="none" stroke="#685e55" stroke-width="8" stroke-linecap="round" />
+                <g id="rig_foot_R_back" transform="rotate(0 178 482)">
+                  <circle cx="178" cy="482" r="4.5" fill="#b5838d" stroke="#2b2622" stroke-width="2" />
+                  <path d="M 178 482 L 212 492 M 178 482 L 204 496 M 178 482 L 192 498 M 178 482 L 171 488"
+                        stroke="#b5838d" stroke-width="4" stroke-linecap="round" />
+                  <path d="M 212 492 L 218 494 M 204 496 L 210 499 M 192 498 L 197 501" stroke="#e0d8c3" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+              </g>
+              <circle cx="194" cy="408" r="6.5" fill="#4e463f" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <g id="rig_torso_back" transform="rotate(0 155 355)">
+            <path d="M 134 170
+                     C 120 190, 122 225, 132 255
+                     C 138 275, 136 295, 132 320
+                     C 128 340, 135 360, 155 362
+                     C 175 360, 182 340, 178 320
+                     C 174 295, 172 275, 178 255
+                     C 188 225, 190 190, 176 170 Z"
+                  fill="url(#furBody)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M 142 184
+                     C 136 210, 138 245, 143 275
+                     C 146 295, 144 320, 147 345
+                     C 150 353, 160 353, 163 345
+                     C 166 320, 164 295, 167 275
+                     C 172 245, 174 210, 168 184 Z"
+                  fill="url(#furBackShade)" opacity="0.65" />
+            <path d="M 155 182 Q 153 235 155 285 T 155 352"
+                  fill="none" stroke="#2e2823" stroke-width="2.2" stroke-linecap="round" opacity="0.6" />
+            <path d="M 136 205 Q 146 212 152 208 M 135 222 Q 146 229 152 225 M 137 238 Q 147 245 152 241"
+                  fill="none" stroke="#453d37" stroke-width="2" stroke-linecap="round" />
+            <path d="M 174 205 Q 164 212 158 208 M 175 222 Q 164 229 158 225 M 173 238 Q 163 245 158 241"
+                  fill="none" stroke="#453d37" stroke-width="2" stroke-linecap="round" />
+
+            <g id="rig_arm_L_back">
+              <g id="rig_upper_arm_L_back" transform="rotate(0 131 192)">
+                <path d="M 131 192 L 99 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                <path d="M 131 192 L 99 232" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" />
+                <g id="rig_forearm_L_back" transform="rotate(0 99 232)">
+                  <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <g id="rig_hand_L_back" transform="rotate(0 105 286)">
+                    <ellipse cx="106" cy="291" rx="6" ry="5" fill="#524942" stroke="#2b2622" stroke-width="2" />
+                    <path d="M 105 294 L 96 301 M 105 294 L 102 305 M 105 294 L 110 304 M 105 294 L 115 298"
+                          stroke="#9e6d77" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+                </g>
+                <circle cx="99" cy="232" r="4" fill="#453d37" stroke="#2b2622" stroke-width="2" />
+              </g>
+              <circle cx="131" cy="192" r="6.5" fill="#524942" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+
+            <g id="rig_arm_R_back">
+              <g id="rig_upper_arm_R_back" transform="rotate(0 179 192)">
+                <path d="M 179 192 L 211 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                <path d="M 179 192 L 211 232" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" />
+                <g id="rig_forearm_R_back" transform="rotate(0 211 232)">
+                  <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <g id="rig_hand_R_back" transform="rotate(0 205 286)">
+                    <ellipse cx="204" cy="291" rx="6" ry="5" fill="#5e544c" stroke="#2b2622" stroke-width="2" />
+                    <path d="M 205 294 L 196 301 M 205 294 L 202 305 M 205 294 L 210 304 M 205 294 L 215 298"
+                          stroke="#b5838d" stroke-width="2.6" stroke-linecap="round" />
+                  </g>
+                </g>
+                <circle cx="211" cy="232" r="4" fill="#4e463f" stroke="#2b2622" stroke-width="2" />
+              </g>
+              <circle cx="179" cy="192" r="6.5" fill="#5e544c" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+
+            <g id="rig_tail_back" transform="rotate(0 155 348)">
+              <path d="M 155 348 C 205 372, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                    fill="none" stroke="#3a262a" stroke-width="16" stroke-linecap="round" />
+              <path d="M 155 348 C 205 372, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                    fill="none" stroke="url(#skinTail)" stroke-width="11" stroke-linecap="round" />
+              <path d="M 190 360 L 193 350 M 218 358 L 219 347 M 245 348 L 240 338 M 264 325 L 254 320 M 271 295 L 260 295 M 266 265 L 256 268 M 252 238 L 244 244 M 242 208 L 234 210 M 245 178 L 237 175 M 260 150 L 253 145 M 278 130 L 272 124"
+                    stroke="#5c3a41" stroke-width="1.5" stroke-linecap="round" />
+            </g>
+
+            <g id="rig_head_back" transform="translate(0, 8) rotate(0 155 170)">
+              <g id="rig_ear_L_back" transform="rotate(0 122 112)">
+                <path d="M 122 108 C 92 85, 82 115, 98 135 L 103 130 L 106 138 C 114 142, 122 138, 126 130 Z"
+                      fill="#5e544c" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 118 114 C 102 102, 96 118, 106 130" fill="none" stroke="#3c352f" stroke-width="2" />
+              </g>
+              <g id="rig_ear_R_back" transform="rotate(0 182 112)">
+                <path d="M 182 108 C 212 85, 224 112, 210 132 L 204 128 L 202 136 C 194 142, 184 138, 178 130 Z"
+                      fill="#685e55" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 186 114 C 202 102, 208 118, 198 130" fill="none" stroke="#453d37" stroke-width="2" />
+              </g>
+              <path d="M 122 112
+                       C 125 88, 180 88, 183 112
+                       C 186 125, 192 134, 188 144
+                       C 182 152, 176 154, 175 162
+                       C 172 178, 162 188, 152 188
+                       C 142 188, 132 178, 129 162
+                       C 128 154, 122 152, 116 144
+                       C 112 134, 118 125, 122 112 Z"
+                    fill="url(#furBody)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M 145 94 L 142 84 L 150 92 L 155 82 L 159 93" fill="#5e544c" stroke="#2b2622" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M 152 96 Q 150 130 152 178" fill="none" stroke="#3c352f" stroke-width="2" stroke-dasharray="5,4" stroke-linecap="round" />
+              <g id="rig_eye_L_back">
+                <path d="M 123 122 C 117 126, 117 136, 124 140 C 127 135, 127 126, 123 122 Z"
+                      fill="#4e463f" stroke="#2b2622" stroke-width="2.2" />
+              </g>
+              <g id="rig_eye_R_back">
+                <path d="M 181 123 C 187 127, 187 137, 180 141 C 177 136, 177 127, 181 123 Z"
+                      fill="#5e544c" stroke="#2b2622" stroke-width="2.2" />
+              </g>
+              <g id="rig_whiskers_L_back" stroke="#1f1c1a" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M 120 144 Q 100 144 86 150" />
+                <path d="M 121 150 Q 102 156 90 166" />
+              </g>
+              <g id="rig_whiskers_R_back" stroke="#1f1c1a" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M 184 144 Q 204 144 218 150" />
+                <path d="M 183 150 Q 202 156 214 166" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 4. Front-view mouse rig (#mat-truoc / #rig_root_front) for peeing onto mosquito & fleeing -->
+      <g id="mat-truoc" transform="translate(465, 114) scale(0.92)" opacity="0">
+        <g id="rig_root_front" transform="translate(0, 0)">
+          <ellipse id="rig_shadow_front" cx="155" cy="496" rx="72" ry="12" fill="#0d0e0d" opacity="0.44" />
+
+          <!-- Tail -->
+          <g id="rig_tail_front" transform="rotate(0 162 355)">
+            <path d="M 162 355 C 210 375, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                  fill="none" stroke="#3a262a" stroke-width="16" stroke-linecap="round" />
+            <path d="M 162 355 C 210 375, 275 340, 270 280 C 265 230, 230 220, 245 170 C 252 145, 280 130, 295 110"
+                  fill="none" stroke="url(#skinTail)" stroke-width="11" stroke-linecap="round" />
+          </g>
+
+          <!-- Left Leg (thigh -> shin -> foot) -->
+          <g id="rig_leg_L_front">
+            <g id="rig_thigh_L_front" transform="rotate(0 140 348)">
+              <path d="M 140 348 L 116 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+              <path d="M 140 348 L 116 408" fill="none" stroke="#4e463f" stroke-width="13" stroke-linecap="round" />
+              <g id="rig_shin_L_front" transform="rotate(0 116 408)">
+                <path d="M 116 408 L 132 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                <path d="M 116 408 L 132 482" fill="none" stroke="#5e544c" stroke-width="8" stroke-linecap="round" />
+                <g id="rig_foot_L_front" transform="rotate(0 132 482)">
+                  <circle cx="132" cy="482" r="4.5" fill="#9e6d77" stroke="#2b2622" stroke-width="2" />
+                  <path d="M 132 482 L 98 492 M 132 482 L 106 496 M 132 482 L 118 498 M 132 482 L 139 488"
+                        stroke="#9e6d77" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+              <circle cx="116" cy="408" r="6.5" fill="#453d37" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <!-- Right Leg (thigh -> shin -> foot) -->
+          <g id="rig_leg_R_front">
+            <g id="rig_thigh_R_front" transform="rotate(0 170 348)">
+              <path d="M 170 348 L 194 408" fill="none" stroke="#2b2622" stroke-width="18" stroke-linecap="round" />
+              <path d="M 170 348 L 194 408" fill="none" stroke="#5e544c" stroke-width="13" stroke-linecap="round" />
+              <g id="rig_shin_R_front" transform="rotate(0 194 408)">
+                <path d="M 194 408 L 178 482" fill="none" stroke="#2b2622" stroke-width="12" stroke-linecap="round" />
+                <path d="M 194 408 L 178 482" fill="none" stroke="#685e55" stroke-width="8" stroke-linecap="round" />
+                <g id="rig_foot_R_front" transform="rotate(0 178 482)">
+                  <circle cx="178" cy="482" r="4.5" fill="#b5838d" stroke="#2b2622" stroke-width="2" />
+                  <path d="M 178 482 L 212 492 M 178 482 L 204 496 M 178 482 L 192 498 M 178 482 L 171 488"
+                        stroke="#b5838d" stroke-width="4" stroke-linecap="round" />
+                </g>
+              </g>
+              <circle cx="194" cy="408" r="6.5" fill="#4e463f" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <!-- Torso & Arms -->
+          <g id="rig_torso_front" transform="rotate(0 155 355)">
+            <path d="M 134 170
+                     C 120 190, 122 225, 132 255
+                     C 138 275, 136 295, 132 320
+                     C 128 340, 135 360, 155 362
+                     C 175 360, 182 340, 178 320
+                     C 174 295, 172 275, 178 255
+                     C 188 225, 190 190, 176 170 Z"
+                  fill="url(#furBody)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M 140 195
+                     C 134 220, 138 250, 143 275
+                     C 146 295, 143 320, 146 342
+                     C 150 350, 160 350, 164 342
+                     C 167 320, 164 295, 167 275
+                     C 172 250, 176 220, 170 195 Z"
+                  fill="url(#bellyGrad)" />
+
+            <!-- Left Arm -->
+            <g id="rig_arm_L_front">
+              <g id="rig_upper_arm_L_front" transform="rotate(0 131 192)">
+                <path d="M 131 192 L 99 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                <path d="M 131 192 L 99 232" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" />
+                <g id="rig_forearm_L_front" transform="rotate(0 99 232)">
+                  <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 99 232 L 111 276 L 105 286" fill="none" stroke="#524942" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <g id="rig_hand_L_front" transform="rotate(0 105 286)">
+                    <path d="M 105 286 L 96 299 M 105 286 L 102 304 M 105 286 L 110 303 M 105 286 L 115 296"
+                          stroke="#9e6d77" stroke-width="2.8" stroke-linecap="round" />
+                  </g>
+                </g>
+                <circle cx="99" cy="232" r="4" fill="#453d37" stroke="#2b2622" stroke-width="2" />
+              </g>
+              <circle cx="131" cy="192" r="6.5" fill="#524942" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+
+            <!-- Right Arm -->
+            <g id="rig_arm_R_front">
+              <g id="rig_upper_arm_R_front" transform="rotate(0 179 192)">
+                <path d="M 179 192 L 211 232" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" />
+                <path d="M 179 192 L 211 232" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" />
+                <g id="rig_forearm_R_front" transform="rotate(0 211 232)">
+                  <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#2b2622" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 211 232 L 199 276 L 205 286" fill="none" stroke="#5e544c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                  <g id="rig_hand_R_front" transform="rotate(0 205 286)">
+                    <path d="M 205 286 L 196 299 M 205 286 L 202 304 M 205 286 L 210 303 M 205 286 L 215 296"
+                          stroke="#b5838d" stroke-width="2.8" stroke-linecap="round" />
+                  </g>
+                </g>
+                <circle cx="211" cy="232" r="4" fill="#4e463f" stroke="#2b2622" stroke-width="2" />
+              </g>
+              <circle cx="179" cy="192" r="6.5" fill="#5e544c" stroke="#2b2622" stroke-width="2.5" />
+            </g>
+
+            <!-- Front Head -->
+            <g id="rig_head_front" transform="translate(0, 8) rotate(0 155 170)">
+              <g id="rig_ear_L_front" transform="rotate(0 122 112)">
+                <path d="M 122 108 C 92 85, 82 115, 98 135 L 103 130 L 106 138 C 114 142, 122 138, 126 130 Z"
+                      fill="#9e6d77" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g id="rig_ear_R_front" transform="rotate(0 182 112)">
+                <path d="M 182 108 C 212 85, 224 112, 210 132 L 204 128 L 202 136 C 194 142, 184 138, 178 130 Z"
+                      fill="#b5838d" stroke="#2b2622" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <path d="M 122 112
+                       C 125 88, 180 88, 183 112
+                       C 186 125, 192 134, 188 144
+                       C 182 152, 176 154, 175 162
+                       C 172 178, 162 188, 152 188
+                       C 142 188, 132 178, 129 162
+                       C 128 154, 122 152, 116 144
+                       C 112 134, 118 125, 122 112 Z"
+                    fill="url(#furBody)" stroke="#2b2622" stroke-width="3.5" stroke-linejoin="round" />
+              <circle cx="134" cy="130" r="11.5" fill="url(#bloodshotEye)" stroke="#2b2622" stroke-width="2.5" />
+              <g clip-path="url(#clipEyeL)">
+                <circle cx="132" cy="129" r="2.6" fill="#0d0d0d" />
+                <circle cx="131" cy="128" r="0.9" fill="#ffffff" />
+              </g>
+              <circle cx="170" cy="131" r="10.5" fill="url(#bloodshotEye)" stroke="#2b2622" stroke-width="2.5" />
+              <g clip-path="url(#clipEyeR)">
+                <circle cx="173" cy="133" r="2.6" fill="#0d0d0d" />
+              </g>
+              <path d="M 121 118 L 143 123" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 161 121 L 183 115" stroke="#2b2622" stroke-width="2.5" stroke-linecap="round" />
+              <ellipse cx="152" cy="162" rx="6.5" ry="4.5" fill="#c97b84" stroke="#2b2622" stroke-width="2" />
+              <path d="M 141 168 Q 152 162 163 168 Q 160 183 152 183 Q 144 183 141 168 Z" fill="#2b1216" stroke="#2b2622" stroke-width="2" />
+              <g clip-path="url(#clipMouth)">
+                <path d="M 147 166 L 146 176 L 151 175 L 151 165 Z" fill="#e6cc6e" stroke="#2b2622" stroke-width="1.3" />
+                <path d="M 153 165 L 153 177 L 158 175 L 157 166 Z" fill="#d4b44a" stroke="#2b2622" stroke-width="1.3" />
+              </g>
+              <g stroke="#1f1c1a" stroke-width="1.3" fill="none" stroke-linecap="round">
+                <path d="M 141 160 Q 118 152 96 158" />
+                <path d="M 142 168 Q 120 175 102 184" />
+                <path d="M 163 160 Q 186 150 208 155" />
+                <path d="M 162 168 Q 184 176 204 182" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 5. Redirected urine stream from front-view mouse's groin onto mosquito's face -->
+      <g id="urine-to-mosquito-group">
+        <path id="urineMosqOuter" d="M 608 442 Q 830 375 1090 270"
+              fill="none" stroke="url(#urineStreamGrad)" stroke-width="11" stroke-linecap="round" opacity="0" />
+        <path id="urineMosqCore" d="M 608 442 Q 830 375 1090 270"
+              fill="none" stroke="#fef9c3" stroke-width="4" stroke-linecap="round" opacity="0" />
+        <g id="urine-mosq-droplets"></g>
+      </g>
+
+      <!-- 6. Reused mosquito rig (#sewer-mosquito-front-2 / #mosq2-root) -->
+      <g id="sewer-mosquito-front-2" transform="translate(1520, 154) scale(0.84)" opacity="0">
+        <ellipse cx="180" cy="486" rx="82" ry="13" fill="#000000" opacity="0.34" />
+        <g id="mosq2-root" transform="translate(0, 0)">
+          <g id="mosq2-wing-L">
+            <path d="M 146 184 C 82 152, 54 205, 96 278 C 118 315, 145 255, 149 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+            <path d="M 145 190 Q 98 195 88 255 M 145 196 Q 108 228 106 276" stroke="#2c272f" stroke-width="1.2" fill="none" opacity="0.7" />
+          </g>
+          <g id="mosq2-wing-R">
+            <path d="M 214 184 C 278 152, 306 205, 264 278 C 242 315, 215 255, 211 204 Z" fill="url(#mosq2-wingGrad)" stroke="#1b181d" stroke-width="2" stroke-linejoin="round" />
+            <path d="M 215 190 Q 262 195 272 255 M 215 196 Q 252 228 254 276" stroke="#2c272f" stroke-width="1.2" fill="none" opacity="0.7" />
+          </g>
+          <g id="mosq2-legs" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="mosq2-leg-L">
+              <path d="M 165 384 L 143 434 L 139 482 L 114 486 M 136 483 L 124 490" stroke="#110f12" stroke-width="5.2" />
+              <path d="M 165 384 L 143 434 L 139 482 L 114 486" stroke="#453c47" stroke-width="2.2" />
+              <ellipse cx="165" cy="386" rx="6" ry="8.5" transform="rotate(20 165 386)" fill="#242026" stroke="#110f12" stroke-width="2" />
+            </g>
+            <g id="mosq2-leg-R">
+              <path d="M 195 384 L 217 434 L 221 482 L 246 486 M 224 483 L 236 490" stroke="#110f12" stroke-width="5.2" />
+              <path d="M 195 384 L 217 434 L 221 482 L 246 486" stroke="#453c47" stroke-width="2.2" />
+              <ellipse cx="195" cy="386" rx="6" ry="8.5" transform="rotate(-20 195 386)" fill="#242026" stroke="#110f12" stroke-width="2" />
+            </g>
+          </g>
+          <g id="mosq2-abdomen">
+            <path d="M 154 210 C 144 265, 148 355, 180 406 C 212 355, 216 265, 206 210 Z" fill="url(#mosq2-abdomenGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+            <g id="mosq2-abdomen-ribs">
+              <path d="M 150 242 Q 180 256 210 242" stroke="#1a1317" stroke-width="2.2" fill="none" />
+              <path d="M 148 274 Q 180 290 212 274" stroke="#c9b8ba" stroke-width="1.6" fill="none" opacity="0.55" />
+              <path d="M 150 306 Q 180 322 210 306" stroke="#1a1317" stroke-width="2.2" fill="none" />
+              <path d="M 154 338 Q 180 352 206 338" stroke="#c9b8ba" stroke-width="1.6" fill="none" opacity="0.55" />
+              <path d="M 161 368 Q 180 380 199 368" stroke="#1a1317" stroke-width="2.2" fill="none" />
+              <ellipse cx="180" cy="298" rx="13" ry="50" fill="#120c0e" opacity="0.3" />
+            </g>
+          </g>
+          <path d="M 140 190 C 140 156, 220 156, 220 190 C 220 212, 198 220, 180 220 C 162 220, 140 212, 140 190 Z" fill="url(#mosq2-thoraxGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+          <g id="mosq2-arms" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g id="mosq2-arm-mid-L">
+              <path d="M 148 212 L 114 262 L 157 298" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 148 212 L 114 262 L 157 298" stroke="#453c47" stroke-width="2" />
+              <circle cx="148" cy="212" r="4.5" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+            </g>
+            <g id="mosq2-arm-mid-R">
+              <path d="M 212 212 L 246 262 L 203 298" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 212 212 L 246 262 L 203 298" stroke="#453c47" stroke-width="2" />
+              <circle cx="212" cy="212" r="4.5" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+            </g>
+            <g id="mosq2-arm-up-L">
+              <path d="M 145 185 L 98 176 L 76 214" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 145 185 L 98 176 L 76 214" stroke="#453c47" stroke-width="2" />
+              <circle cx="145" cy="185" r="4.8" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+            </g>
+            <g id="mosq2-arm-up-R">
+              <path d="M 215 185 L 262 172 L 284 210" stroke="#110f12" stroke-width="4.8" />
+              <path d="M 215 185 L 262 172 L 284 210" stroke="#453c47" stroke-width="2" />
+              <circle cx="215" cy="185" r="4.8" fill="#242026" stroke="#110f12" stroke-width="1.8" />
+            </g>
+          </g>
+          <g id="mosq2-head">
+            <g id="mosq2-antenna-L">
+              <path d="M 164 104 C 140 66, 98 56, 68 72 C 52 80, 44 66, 34 68" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <circle cx="164" cy="104" r="3" fill="#242026" />
+            </g>
+            <g id="mosq2-antenna-R">
+              <path d="M 196 104 C 222 54, 262 38, 292 58 C 308 66, 316 52, 326 60" stroke="#110f12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <circle cx="196" cy="104" r="3" fill="#242026" />
+            </g>
+            <path d="M 146 115 C 146 92, 214 92, 214 115 C 216 134, 204 144, 198 160 C 190 174, 170 174, 162 160 C 156 144, 144 134, 146 115 Z" fill="url(#mosq2-headGrad)" stroke="#110f12" stroke-width="3" stroke-linejoin="round" />
+            <g id="mosq2-brow-L">
+              <path d="M 145 106 Q 159 112 172 103" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" />
+            </g>
+            <g id="mosq2-brow-R">
+              <path d="M 188 105 Q 201 113 215 107" stroke="#0d0b0e" stroke-width="3" fill="none" stroke-linecap="round" />
+            </g>
+            <g id="mosq2-eye-L">
+              <ellipse cx="158" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+              <g clip-path="url(#clip-mosq2-eye-L)">
+                <circle cx="158" cy="120" r="13.5" fill="#fff9e6" />
+                <g id="mosq2-pupil-L">
+                  <circle cx="159" cy="120" r="6.2" fill="#0d0401" />
+                  <circle cx="157" cy="118" r="1.5" fill="#ffffff" />
+                </g>
+                <g id="mosq2-eyelid-up-L">
+                  <rect x="142" y="104" width="32" height="16" fill="#29232b" />
+                </g>
+              </g>
+              <circle cx="158" cy="120" r="13.5" fill="none" stroke="#110f12" stroke-width="2" />
+            </g>
+            <g id="mosq2-eye-R">
+              <ellipse cx="202" cy="124" rx="17" ry="15" fill="url(#mosq2-eyeBag)" />
+              <g clip-path="url(#clip-mosq2-eye-R)">
+                <circle cx="202" cy="121" r="12" fill="#fff9e6" />
+                <g id="mosq2-pupil-R">
+                  <circle cx="200" cy="122" r="2.3" fill="#0d0401" />
+                </g>
+                <g id="mosq2-eyelid-up-R">
+                  <path d="M 190 119 Q 202 123 214 117 L 212 108 L 192 108 Z" fill="#29232b" stroke="#110f12" stroke-width="1.5" />
+                </g>
+              </g>
+              <circle cx="202" cy="121" r="12" fill="none" stroke="#110f12" stroke-width="2" />
+            </g>
+            <g id="mosq2-mouth">
+              <g clip-path="url(#clip-mosq2-mouth)">
+                <rect x="165" y="142" width="30" height="22" fill="#2b0707" />
+              </g>
+              <g id="mosq2-proboscis">
+                <path d="M 178 150 L 182 150 L 181 186 L 180 192 L 179 186 Z" fill="#2b252e" stroke="#110f12" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <path d="M 167 148 C 172 143, 188 143, 193 148 C 195 155, 189 162, 180 162 C 171 162, 165 155, 167 148 Z" fill="none" stroke="#110f12" stroke-width="2" />
+            </g>
+            <!-- Wet streaks on mosquito face -->
+            <g id="mosq2-wet-streaks" opacity="0" fill="#fef08a">
+              <path d="M 168 126 C 166 144, 169 160, 167 176 C 166 181, 171 181, 171 175 C 173 159, 170 143, 172 126 Z" opacity="0.72" />
+              <path d="M 182 120 C 180 140, 183 162, 181 182 C 180 188, 185 188, 185 181 C 187 161, 184 139, 186 120 Z" opacity="0.82" />
+              <path d="M 195 128 C 193 146, 196 164, 194 178 C 193 183, 198 183, 198 177 C 200 163, 197 145, 199 128 Z" opacity="0.68" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 7. Flowing murky sewer water (y=668 to 900) -->
+      <g id="sewer-flowing-water">
+        <rect x="0" y="668" width="1600" height="232" fill="url(#drainWaterGrad)" />
+        <line x1="0" y1="668" x2="1600" y2="668" stroke="#857b39" stroke-width="4" opacity="0.9" />
+        <ellipse cx="820" cy="760" rx="880" ry="96" fill="url(#waterLightPoolGrad)" />
+        <g id="water-flow-bands"></g>
+        <g id="water-flow-ripples" fill="none"></g>
+      </g>
+
+      <!-- 8. Fixed vertical light shaft with floating dust motes -->
+      <g id="stationary-light-shaft" pointer-events="none">
+        <polygon id="shaftBeamOuter" points="620,0 980,0 1120,900 540,900" fill="url(#lightShaftGrad)" opacity="0.88" />
+        <g id="light-shaft-motes"></g>
+      </g>
+
+      <!-- Smooth fade to black at 16.5s -->
+      <rect id="blackoutRect" x="0" y="0" width="1600" height="900" fill="#000000" opacity="0" pointer-events="none" />
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const DURATION = 16.5;
+
+      const DIALOGUE_SCRIPT = [
+        {
+          id: 'line-mosq-1',
+          speaker: 'Muỗi',
+          start: 3.6,
+          end: 7.0,
+          text: 'ê chuột nhắt, mày có thấy thằng lồn ruồi vừa chạy ngang đây không'
+        },
+        {
+          id: 'line-mosq-2',
+          speaker: 'Muỗi',
+          start: 12.2,
+          end: 15.6,
+          text: 'đụ má, 2 thằng súc vật'
+        }
+      ];
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const key in attrs) {
+          if (Object.prototype.hasOwnProperty.call(attrs, key)) {
+            el.setAttribute(key, String(attrs[key]));
+          }
+        }
+        return el;
+      }
+
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function smoothstep(e0, e1, x) {
+        const t = clamp01((x - e0) / (e1 - e0));
+        return t * t * (3 - 2 * t);
+      }
+      function wrapRange(val, min, max) {
+        const span = max - min;
+        return ((((val - min) % span) + span) % span) + min;
+      }
+
+      const sceneSvg = byId('sceneSvg');
+      const blackoutRect = byId('blackoutRect');
+      const shaftBeamOuter = byId('shaftBeamOuter');
+
+      // Back-view mouse rig refs
+      const matSau = byId('mat-sau');
+      const rigRootBack = byId('rig_root_back');
+      const rigTorsoBack = byId('rig_torso_back');
+      const rigHeadBack = byId('rig_head_back');
+      const rigTailBack = byId('rig_tail_back');
+
+      // Front-view mouse rig refs (with explicit multi-joint stride nodes)
+      const matTruoc = byId('mat-truoc');
+      const rigRootFront = byId('rig_root_front');
+      const rigShadowFront = byId('rig_shadow_front');
+      const rigTorsoFront = byId('rig_torso_front');
+      const rigHeadFront = byId('rig_head_front');
+      const rigTailFront = byId('rig_tail_front');
+      const rigThighLFront = byId('rig_thigh_L_front');
+      const rigShinLFront = byId('rig_shin_L_front');
+      const rigFootLFront = byId('rig_foot_L_front');
+      const rigThighRFront = byId('rig_thigh_R_front');
+      const rigShinRFront = byId('rig_shin_R_front');
+      const rigFootRFront = byId('rig_foot_R_front');
+      const rigUpperArmLFront = byId('rig_upper_arm_L_front');
+      const rigForearmLFront = byId('rig_forearm_L_front');
+      const rigUpperArmRFront = byId('rig_upper_arm_R_front');
+      const rigForearmRFront = byId('rig_forearm_R_front');
+
+      // Urine stream refs
+      const urineArcOuter = byId('urineArcOuter');
+      const urineArcCore = byId('urineArcCore');
+      const urineWallDroplets = byId('urine-wall-droplets');
+
+      const urineMosqOuter = byId('urineMosqOuter');
+      const urineMosqCore = byId('urineMosqCore');
+      const urineMosqDroplets = byId('urine-mosq-droplets');
+
+      // Wall stain refs
+      const wallWetOuter = byId('wallWetOuter');
+      const wallWetCore = byId('wallWetCore');
+      const wallDripLeft = byId('wallDripLeft');
+      const wallDripMid = byId('wallDripMid');
+      const wallDripRight = byId('wallDripRight');
+      const ledgePuddle = byId('ledgePuddle');
+
+      // Mosquito refs
+      const mosqGroup = byId('sewer-mosquito-front-2');
+      const mosqRoot = byId('mosq2-root');
+      const mosqWingL = byId('mosq2-wing-L');
+      const mosqWingR = byId('mosq2-wing-R');
+      const mosqHead = byId('mosq2-head');
+      const mosqProboscis = byId('mosq2-proboscis');
+      const mosqWetStreaks = byId('mosq2-wet-streaks');
+      const mosqBrowL = byId('mosq2-brow-L');
+      const mosqBrowR = byId('mosq2-brow-R');
+      const mosqPupilL = byId('mosq2-pupil-L');
+      const mosqPupilR = byId('mosq2-pupil-R');
+
+      const waterFlowBandsGroup = byId('water-flow-bands');
+      const waterFlowRipplesGroup = byId('water-flow-ripples');
+      const lightShaftMotesGroup = byId('light-shaft-motes');
+
+      const flowBands = [];
+      if (waterFlowBandsGroup) {
+        for (let i = 0; i < 11; i++) {
+          const baseY = 682 + i * 18;
+          const width = 160 + (i % 4) * 52;
+          const speedX = 76 + (i % 5) * 18;
+          const phase = (i * 0.37) % 1;
+          const el = createSvgEl('rect', {
+            x: -200, y: baseY, width: width, height: i % 2 === 0 ? 4.2 : 6, rx: 3,
+            fill: i % 3 === 0 ? '#a89c4f' : i % 3 === 1 ? '#7d7335' : '#2a2912', opacity: 0.35
+          });
+          waterFlowBandsGroup.appendChild(el);
+          flowBands.push({ el, baseY, speedX, phase });
+        }
+      }
+
+      const flowRipples = [];
+      if (waterFlowRipplesGroup) {
+        for (let i = 0; i < 8; i++) {
+          const baseCx = -140 + i * 235;
+          const baseCy = 702 + (i % 4) * 42;
+          const period = 2.4 + (i % 3) * 0.35;
+          const phase = i * 0.24;
+          const el = createSvgEl('ellipse', {
+            cx: baseCx, cy: baseCy, rx: 68, ry: 10, stroke: '#9d9048', 'stroke-width': 2.2, opacity: 0.44
+          });
+          waterFlowRipplesGroup.appendChild(el);
+          flowRipples.push({ el, baseCx, baseCy, period, phase });
+        }
+      }
+
+      const shaftMotes = [];
+      if (lightShaftMotesGroup) {
+        for (let i = 0; i < 24; i++) {
+          const baseX = 640 + ((i * 71) % 320);
+          const baseY = (i * 61) % 860;
+          const fallSpeed = 38 + (i % 4) * 14;
+          const swayAmp = 4 + (i % 3) * 3;
+          const swayFreq = 1.4 + (i % 4) * 0.4;
+          const phase = i * 0.65;
+          const el = createSvgEl('circle', {
+            cx: baseX, cy: baseY, r: 1.8 + (i % 3) * 0.9,
+            fill: i % 5 === 0 ? '#ffffff' : '#fff4bd', opacity: 0.68
+          });
+          lightShaftMotesGroup.appendChild(el);
+          shaftMotes.push({ el, baseX, baseY, fallSpeed, swayAmp, swayFreq, phase });
+        }
+      }
+
+      const wallDroplets = [];
+      if (urineWallDroplets) {
+        for (let i = 0; i < 10; i++) {
+          const el = createSvgEl('circle', { cx: 765, cy: 422, r: 2.2 + (i % 3) * 0.8, fill: '#fef08a', opacity: 0 });
+          urineWallDroplets.appendChild(el);
+          wallDroplets.push({ el, phase: i * 0.1, angle: -Math.PI + (i / 9) * Math.PI, speed: 24 + (i % 3) * 9 });
+        }
+      }
+
+      const mosqDroplets = [];
+      if (urineMosqDroplets) {
+        for (let i = 0; i < 14; i++) {
+          const el = createSvgEl('circle', { cx: 1120, cy: 325, r: 2.4 + (i % 3) * 0.9, fill: '#fef08a', opacity: 0 });
+          urineMosqDroplets.appendChild(el);
+          mosqDroplets.push({ el, phase: i * 0.071, angle: (i / 13) * Math.PI * 2, speed: 28 + (i % 4) * 12 });
+        }
+      }
+
+      // Compute exact SVG viewBox coordinates of the front-view mouse's groin/crotch
+      function getFrontMouseGroinWorld(offsetX, offsetY, leanDeg, bobY) {
+        const baseX = 465;
+        const baseY = 114;
+        const scale = 0.92;
+        const pivotX = 155;
+        const pivotY = 355;
+        const dx = 155 - pivotX;
+        const dy = 358 - pivotY;
+        const rad = (leanDeg * Math.PI) / 180;
+        const rotX = pivotX + dx * Math.cos(rad) - dy * Math.sin(rad);
+        const rotY = pivotY + dx * Math.sin(rad) + dy * Math.cos(rad);
+        return {
+          x: baseX + offsetX + rotX * scale,
+          y: baseY + offsetY + (rotY + bobY) * scale
+        };
+      }
+
+      function applyTimeline(t) {
+        try {
+          const currentT = Math.max(0, Math.min(DURATION, Number(t) || 0));
+
+          // 1. Flowing sewer water
+          for (let i = 0; i < flowBands.length; i++) {
+            const b = flowBands[i];
+            const x = wrapRange(-280 + currentT * b.speedX + b.phase * 560, -360, 1920);
+            b.el.setAttribute('x', x.toFixed(1));
+          }
+          for (let i = 0; i < flowRipples.length; i++) {
+            const rp = flowRipples[i];
+            const p = (currentT / rp.period + rp.phase) % 1;
+            rp.el.setAttribute('cx', (rp.baseCx + p * 42).toFixed(1));
+            rp.el.setAttribute('rx', (34 + p * 72).toFixed(1));
+            rp.el.setAttribute('opacity', ((1 - p) * 0.54).toFixed(3));
+          }
+
+          // 2. Drifting light motes
+          for (let i = 0; i < shaftMotes.length; i++) {
+            const m = shaftMotes[i];
+            const y = wrapRange(m.baseY + currentT * m.fallSpeed, -40, 880);
+            const x = m.baseX + Math.sin(currentT * m.swayFreq + m.phase) * m.swayAmp;
+            m.el.setAttribute('cx', x.toFixed(1));
+            m.el.setAttribute('cy', y.toFixed(1));
+          }
+          if (shaftBeamOuter) {
+            shaftBeamOuter.setAttribute('opacity', (0.84 + 0.08 * Math.sin(currentT * 2.0)).toFixed(3));
+          }
+
+          // 3. Timeline phases:
+          // 0.0 - 3.6s: back-view mouse pees diagonally onto wall (occluded behind #mat-sau)
+          // 3.6 - 7.0s: mosquito flies in & asks question (lip-sync only, no subtitles)
+          // 7.1 - 9.9s: swap to front-view mouse (#mat-truoc) facing mosquito, pees from groin onto face
+          // 9.9 - 11.6s: front-view mouse flees off-screen with explicit multi-joint stride animation
+          // 11.3 - 15.8s: smooth close-up zoom onto mosquito raging ("đụ má, 2 thằng súc vật")
+          const wallPeeActive = 1 - smoothstep(3.3, 3.9, currentT);
+          const mosqEnterP = smoothstep(3.5, 5.2, currentT);
+          const mosqAskSpeaking = currentT >= 3.8 && currentT <= 7.0;
+
+          const swapToFrontP = smoothstep(7.0, 7.45, currentT);
+          const mosqPeeActive = smoothstep(7.4, 7.9, currentT) * (1 - smoothstep(9.6, 10.05, currentT));
+
+          const fleeP = smoothstep(9.9, 11.55, currentT);
+          const fleeEnv = smoothstep(9.85, 10.15, currentT) * (1 - smoothstep(11.35, 11.6, currentT));
+          const fleeOffsetX = -fleeP * 980;
+
+          // Multi-joint running stride cycle (phase in radians)
+          const stridePhase = currentT * 24.0;
+          const sinA = Math.sin(stridePhase);
+          const cosA = Math.cos(stridePhase);
+          const sinB = Math.sin(stridePhase + Math.PI);
+          const cosB = Math.cos(stridePhase + Math.PI);
+
+          const bodyBobY = fleeEnv * (-Math.abs(sinA) * 16 - 4);
+          const runLean = fleeEnv * -12;
+          const mouseTremor = (wallPeeActive * 0.9 + mosqPeeActive * 1.4) * Math.sin(currentT * 26.0);
+          const breath = Math.sin(currentT * 3.4);
+
+          // Back-view mouse transform
+          if (matSau) {
+            matSau.setAttribute('opacity', (1 - swapToFrontP).toFixed(3));
+            matSau.setAttribute('transform', 'translate(465, 114) scale(0.92)');
+          }
+          if (rigRootBack) {
+            rigRootBack.setAttribute('transform', 'translate(' + mouseTremor.toFixed(2) + ', ' + (breath * 2.2).toFixed(2) + ')');
+          }
+          if (rigTorsoBack) {
+            rigTorsoBack.setAttribute('transform', 'rotate(' + (-3.5 * wallPeeActive).toFixed(2) + ' 155 355)');
+          }
+          if (rigHeadBack) {
+            rigHeadBack.setAttribute('transform', 'translate(0, 8) rotate(' + (Math.sin(currentT * 2.5) * 2.5).toFixed(2) + ' 155 170)');
+          }
+          if (rigTailBack) {
+            rigTailBack.setAttribute('transform', 'rotate(' + (Math.sin(currentT * 4.5) * 8).toFixed(2) + ' 155 348)');
+          }
+
+          // Front-view mouse transform & explicit leg/shin/foot/arm stride
+          if (matTruoc) {
+            matTruoc.setAttribute('opacity', (swapToFrontP * (1 - smoothstep(11.1, 11.6, currentT))).toFixed(3));
+            matTruoc.setAttribute(
+              'transform',
+              'translate(' + (465 + fleeOffsetX).toFixed(1) + ', ' + (114 + bodyBobY).toFixed(1) + ') scale(0.92)'
+            );
+          }
+          if (rigRootFront) {
+            rigRootFront.setAttribute('transform', 'translate(' + (mouseTremor * mosqPeeActive).toFixed(2) + ', 0)');
+          }
+          if (rigShadowFront) {
+            const shadowScaleX = 1 - fleeEnv * 0.24;
+            rigShadowFront.setAttribute('transform', 'translate(' + (155 * (1 - shadowScaleX)).toFixed(1) + ', 0) scale(' + shadowScaleX.toFixed(2) + ', 1)');
+          }
+          if (rigTorsoFront) {
+            rigTorsoFront.setAttribute('transform', 'rotate(' + (runLean + mosqPeeActive * 4).toFixed(2) + ' 155 355)');
+          }
+          if (rigHeadFront) {
+            rigHeadFront.setAttribute('transform', 'translate(0, 8) rotate(' + (fleeEnv * 8 + Math.sin(currentT * 4) * 3).toFixed(2) + ' 155 170)');
+          }
+          if (rigTailFront) {
+            rigTailFront.setAttribute('transform', 'rotate(' + (fleeEnv * 22 * sinA).toFixed(2) + ' 162 355)');
+          }
+
+          // Left leg stride
+          if (rigThighLFront) rigThighLFront.setAttribute('transform', 'rotate(' + (fleeEnv * 36 * sinA).toFixed(1) + ' 140 348)');
+          if (rigShinLFront) rigShinLFront.setAttribute('transform', 'rotate(' + (fleeEnv * Math.max(0, -cosA) * 48).toFixed(1) + ' 116 408)');
+          if (rigFootLFront) rigFootLFront.setAttribute('transform', 'rotate(' + (fleeEnv * -22 * sinA).toFixed(1) + ' 132 482)');
+
+          // Right leg stride (opposite phase)
+          if (rigThighRFront) rigThighRFront.setAttribute('transform', 'rotate(' + (fleeEnv * 36 * sinB).toFixed(1) + ' 170 348)');
+          if (rigShinRFront) rigShinRFront.setAttribute('transform', 'rotate(' + (fleeEnv * Math.max(0, -cosB) * 48).toFixed(1) + ' 194 408)');
+          if (rigFootRFront) rigFootRFront.setAttribute('transform', 'rotate(' + (fleeEnv * -22 * sinB).toFixed(1) + ' 178 482)');
+
+          // Arm counter-swing
+          if (rigUpperArmLFront) rigUpperArmLFront.setAttribute('transform', 'rotate(' + (fleeEnv * 34 * sinB).toFixed(1) + ' 131 192)');
+          if (rigForearmLFront) rigForearmLFront.setAttribute('transform', 'rotate(' + (fleeEnv * -26).toFixed(1) + ' 99 232)');
+          if (rigUpperArmRFront) rigUpperArmRFront.setAttribute('transform', 'rotate(' + (fleeEnv * 34 * sinA).toFixed(1) + ' 179 192)');
+          if (rigForearmRFront) rigForearmRFront.setAttribute('transform', 'rotate(' + (fleeEnv * 26).toFixed(1) + ' 211 232)');
+
+          // 4. Initial wall urine stream (occluded behind #mat-sau)
+          const wave = Math.sin(currentT * 20.0) * 3.0;
+          const wallStartX = 608 + mouseTremor * 0.92;
+          const wallStartY = 442 + breath * 2.2;
+          const wallD = 'M ' + wallStartX.toFixed(1) + ' ' + wallStartY.toFixed(1) +
+                        ' Q ' + ((wallStartX + 765) * 0.5).toFixed(1) + ' ' + (wallStartY - 24 + wave * 0.3).toFixed(1) +
+                        ' 765 422';
+          if (urineArcOuter) {
+            urineArcOuter.setAttribute('d', wallD);
+            urineArcOuter.setAttribute('opacity', (wallPeeActive * 0.82).toFixed(3));
+          }
+          if (urineArcCore) {
+            urineArcCore.setAttribute('d', wallD);
+            urineArcCore.setAttribute('opacity', (wallPeeActive * 0.94).toFixed(3));
+          }
+
+          // Wall wet stain & drips
+          const stainP = smoothstep(0.4, 4.2, currentT);
+          if (wallWetOuter) {
+            wallWetOuter.setAttribute('rx', (18 + stainP * 34).toFixed(1));
+            wallWetOuter.setAttribute('ry', (22 + stainP * 40).toFixed(1));
+            wallWetOuter.setAttribute('opacity', (stainP * 0.52).toFixed(3));
+          }
+          if (wallWetCore) {
+            wallWetCore.setAttribute('rx', (11 + stainP * 20).toFixed(1));
+            wallWetCore.setAttribute('ry', (15 + stainP * 26).toFixed(1));
+            wallWetCore.setAttribute('opacity', (stainP * 0.7).toFixed(3));
+          }
+          const dripP = smoothstep(0.8, 4.5, currentT);
+          if (wallDripLeft) {
+            wallDripLeft.setAttribute('d', 'M 755 430 L 755 ' + (430 + dripP * 114).toFixed(1));
+            wallDripLeft.setAttribute('opacity', (dripP * 0.7).toFixed(3));
+          }
+          if (wallDripMid) {
+            wallDripMid.setAttribute('d', 'M 765 424 L 765 ' + (424 + dripP * 122).toFixed(1));
+            wallDripMid.setAttribute('opacity', (dripP * 0.84).toFixed(3));
+          }
+          if (wallDripRight) {
+            wallDripRight.setAttribute('d', 'M 775 432 L 775 ' + (432 + dripP * 112).toFixed(1));
+            wallDripRight.setAttribute('opacity', (dripP * 0.66).toFixed(3));
+          }
+          const puddleP = smoothstep(1.8, 5.5, currentT);
+          if (ledgePuddle) {
+            ledgePuddle.setAttribute('rx', (14 + puddleP * 42).toFixed(1));
+            ledgePuddle.setAttribute('opacity', (puddleP * 0.72).toFixed(3));
+          }
+          for (let i = 0; i < wallDroplets.length; i++) {
+            const dr = wallDroplets[i];
+            const p = (currentT * 2.2 + dr.phase) % 1;
+            dr.el.setAttribute('cx', (765 + Math.cos(dr.angle) * dr.speed * p).toFixed(1));
+            dr.el.setAttribute('cy', (422 + Math.sin(dr.angle) * dr.speed * p * 0.6 + p * p * 14).toFixed(1));
+            dr.el.setAttribute('opacity', ((1 - p) * wallPeeActive * 0.85).toFixed(3));
+          }
+
+          // 5. Mosquito motion, lip-sync, recoil, and rage
+          const zoomP = smoothstep(11.3, 12.7, currentT);
+          const mosqRageSpeaking = currentT >= 12.2 && currentT <= 15.6;
+
+          const mosqX = 1520 + (940 - 1520) * mosqEnterP;
+          const mosqHoverY = 154 + Math.sin(currentT * 6.5) * 10;
+          const mosqRecoilX = mosqPeeActive * (18 + Math.sin(currentT * 38.0) * 9);
+          const mosqRecoilTilt = mosqPeeActive * (14 + Math.cos(currentT * 28.0) * 5);
+
+          if (mosqGroup) {
+            mosqGroup.setAttribute('opacity', smoothstep(3.5, 4.0, currentT).toFixed(3));
+            mosqGroup.setAttribute(
+              'transform',
+              'translate(' + (mosqX + mosqRecoilX).toFixed(1) + ', ' + mosqHoverY.toFixed(1) + ') rotate(' + mosqRecoilTilt.toFixed(1) + ', 180, 220) scale(0.84)'
+            );
+          }
+
+          const wingAngle = Math.sin(currentT * 28.0) * 9;
+          if (mosqWingL) mosqWingL.setAttribute('transform', 'translate(146, 184) rotate(' + wingAngle.toFixed(1) + ') translate(-146, -184)');
+          if (mosqWingR) mosqWingR.setAttribute('transform', 'translate(214, 184) rotate(' + (-wingAngle).toFixed(1) + ') translate(-214, -184)');
+
+          const lipSyncAsk = mosqAskSpeaking ? (0.5 + 0.5 * Math.sin(currentT * 24.0)) : 0;
+          const lipSyncRage = mosqRageSpeaking ? (0.5 + 0.5 * Math.sin(currentT * 36.0)) : 0;
+          const lipSync = Math.max(lipSyncAsk, lipSyncRage);
+
+          if (mosqProboscis) {
+            mosqProboscis.setAttribute('transform', 'translate(0, ' + (lipSync * 6.5).toFixed(2) + ')');
+          }
+          if (mosqHead) {
+            const headRageTilt = mosqRageSpeaking ? Math.sin(currentT * 22.0) * 6.5 : 0;
+            mosqHead.setAttribute('transform', 'rotate(' + (mosqPeeActive * -12 + headRageTilt).toFixed(1) + ' 180 140)');
+          }
+          if (mosqBrowL) {
+            mosqBrowL.setAttribute('transform', 'translate(0, ' + (zoomP * 4.5).toFixed(1) + ') rotate(' + (zoomP * 14).toFixed(1) + ' 158 106)');
+          }
+          if (mosqBrowR) {
+            mosqBrowR.setAttribute('transform', 'translate(0, ' + (zoomP * 4.5).toFixed(1) + ') rotate(' + (-zoomP * 14).toFixed(1) + ' 202 106)');
+          }
+          const eyeQuiver = mosqRageSpeaking ? Math.sin(currentT * 52.0) * 2.8 : 0;
+          if (mosqPupilL) mosqPupilL.setAttribute('transform', 'translate(' + eyeQuiver.toFixed(1) + ', ' + (-eyeQuiver * 0.6).toFixed(1) + ')');
+          if (mosqPupilR) mosqPupilR.setAttribute('transform', 'translate(' + (-eyeQuiver).toFixed(1) + ', ' + (eyeQuiver * 0.6).toFixed(1) + ')');
+
+          if (mosqWetStreaks) {
+            mosqWetStreaks.setAttribute('opacity', smoothstep(7.8, 9.4, currentT).toFixed(3));
+          }
+          if (mosqRoot) {
+            const rageShake = mosqRageSpeaking ? Math.sin(currentT * 46.0) * 5.2 : 0;
+            const recoilShake = mosqPeeActive * Math.sin(currentT * 44.0) * 4;
+            mosqRoot.setAttribute('transform', 'translate(' + (rageShake + recoilShake).toFixed(1) + ', 0)');
+          }
+
+          // 6. Front-view mouse groin-anchored urine stream onto mosquito's face
+          const groin = getFrontMouseGroinWorld(fleeOffsetX + mouseTremor * mosqPeeActive * 0.92, bodyBobY, runLean + mosqPeeActive * 4, 0);
+          const faceX = mosqX + mosqRecoilX + 180 * 0.84;
+          const faceY = mosqHoverY + 138 * 0.84;
+          const mosqBeamD = 'M ' + groin.x.toFixed(1) + ' ' + groin.y.toFixed(1) +
+                            ' Q ' + ((groin.x + faceX) * 0.52).toFixed(1) + ' ' + (332 + wave * 0.4).toFixed(1) +
+                            ' ' + faceX.toFixed(1) + ' ' + faceY.toFixed(1);
+          if (urineMosqOuter) {
+            urineMosqOuter.setAttribute('d', mosqBeamD);
+            urineMosqOuter.setAttribute('opacity', (mosqPeeActive * 0.88).toFixed(3));
+          }
+          if (urineMosqCore) {
+            urineMosqCore.setAttribute('d', mosqBeamD);
+            urineMosqCore.setAttribute('opacity', (mosqPeeActive * 0.96).toFixed(3));
+          }
+
+          for (let i = 0; i < mosqDroplets.length; i++) {
+            const dr = mosqDroplets[i];
+            const p = (currentT * 2.6 + dr.phase) % 1;
+            dr.el.setAttribute('cx', (faceX + Math.cos(dr.angle) * dr.speed * p).toFixed(1));
+            dr.el.setAttribute('cy', (faceY + Math.sin(dr.angle) * dr.speed * p + p * p * 22).toFixed(1));
+            dr.el.setAttribute('opacity', ((1 - p) * mosqPeeActive * 0.92).toFixed(3));
+          }
+
+          // 7. Smooth SVG viewBox close-up zoom onto mosquito's raging face
+          if (sceneSvg) {
+            const fullW = 1600;
+            const fullH = 900;
+            const targetW = 480;
+            const targetH = 270;
+            const targetX = faceX - targetW * 0.52;
+            const targetY = faceY - targetH * 0.48;
+
+            const vbX = (targetX) * zoomP;
+            const vbY = (targetY) * zoomP;
+            const vbW = fullW + (targetW - fullW) * zoomP;
+            const vbH = fullH + (targetH - fullH) * zoomP;
+            sceneSvg.setAttribute('viewBox', vbX.toFixed(1) + ' ' + vbY.toFixed(1) + ' ' + vbW.toFixed(1) + ' ' + vbH.toFixed(1));
+          }
+
+          // 8. Fade to black at 16.5s
+          if (blackoutRect) {
+            blackoutRect.setAttribute('opacity', smoothstep(15.4, DURATION, currentT).toFixed(3));
+          }
+        } catch (err) {
+          // Keep animation loop resilient
+        }
+      }
+
+      let elapsed = 0;
+      let lastTime = performance.now();
+
+      function frame(now) {
+        try {
+          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+          if (elapsed < DURATION) {
+            elapsed = Math.min(DURATION, elapsed + dt);
+            applyTimeline(elapsed);
+          }
+        } catch (err) {
+          // Ignore transient frame errors
+        }
+        requestAnimationFrame(frame);
+      }
+
+      window.__ANIMSTUDIO_DURATION__ = DURATION;
+      window.__ANIMSTUDIO_DIALOGUE__ = DIALOGUE_SCRIPT;
+      window.__animstudioRenderAt = function (timestamp) {
+        elapsed = Math.max(0, Math.min(DURATION, Number(timestamp) || 0));
+        lastTime = performance.now();
+        applyTimeline(elapsed);
+      };
+
+      applyTimeline(0);
+      if (!window.__ANIMSTUDIO_CAPTURE__) {
+        requestAnimationFrame(frame);
+      }
+    })();
+  </script>
+</body>
+</html>
