@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoạt cảnh cống - Gián nổi lên (16.5s)</title>
+  <title>Hoạt cảnh cống - Gián trèo lên truy tìm muỗi (33s)</title>
   <style>
     /* Pure black stage, locked 16:9 aspect ratio, zero UI or subtitles */
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -460,7 +460,7 @@
         <g id="light-shaft-motes"></g>
       </g>
 
-      <!-- Smooth fade to black at 23.5s -->
+      <!-- Smooth fade to black at 33s -->
       <rect id="blackoutRect" x="0" y="0" width="1600" height="900" fill="#000000" opacity="0" pointer-events="none" />
     </svg>
   </div>
@@ -470,7 +470,7 @@
       'use strict';
 
       const SVG_NS = 'http://www.w3.org/2000/svg';
-      const DURATION = 23.5;
+      const DURATION = 33;
 
       const DIALOGUE_SCRIPT = [
         {
@@ -479,6 +479,13 @@
           start: 12.2,
           end: 21.2,
           text: 'Đụ má thằng lăng quăng biến hình, tao lên được thì tao rút kim bẻ cánh mày.'
+        },
+        {
+          id: 'line-2',
+          speaker: 'Gián',
+          start: 23.2,
+          end: 27.0,
+          text: 'Đụ má mày lăn quăn!'
         }
       ];
 
@@ -727,6 +734,8 @@
           else if (ct < 9.3) currentPhase = 'antennae_surface';
           else if (ct < 11.8) currentPhase = 'face_emerge_shake';
           else if (ct < 21.6) currentPhase = 'rage_closeup';
+          else if (ct < 23.2) currentPhase = 'climb_out';
+          else if (ct < 31.3) currentPhase = 'roach_search_sprint';
           else currentPhase = 'fade_out';
 
           const walkP = smoothstep(0.0, 3.4, ct);
@@ -735,7 +744,8 @@
 
           const walkX = 260 + walkP * 440;
           const walkBob = Math.abs(Math.sin(ct * 7.8)) * -7 * (1 - launchP);
-          const stride = Math.sin(ct * 8.8) * (1 - launchP);
+          const escapeRunEnv = smoothstep(22.3, 23.0, ct) * (1 - smoothstep(30.8, 31.8, ct));
+          const stride = Math.sin(ct * 8.8) * (1 - launchP) + Math.sin(ct * 25.0) * escapeRunEnv;
 
           const arcX = walkX + launchP * (1090 - walkX);
           const arcY = (152 + walkBob) + launchP * (728 - 152) - Math.sin(launchP * Math.PI) * 195;
@@ -749,14 +759,19 @@
           const shakeEnv = smoothstep(10.3, 10.7, ct) * (1 - smoothstep(12.2, 12.8, ct));
           const shakeX = shakeEnv * Math.sin(ct * 42.0) * 10;
 
-          const roachX = launchP < 1 ? arcX : (1090 + shakeX);
-          // Raise the cockroach higher during face emergence so its eyes, brows, and mouth sit clearly above y=668
-          const roachY = launchP < 1
+          const escapeP = smoothstep(21.2, 23.2, ct);
+          const escapeRunP = smoothstep(22.8, 31.2, ct);
+          const roachXBase = launchP < 1 ? arcX : (1090 + shakeX);
+          const roachX = roachXBase + escapeRunP * 1120;
+          // Gián climbs fully onto the concrete walkway before sprinting off to search for the mosquito.
+          const roachYBase = launchP < 1
             ? arcY
             : (728 + sinkDip * 150 - antBreakP * 118 - faceEmergeP * 336 + floatBob);
-          const roachScale = launchP < 1 ? (0.86 - launchP * 0.14) : (0.76 + faceEmergeP * 0.14);
+          const roachY = roachYBase + escapeP * (245 - roachYBase);
+          const roachScaleBase = launchP < 1 ? (0.86 - launchP * 0.14) : (0.76 + faceEmergeP * 0.14);
+          const roachScale = roachScaleBase + escapeP * (0.80 - roachScaleBase);
 
-          const useWaterClip = ct >= 4.4;
+          const useWaterClip = ct >= 4.4 && ct < 21.5;
           if (cockroachClipWrapper) {
             cockroachClipWrapper.setAttribute('clip-path', useWaterClip ? 'url(#clip-cockroach-above-water)' : 'none');
           }
@@ -810,7 +825,8 @@
             if (roachBackWrap) roachBackWrap.setAttribute('opacity', showBack ? '1' : '0');
           }
           if (frontRigRoot) {
-            frontRigRoot.setAttribute('transform', 'rotate(' + (tumbleDeg + shakeEnv * Math.sin(ct * 36) * 6).toFixed(1) + ' 180 390)');
+            const runLean = escapeRunEnv * -9;
+            frontRigRoot.setAttribute('transform', 'rotate(' + (tumbleDeg + shakeEnv * Math.sin(ct * 36) * 6 + runLean).toFixed(1) + ' 180 390)');
           }
           if (frontRigShadow) {
             const onFloor = launchP < 0.08 ? (1 - launchP / 0.08) : 0;
@@ -835,7 +851,7 @@
           if (frontEyelidUpL) frontEyelidUpL.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
           if (frontEyelidUpR) frontEyelidUpR.setAttribute('transform', 'translate(0, ' + (rageP * 4.5).toFixed(1) + ')');
 
-          const curseSpeaking = ct >= 12.2 && ct <= 21.2;
+          const curseSpeaking = (ct >= 12.2 && ct <= 21.2) || (ct >= 23.2 && ct <= 27.0);
           const syllableWave = curseSpeaking
             ? (0.55 + 0.45 * Math.abs(Math.sin(ct * 19.0) * Math.cos(ct * 7.3)))
             : 0;
@@ -845,8 +861,8 @@
             const headShake = curseSpeaking ? Math.sin(ct * 44.0) * 4.2 : 0;
             frontHead.setAttribute('transform', 'rotate(' + headShake.toFixed(1) + ' 180 155)');
           }
-          if (frontWingL) frontWingL.setAttribute('transform', 'rotate(' + (rageP * -12).toFixed(1) + ' 142 182)');
-          if (frontWingR) frontWingR.setAttribute('transform', 'rotate(' + (rageP * 12).toFixed(1) + ' 218 182)');
+          if (frontWingL) frontWingL.setAttribute('transform', 'rotate(' + (rageP * -12 - escapeRunEnv * 18 * Math.sin(ct * 25)).toFixed(1) + ' 142 182)');
+          if (frontWingR) frontWingR.setAttribute('transform', 'rotate(' + (rageP * 12 + escapeRunEnv * 18 * Math.sin(ct * 25)).toFixed(1) + ' 218 182)');
           if (frontFxTwitch) {
             frontFxTwitch.setAttribute('opacity', (curseSpeaking ? 0.75 + 0.25 * Math.sin(ct * 38) : 0).toFixed(2));
           }
@@ -939,7 +955,7 @@
             dp.el.setAttribute('opacity', ((1 - p) * sprintEnv * 0.55).toFixed(2));
           }
 
-          const zoomP = smoothstep(11.8, 13.4, ct);
+          const zoomP = smoothstep(11.8, 13.4, ct) * (1 - smoothstep(21.2, 23.2, ct));
           if (sceneSvg) {
             const fullW = 1600, fullH = 900;
             const targetW = 540, targetH = 303.75;
@@ -956,7 +972,7 @@
           }
 
           if (blackoutRect) {
-            blackoutRect.setAttribute('opacity', smoothstep(21.6, DURATION, ct).toFixed(3));
+            blackoutRect.setAttribute('opacity', smoothstep(31.3, DURATION, ct).toFixed(3));
           }
         } catch (err) {
           // Keep frame loop resilient
