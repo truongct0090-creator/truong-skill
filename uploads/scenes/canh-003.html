@@ -485,7 +485,7 @@
           speaker: 'Gián',
           start: 23.2,
           end: 27.0,
-          text: 'Đụ má mày lăn quăn!'
+          text: 'Đụ má con muỗi mất dạy, tao lên được tao bẻ cánh mày'
         }
       ];
 
@@ -959,15 +959,28 @@
           if (sceneSvg) {
             const fullW = 1600, fullH = 900;
             const targetW = 540, targetH = 303.75;
-            // Center the close-up camera on the exposed head/mouth region above the waterline
+            // Close-up on Gián while he emerges and speaks above the sewer.
             const faceCenterX = roachX + 180 * roachScale;
             const faceCenterY = roachY + 132 * roachScale;
             const targetX = Math.max(0, Math.min(fullW - targetW, faceCenterX - targetW * 0.5));
             const targetY = Math.max(0, Math.min(fullH - targetH, faceCenterY - targetH * 0.54));
-            const vbX = targetX * zoomP;
-            const vbY = targetY * zoomP;
-            const vbW = fullW + (targetW - fullW) * zoomP;
-            const vbH = fullH + (targetH - fullH) * zoomP;
+            let vbX = targetX * zoomP;
+            let vbY = targetY * zoomP;
+            let vbW = fullW + (targetW - fullW) * zoomP;
+            let vbH = fullH + (targetH - fullH) * zoomP;
+
+            // At the end, lower and zoom the camera onto Gián, then track him
+            // through the run so his body stays centered in frame.
+            const endFollowP = smoothstep(22.7, 24.6, ct);
+            const followW = 820, followH = 461.25;
+            const roachCenterX = roachX + 180 * roachScale;
+            const roachCenterY = roachY + 250 * roachScale;
+            const followX = roachCenterX - followW * 0.5;
+            const followY = roachCenterY - followH * 0.5;
+            vbX += (followX - vbX) * endFollowP;
+            vbY += (followY - vbY) * endFollowP;
+            vbW += (followW - vbW) * endFollowP;
+            vbH += (followH - vbH) * endFollowP;
             sceneSvg.setAttribute('viewBox', vbX.toFixed(1) + ' ' + vbY.toFixed(1) + ' ' + vbW.toFixed(1) + ' ' + vbH.toFixed(1));
           }
 
